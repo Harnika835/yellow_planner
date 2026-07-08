@@ -1,0 +1,822 @@
+
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import ConsultationModal from '../ConsultationModal/ConsultationModal';
+import './Home.css';
+
+const RoundedStar = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+      fill="#FCA83C"
+      stroke="#FCA83C"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const logoImg = '/images/logo.png';
+const heroImg = '/images/hero.png';
+
+const slides = [
+  { name: 'Kiara & Sid', location: 'HYD', date: "Apr' 2025", image: heroImg },
+  { name: 'Rahul & Priya', location: 'MUM', date: "Mar' 2025", image: heroImg },
+  { name: 'Arjun & Meera', location: 'DEL', date: "Feb' 2025", image: heroImg },
+];
+
+const navLinks = [
+  { label: 'Home',       path: '/' },
+  { label: 'Services',   path: '/services' },
+  { label: 'Portfilio',  path: '/portfolio' },
+  { label: 'Concepts',   path: '/concepts' },
+  { label: 'About Us',   path: '/about' },
+  { label: 'Careers',    path: '/careers' },
+  { label: 'Contact Us', path: '/contact' },
+];
+
+export default function Home() {
+  const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [showConsultation, setShowConsultation] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <div className="h-page">
+      {/* ── SECTION 1: HERO ── */}
+      <section className="h-hero">
+        <div className="h-hero__bg">
+          <img
+            src={slides[activeSlide].image}
+            alt="hero"
+            className="h-hero__img"
+          />
+
+          {/* Navbar overlaid on hero */}
+          <nav className="h-navbar">
+            <div className="h-navbar__logo" onClick={() => { setIsMenuOpen(false); navigate('/'); }}>
+              <img src={logoImg} alt="Yellow Planners" className="h-navbar__logo-img" />
+              <span className="h-navbar__logo-sub">Est. 2014 &bull; Hyderabad</span>
+            </div>
+
+            <button 
+              className={`h-navbar__toggle ${isMenuOpen ? 'h-navbar__toggle--open' : ''}`} 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              <span className="h-navbar__toggle-line"></span>
+              <span className="h-navbar__toggle-line"></span>
+              <span className="h-navbar__toggle-line"></span>
+            </button>
+
+            <ul className={`h-navbar__links ${isMenuOpen ? 'h-navbar__links--open' : ''}`}>
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <span
+                    className={`h-navbar__link ${link.path === '/' ? 'h-navbar__link--active' : ''}`}
+                    onClick={() => { setIsMenuOpen(false); navigate(link.path); }}
+                  >
+                    {link.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Slide info — bottom right */}
+          <div className="h-hero__slide-info">
+            <div className="h-hero__slide-meta">
+              <span className="h-hero__slide-name">{slides[activeSlide].name}</span>
+              <div className="h-hero__slide-tags">
+                <span className="h-hero__tag">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  {slides[activeSlide].location}
+                </span>
+                <span className="h-hero__tag">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  {slides[activeSlide].date}
+                </span>
+              </div>
+            </div>
+            <div className="h-hero__dots">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  className={`h-hero__dot ${i === activeSlide ? 'h-hero__dot--active' : ''}`}
+                  onClick={() => setActiveSlide(i)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom: tagline + CTA */}
+          <div className="h-hero__bottom">
+            <p className="h-hero__tagline">Crafting Moments to Memories</p>
+            <button className="h-hero__cta" onClick={() => setShowConsultation(true)}>PLAN YOUR EVENT »</button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 2: STATS BAR ── */}
+      <section className="h-stats">
+        <div className="h-stats__row">
+          {[
+            { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
+            { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
+            { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
+            { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
+            { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
+          ].map((stat, i) => (
+            <div className="h-stats__card-wrapper" key={i}>
+              <div className="h-stats__card">
+                <img src={stat.icon} alt="" className="h-stats__icon" />
+                <div className="h-stats__text">
+                  <span className="h-stats__number">{stat.number}</span>
+                  <span className="h-stats__label">{stat.label}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Decorative circular rings — top left, between section 2 and 3 */}
+      <div
+        className="h-glimpses__rings"
+        style={{ WebkitMaskImage: "url('/images/circularrings.png')", maskImage: "url('/images/circularrings.png')" }}
+      />
+
+      {/* ── SECTIONS 3 + 4 WRAPPER: allows decorations to bleed across the boundary ── */}
+      <div className="h-sections-3-4-wrapper">
+        {/* ── SECTION 3: GLIMPSES ── */}
+        <section className="h-glimpses">
+
+          {/* Decorative: top-left rotated flower */}
+          <img src="/images/flower-top.png" alt="" className="h-glimpses__flower-top" />
+
+          {/* Decorative: bottom-right mirrored flower */}
+          <div className="h-glimpses__flower-right" style={{ WebkitMaskImage: "url('/images/flower-top.png')", maskImage: "url('/images/flower-top.png')" }} />
+
+          {/* Decorative: bottom flower */}
+          <img src="/images/flower-bottom.png" alt="" className="h-glimpses__flower-bottom" />
+
+          {/* Decorative: small ornament beside last card */}
+          <img src="/images/flower-center.png" alt="" className="h-glimpses__flower-side" />
+          {/* Decorative: small ornament centered at bottom */}
+          <img src="/images/flower-center.png" alt="" className="h-glimpses__flower-side-center" />
+
+          {/* Title */}
+          <h2 className="h-glimpses__title">Glimpses of Recently Executed Events</h2>
+
+          {/* Heart decor — below last card */}
+          <img src="/images/heart-decor.png" alt="" className="h-glimpses__heart" />
+
+          {/* Staggered cards row */}
+          <div className="h-glimpses__row">
+            {[
+              { img: '/images/glimpse-1.jpg', name: 'Samyuktha & Vedh', location: 'Hyderabad', textTop: false },
+              { img: '/images/glimpse-2.jpg', name: 'Harshi & Madhav', location: 'Udaipur', textTop: true },
+              { img: '/images/glimpse-3.jpg', name: 'Harshi & Madhav', location: 'Udaipur', textTop: false },
+              { img: '/images/glimpse-4.jpg', name: 'Harshi & Madhav', location: 'Udaipur', textTop: false },
+              { img: '/images/glimpse-5.jpg', name: 'Harshi & Madhav', location: 'Udaipur', textTop: false },
+            ].map((card, i) => (
+              <div
+                className={`h-glimpses__card ${i % 2 === 0 ? 'h-glimpses__card--down' : 'h-glimpses__card--up'}`}
+                key={i}
+              >
+                <img src={card.img} alt={card.name} className="h-glimpses__card-img" />
+                <div className={`h-glimpses__card-info ${card.textTop ? 'h-glimpses__card-info--top' : ''}`}>
+                  <span className="h-glimpses__card-name">{card.name}</span>
+                  <span className="h-glimpses__card-location">
+                    <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    {card.location}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── SECTION 4: JOURNEY ── */}
+        <JourneySection />
+
+      </div>{/* end h-sections-3-4-wrapper */}
+      
+      <ConsultationModal 
+        isOpen={showConsultation} 
+        onClose={() => setShowConsultation(false)} 
+        isFullPage={true} 
+      />
+    </div>
+  );
+}
+
+function JourneySection() {
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = [useRef(null), useRef(null), useRef(null)];
+  const sectionRef = useRef(null);
+
+  const steps = [
+    {
+      title: 'Share Your Vision',
+      desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes.',
+      img: '/images/journey-step1.png',
+    },
+    {
+      title: 'We Plan It All',
+      desc: 'Our team crafts every detail — from décor to catering — so you can be fully present.',
+      img: '/images/journey-step2.png',
+    },
+    {
+      title: 'Relive the Magic',
+      desc: 'Watch your vision come alive and carry the memories home forever.',
+      img: '/images/journey-step3.png',
+    },
+  ];
+
+  useEffect(() => {
+    const HYSTERESIS = 0.025;
+    let currentStep = 0;
+
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      const scrolled = viewH - rect.top;
+      const total = rect.height + viewH;
+      const pct = scrolled / total;
+
+      let next = currentStep;
+      if (currentStep === 0) {
+        if (pct >= 0.50 + HYSTERESIS) next = 1;
+      } else if (currentStep === 1) {
+        if (pct < 0.50 - HYSTERESIS) next = 0;
+        else if (pct >= 0.70 + HYSTERESIS) next = 2;
+      } else {
+        if (pct < 0.70 - HYSTERESIS) next = 1;
+      }
+
+      if (next !== currentStep) {
+        currentStep = next;
+        setActiveStep(next);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      <section className="h-journey" ref={sectionRef}>
+
+        {/* Top flower — continuation from section 3 bottom flower */}
+        <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
+
+        {/* Top right decorative */}
+        <div
+          className="h-journey__flower-right"
+          style={{
+            WebkitMaskImage: "url('/images/journey-flower-right.png')",
+            maskImage: "url('/images/journey-flower-right.png')",
+          }}
+        />
+
+        {/* HOW IT WORKS label + heading */}
+        <div className="h-journey__header">
+          <span className="h-journey__label">
+            <span className="h-journey__label-line" />
+            HOW IT WORKS
+          </span>
+          <h2 className="h-journey__heading">
+            Your Journey <em>With Us</em>
+          </h2>
+        </div>
+
+        {/* Dynamic section subtitle */}
+        <p className="h-journey__step-title h-journey__section-title">{steps[activeStep]?.title}</p>
+
+        {/* Steps row */}
+        <div className="h-journey__body">
+
+          {steps.map((step, i) => {
+            const isActive = activeStep === i;
+            return (
+              <React.Fragment key={i}>
+                {/* Step */}
+                <div
+                  ref={stepRefs[i]}
+                  className={`h-journey__step ${isActive ? 'h-journey__step--active' : 'h-journey__step--small'}`}
+                  onClick={() => setActiveStep(i)}
+                >
+                  {/* Ring + image */}
+                  <div className="h-journey__ring-wrap">
+                    {/* Badge */}
+                    <div className="h-journey__badge">{i + 1}</div>
+
+                    {/* Decorative floral ring — always rendered, fades in/out */}
+                    <div className={`h-journey__ring h-journey__ring--spin${isActive ? ' h-journey__ring--visible' : ''}`}>
+                      <img
+                        src="/images/journey-ring.png"
+                        alt=""
+                        className="h-journey__ring-img"
+                      />
+                    </div>
+
+                    {/* Plain circle ring — always visible on all steps */}
+                    <div className="h-journey__plain-ring">
+                      <div className="h-journey__img-circle">
+                        <img src={step.img} alt={step.title} className="h-journey__step-img" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description — fades in/out with active step */}
+                  <div className={`h-journey__step-text${isActive ? ' h-journey__step-text--visible' : ''}`}>
+                    <h3 className="h-journey__step-title-inline">{step.title}</h3>
+                    <p className="h-journey__step-desc">{step.desc}</p>
+                  </div>
+                </div>
+
+                {/* Dashed arc connector between steps */}
+                {i < steps.length - 1 && (
+                  <div className={`h-journey__connector ${activeStep === i ? 'h-journey__connector--left-active' : ''} ${activeStep === i + 1 ? 'h-journey__connector--right-active' : ''}`}>
+                    <svg
+                      viewBox="0 0 260 180"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      preserveAspectRatio="none"
+                    >
+                      <path
+                        d={i === 0
+                          ? "M 0 90 Q 130 160 260 90"
+                          : "M 0 90 Q 130 20 260 90"
+                        }
+                        stroke="#B88724"
+                        strokeWidth="2.5"
+                        strokeDasharray="6 5"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+
+        </div>
+      </section>
+      {/* ── SECTION 5: WHAT WE PLAN ── */}
+      <section className="h-plan">
+
+        {/* Header */}
+        <div className="h-plan__header">
+          <div className="h-plan__label-row">
+            <span className="h-plan__label">WHAT WE PLAN</span>
+            <span className="h-plan__label-line" />
+          </div>
+          <h2 className="h-plan__heading">
+            <span className="h-plan__heading-line1">Every Occasion,</span>
+            <em className="h-plan__heading-line2">Made Extraordinary</em>
+          </h2>
+        </div>
+
+        {/* Main image grid */}
+        <div className="h-plan__grid">
+
+          {/* Left large card */}
+          <div className="h-plan__card h-plan__card--large">
+            <img src="/images/plan-weddings.jpg" alt="Weddings" className="h-plan__card-img" />
+            <div className="h-plan__card-overlay">
+              {/* Top stat */}
+              <div className="h-plan__stat">
+                <span className="h-plan__stat-number">650+</span>
+                <span className="h-plan__stat-label">Weddings<br />Delivered</span>
+              </div>
+              {/* Arrow button top right */}
+              <button className="h-plan__arrow-btn h-plan__arrow-btn--tl">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-plan__arrow-icon">
+                  <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+
+              {/* Bottom info */}
+              <div className="h-plan__card-info">
+                <span className="h-plan__card-tag">WEDDINGS</span>
+                <h3 className="h-plan__card-title">Weddings &amp; Celebration</h3>
+                <p className="h-plan__card-desc">
+                  Mehendi, Haldi, Sangeet, Ceremony, Reception — every ritual, every detail, designed with intention and executed without a flaw.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column */}
+          <div className="h-plan__right-col">
+            {/* Top right card */}
+            <div className="h-plan__card h-plan__card--right-top">
+              <img src="/images/plan-corporate.jpg" alt="Corporate" className="h-plan__card-img" />
+              <div className="h-plan__card-overlay">
+                {/* Top stat */}
+                <div className="h-plan__stat">
+                  <span className="h-plan__stat-number">150+</span>
+                  <span className="h-plan__stat-label">Events<br />Managed</span>
+                </div>
+                {/* Arrow button top right */}
+                <button className="h-plan__arrow-btn h-plan__arrow-btn--tr">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-plan__arrow-icon">
+                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+
+                {/* Bottom info */}
+                <div className="h-plan__card-info h-plan__card-info--right">
+                  <span className="h-plan__card-tag">CORPORATE</span>
+                  <h3 className="h-plan__card-title">Corporate<br />Events &amp; Galas</h3>
+                  <p className="h-plan__card-desc">
+                    Conferences, product launches, award nights, team offsites — seamless execution that aligns with your brand standards.
+                  </p>
+                </div>
+              </div>
+            </div>
+            {/* Bottom right card */}
+            <div className="h-plan__card h-plan__card--right-bottom">
+              <img src="/images/plan-social.jpg" alt="Social" className="h-plan__card-img" />
+              <div className="h-plan__card-overlay">
+                {/* Top stat */}
+                <div className="h-plan__stat">
+                  <span className="h-plan__stat-number">200+</span>
+                  <span className="h-plan__stat-label">Milestones<br />Celebrated</span>
+                </div>
+                {/* Arrow button top right */}
+                <button className="h-plan__arrow-btn h-plan__arrow-btn--tr">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-plan__arrow-icon">
+                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+
+                {/* Bottom info */}
+                <div className="h-plan__card-info h-plan__card-info--right">
+                  <span className="h-plan__card-tag">SOCIAL</span>
+                  <h3 className="h-plan__card-title">Social<br />Celebrations</h3>
+                  <p className="h-plan__card-desc">
+                    Anniversaries, birthdays, baby showers, housewarmings — bringing your loved ones together for unforgettable moments.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Add-on tiles row */}
+        <div className="h-plan__addons">
+          {[
+            { tag: 'DESTINATION', title: <>Destination Weddings</> },
+            { tag: 'DESIGN', title: <>Decor &<br />Styling Only</> },
+            { tag: 'ADD - ON', title: <>Stationery &<br />Favours</> },
+          ].map((item, i) => (
+            <div className="h-plan__addon" key={i}>
+              <div className="h-plan__addon-text">
+                <span className="h-plan__addon-tag">{item.tag}</span>
+                <span className="h-plan__addon-title">{item.title}</span>
+              </div>
+              <span className="h-plan__addon-arrow">→</span>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA Banner */}
+        <div className="h-plan__cta">
+          <div className="h-plan__cta-text">
+            <h3 className="h-plan__cta-heading">Not sure which fits your event?</h3>
+            <p className="h-plan__cta-sub">Talk to us — we'll figure it out together. No pressure, no hard sell.</p>
+            <div className="h-plan__cta-btns">
+              <button className="h-plan__btn h-plan__btn--dark">BOOK A CONSULTATION →</button>
+              <button className="h-plan__btn h-plan__btn--dark">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                WHATSAPP US
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+      {/* ── SECTION 6: CLIENTS LOVE ── */}
+      <section className="h-clients">
+
+        {/* Header */}
+        <div className="h-clients__header">
+          <div className="h-clients__label-row">
+            <span className="h-clients__label-line" />
+            <span className="h-clients__label">CLIENTS LOVE</span>
+          </div>
+          <h2 className="h-clients__heading">
+            Words from our <em>Happy Couple</em>
+          </h2>
+          <p className="h-clients__subtitle">
+            Real stories from real celebrations we had the honour of crafting
+          </p>
+        </div>
+
+        {/* Stats bar */}
+        <div className="h-clients__stats">
+          {[
+            { value: '4.9', sub: 'Google Rating', stars: true },
+            { value: '900+', sub: 'Events Delivered', stars: false },
+            { value: '98%', sub: 'Recommended Us', stars: false },
+            { value: '200+', sub: '5-Star Reviews', stars: false },
+          ].map((s, i) => (
+            <div className="h-clients__stat" key={i}>
+              <div className="h-clients__stat-top">
+                <span className="h-clients__stat-value">{s.value}</span>
+                <div className="h-clients__stars">
+                  {s.stars ? [1, 2, 3, 4, 5].map(n => (
+                    <RoundedStar key={n} size={18} />
+                  )) : null}
+                </div>
+              </div>
+              <span className="h-clients__stat-label">{s.sub}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Review cards */}
+        <div className="h-clients__cards">
+          {[
+            {
+              img: '/images/review-1.png',
+              name: 'Esha and Karthik',
+              stars: 5,
+              text: 'Hey!\nFirstly I wanted to thank you Harika for everything you and your team have done to make my vision become reality! I loved every small detail you incorporated and loved all t..',
+            },
+            {
+              img: '/images/review-2.png',
+              name: 'Hasitha and Nehal',
+              stars: 4,
+              text: 'Thank you so much Yellow planners team ❤️ Each and every single person here put all the effort they could to make the last weekend as amazing it was. Everyone loved all the arrangements at the venue an......',
+            },
+            {
+              img: '/images/review-3.png',
+              name: 'Meghna and Preetam',
+              stars: 5,
+              text: 'We cannot express enough how thrilled we are with the wedding planning services provided. From the very beginning, your team went above and beyond to ensure our dream wedding came to life. Their dedica......',
+            },
+          ].map((card, i) => (
+            <div className="h-clients__card" key={i}>
+              <img src={card.img} alt={card.name} className="h-clients__card-img" />
+              <div className="h-clients__card-body">
+                <span className="h-clients__card-name">{card.name}</span>
+                <div className="h-clients__card-stars">
+                  {Array.from({ length: card.stars }).map((_, j) => (
+                    <RoundedStar key={j} size={16} />
+                  ))}
+                </div>
+                <p className="h-clients__card-text">{card.text}</p>
+                <button className="h-clients__read-more">
+                  Read More
+                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Testimonials label */}
+        <div className="h-clients__testimonials-label">
+          <span className="h-clients__label-line" />
+          <span className="h-clients__testimonials-title">TESTIMONIALS</span>
+        </div>
+
+        {/* Video thumbnails */}
+        <div className="h-clients__videos">
+          {[
+            { img: '/images/video-1.jpg', caption: 'Hardik & Madhu · Wedding' },
+            { img: '/images/video-2.jpg', caption: 'Samskruta & Vedh · Ceremony' },
+            { img: '/images/video-3.jpg', caption: 'Priya & Rohan · Reception' },
+          ].map((v, i) => (
+            <div className="h-clients__video" key={i}>
+              <img src={v.img} alt={v.caption} className="h-clients__video-img" />
+              <div className="h-clients__play">
+                <div className="h-clients__play-icon">▶</div>
+              </div>
+              <span className="h-clients__video-caption">{v.caption}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="h-clients__cta">
+          <div className="h-clients__cta-text">
+            <h3 className="h-clients__cta-heading">Want to be our next happy couple?</h3>
+            <p className="h-clients__cta-sub">Let's start planning your story together.</p>
+          </div>
+          <button className="h-clients__cta-btn">BOOK A CONSULTATION →</button>
+        </div>
+
+      </section>
+
+      {/* ── SECTION 7: LETS CONNECT ── */}
+      {/* Add this block inside the return of JourneySection (after </section> of h-plan closing tag),
+    OR add it directly in Home's return after the h-plan section closing tag.
+    It sits just above the Footer. */}
+
+      <section className="h-connect">
+
+        {/* ── LEFT COLUMN ── */}
+        <div className="h-connect__left">
+
+          {/* Label */}
+          <div className="h-connect__label-row">
+            <span className="h-connect__label-line" />
+            <span className="h-connect__label">LETS CONNECT</span>
+          </div>
+
+          {/* Heading */}
+          <h2 className="h-connect__heading">
+            <span className="h-connect__heading-line1">Start Planning your</span>
+            <em className="h-connect__heading-line2">Dream Event</em>
+          </h2>
+
+          {/* Subtitle */}
+          <p className="h-connect__subtitle">
+            Tell us your vision and we'll take it from there. No hard sell — just a conversation about your big day.
+          </p>
+
+          {/* Contact info items */}
+          <div className="h-connect__info-list">
+            {/* Phone */}
+            <div className="h-connect__info-item">
+              <div className="h-connect__info-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.47 2 2 0 0 1 3.56 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.91 16.92z" />
+                </svg>
+              </div>
+              <div className="h-connect__info-text">
+                <span className="h-connect__info-label">PHONE NUMBER</span>
+                <span className="h-connect__info-value">+91 – 987654321</span>
+              </div>
+            </div>
+
+            {/* Email */}
+            <div className="h-connect__info-item">
+              <div className="h-connect__info-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div className="h-connect__info-text">
+                <span className="h-connect__info-label">EMAIL ADDRESS</span>
+                <span className="h-connect__info-value">hello@yellowplanners.in</span>
+              </div>
+            </div>
+
+            {/* Location */}
+            <div className="h-connect__info-item">
+              <div className="h-connect__info-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div className="h-connect__info-text">
+                <span className="h-connect__info-label">BASED IN</span>
+                <span className="h-connect__info-value">Hyderabad, India</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Location tags — indented to align with info text (after icon) */}
+          <div className="h-connect__tags">
+            {['Hyderabad', 'Mumbai', 'Udaipur', 'Goa'].map(city => (
+              <span className="h-connect__tag" key={city}>{city}</span>
+            ))}
+            <span className="h-connect__tag">+Desinations</span>
+          </div>
+
+          {/* Social icons */}
+          <div className="h-connect__socials">
+            {/* Instagram */}
+            <button className="h-connect__social-icon" aria-label="Instagram">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </button>
+            {/* Facebook */}
+            <button className="h-connect__social-icon" aria-label="Facebook">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </button>
+            {/* YouTube */}
+            <button className="h-connect__social-icon" aria-label="YouTube">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* ── RIGHT COLUMN: FORM ── */}
+        <div className="h-connect__form-wrap">
+
+          {/* Row 1: Name + Phone */}
+          <div className="h-connect__form-row">
+            <div className="h-connect__field h-connect__field--half">
+              <label className="h-connect__field-label">YOUR NAME</label>
+              <input
+                className="h-connect__input"
+                type="text"
+                placeholder="Priya Sharma"
+              />
+            </div>
+            <div className="h-connect__field h-connect__field--half">
+              <label className="h-connect__field-label">PHONE NUMBER</label>
+              <input
+                className="h-connect__input"
+                type="tel"
+                placeholder="+91 – 987650000"
+              />
+            </div>
+          </div>
+
+          {/* Row 2: Email */}
+          <div className="h-connect__field">
+            <label className="h-connect__field-label">EMAIL ADDRESS</label>
+            <input
+              className="h-connect__input"
+              type="email"
+              placeholder="Priya@gmail.com"
+            />
+          </div>
+
+          {/* Row 3: Event Type + Approx Date */}
+          <div className="h-connect__form-row">
+            <div className="h-connect__field h-connect__field--half">
+              <label className="h-connect__field-label">EVENT TYPE</label>
+              <input
+                className="h-connect__input"
+                type="text"
+                placeholder="Wedding &amp; Recept."
+              />
+            </div>
+            <div className="h-connect__field h-connect__field--half">
+              <label className="h-connect__field-label">APPROX. DATE</label>
+              <input
+                className="h-connect__input"
+                type="text"
+                placeholder="Dec 2025/Jan 2026"
+              />
+            </div>
+          </div>
+
+          {/* Row 4: Vision textarea */}
+          <div className="h-connect__field">
+            <label className="h-connect__field-label">TELL US ABOUT YOUR VISION</label>
+            <textarea
+              className="h-connect__textarea"
+              placeholder="Describe About Your Dream Event – Theme, Guest Count, vibe, Location, Ideas.."
+              rows={6}
+            />
+          </div>
+
+          {/* Submit */}
+          <button className="h-connect__submit">
+            SEND MY ENQUIRY
+            <span className="h-connect__submit-arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </button>
+          <p className="h-connect__note">We reply within 24 hours. No spam, ever.</p>
+
+        </div>
+      </section>
+    </>
+  );
+}

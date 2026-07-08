@@ -1,0 +1,152 @@
+/* ── SHARED NAVBAR (all pages except Home) ── */
+.n-navbar {
+  width: 100%;
+  max-width: 1440px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px 0 16px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  /* sticky so it stays on top while scrolling inside each page */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin: 0 auto;
+}
+
+/* ── Logo ── */
+.n-navbar__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.n-navbar__logo-img {
+  width: 127px;
+  height: 57px;
+  object-fit: contain;
+}
+
+.n-navbar__logo-sub {
+  font-family: 'Gilroy-Regular';
+  font-size: 10px;
+  font-weight: 400;
+  color: #4D4945;          /* dark on white bg */
+  line-height: 100%;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+/* ── Links ── */
+.n-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.n-navbar__link {
+  font-family: 'Gilroy-Regular';
+  font-size: 22px;
+  font-weight: 400;
+  color: #4D4945;          /* dark on white bg */
+  text-decoration: none;
+  line-height: 100%;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.n-navbar__link--active {
+  color: #FEB051;          /* gold — same as home active */
+}
+
+.n-navbar__link:hover {
+  color: #FEB051;
+}
+
+/* ── Toggle/Hamburger Button ── */
+.n-navbar__toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+  z-index: 110;
+  padding: 0;
+}
+
+.n-navbar__toggle-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #4D4945;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.n-navbar__toggle--open .n-navbar__toggle-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.n-navbar__toggle--open .n-navbar__toggle-line:nth-child(2) {
+  opacity: 0;
+}
+
+.n-navbar__toggle--open .n-navbar__toggle-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  .n-navbar {
+    height: 72px;
+    padding: 0 16px;
+  }
+
+  .n-navbar__logo-img {
+    width: 90px;
+    height: 40px;
+  }
+
+  .n-navbar__logo-sub {
+    font-size: 8px;
+  }
+
+  .n-navbar__toggle {
+    display: flex;
+  }
+
+  .n-navbar__links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #FFFFFF;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 32px 40px;
+    gap: 32px;
+    transition: right 0.3s ease-in-out;
+    z-index: 100;
+  }
+
+  .n-navbar__links--open {
+    right: 0;
+  }
+
+  .n-navbar__link {
+    font-size: 20px;
+    display: block;
+    width: 100%;
+  }
+}

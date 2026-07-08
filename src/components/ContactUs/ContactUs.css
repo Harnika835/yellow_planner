@@ -1,0 +1,477 @@
+/* ── CONTACT US PAGE ── */
+.cu-page {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 1177px;
+  margin: 0 auto;
+  background: #FFEDD8;
+  box-sizing: border-box;
+}
+
+/* ── WRAPPER: centers card + stats ── */
+.cu-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 66px 75px 0 75px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ── OUTER CARD ── */
+.cu-card {
+  width: 100%;
+  max-width: 1143px;
+  background: #FFD39F;
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  gap: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── LEFT COL ── */
+.cu-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0 20px 20px;
+  position: relative;
+}
+
+/* ── Decorative elements ── */
+.cu-decor {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cu-decor--stars-left {
+  position: absolute;
+  top: 180px;
+  left: 105px;
+  width: 65px;
+  height: 71px;
+  object-fit: contain;
+  transform: rotate(-10.4deg);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cu-decor--ring {
+  position: absolute;
+  top: 400px;
+  right: 120px;
+  width: 54px;
+  height: 84px;
+  object-fit: contain;
+  transform: rotate(8.31deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Heading ── */
+.cu-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cu-heading__line1 {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #4D4945;
+}
+
+.cu-heading__line2 {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #E08F21;
+  text-align: left;
+}
+
+/* ── Subtitle ── */
+.cu-subtitle {
+  font-family: 'Gilroy-Regular';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Contact info list ── */
+.cu-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.cu-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Gold circle icon */
+.cu-info-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #E08F21;
+  border: 2px solid #F4E9D2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.cu-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.cu-info-label {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 24px;
+  font-weight: 400;
+  color: #999790;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.cu-info-value {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 20px;
+  font-weight: 400;
+  color: #4D4945;
+  line-height: 100%;
+}
+
+.cu-info-value--address {
+  font-size: 18px;
+  line-height: 24px;
+  text-align: justify;
+}
+
+/* ── Location tags ── */
+.cu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.cu-tag {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 16px;
+  font-weight: 400;
+  color: #F4E9D2;
+  background: #E08F21;
+  border: 1px solid #F4E9D2;
+  border-radius: 100px;
+  padding: 10px 24px;
+  line-height: 100%;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cu-tag:hover {
+  opacity: 0.85;
+}
+
+/* ── RIGHT FORM CARD ── */
+.cu-form-card {
+  width: 509px;
+  min-height: 725px;
+  background: #F8F6F1;
+  border-radius: 8px;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ── Form fields group ── */
+.cu-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+/* ── Input ── */
+.cu-input {
+  width: 100%;
+  background: #FFEDD8;
+  border: 1px solid #FFD39F;
+  border-radius: 16px;
+  padding: 12px 32px;
+  font-family: 'Gilroy-Medium';
+  font-size: 24px;
+  font-weight: 400;
+  color: #4D4945;
+  line-height: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cu-input::placeholder {
+  color: #8E8E93;
+  font-size: 20px;
+}
+
+.cu-input:focus {
+  border-color: #E08F21;
+}
+
+/* ── Textarea ── */
+.cu-textarea {
+  width: 100%;
+  background: #FFEDD8;
+  border: 1px solid #FFD39F;
+  border-radius: 16px;
+  padding: 12px 32px;
+  font-family: 'Gilroy-Medium';
+  font-size: 20px;
+  font-weight: 400;
+  color: #4D4945;
+  line-height: 24px;
+  box-sizing: border-box;
+  resize: none;
+  outline: none;
+  min-height: 186px;
+  transition: border-color 0.2s;
+}
+
+.cu-textarea::placeholder {
+  color: #8E8E93;
+}
+
+.cu-textarea:focus {
+  border-color: #E08F21;
+}
+
+/* ── Form bottom: button + note ── */
+.cu-form-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── Submit button ── */
+.cu-submit {
+  width: 100%;
+  background: #FFEDD8;
+  border: 1px solid #FFD39F;
+  border-radius: 16px;
+  padding: 12px 32px;
+  font-family: 'Gilroy-Bold';
+  font-size: 24px;
+  font-weight: 400;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  line-height: 100%;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.cu-submit:hover {
+  background: #E08F21;
+  border-color: #E08F21;
+}
+
+/* ── Note text ── */
+.cu-note {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 18px;
+  font-weight: 400;
+  color: #857F6B;
+  line-height: 100%;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Logo watermark ── */
+.cu-form-logo {
+  width: 120px;
+  object-fit: contain;
+  align-self: center;
+  opacity: 0.85;
+  margin-top: auto;
+}
+
+/* ── STATS PILL ── */
+.cu-stats-pill {
+  margin-top: 28px;
+  background: #F8F6F1;
+  border-radius: 999px;
+  padding: 12px 32px;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 20px;
+  font-weight: 400;
+  color: #F99F21;
+  line-height: 100%;
+  letter-spacing: 0.24em;
+  text-align: center;
+  white-space: nowrap;
+  mix-blend-mode: plus-darker;
+}
+
+/* ── SKYLINE DECORATION ── */
+.cu-skyline-wrap {
+  width: 874px;
+  height: 213px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.cu-skyline {
+  width: 100%;
+  height: 100%;
+  background-color: #FFD39F;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  .cu-wrapper {
+    padding: 30px 16px 0;
+  }
+
+  .cu-card {
+    flex-direction: column;
+    padding: 24px 16px;
+    gap: 32px;
+  }
+
+  .cu-left {
+    padding: 0;
+  }
+
+  .cu-heading__line1,
+  .cu-heading__line2 {
+    font-size: 36px !important;
+  }
+
+  .cu-decor--stars-left,
+  .cu-decor--ring {
+    display: none !important;
+  }
+
+  .cu-subtitle {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .cu-info-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cu-info-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cu-info-label {
+    font-size: 18px !important;
+  }
+
+  .cu-info-value {
+    font-size: 16px !important;
+  }
+
+  .cu-info-value--address {
+    font-size: 14px !important;
+    line-height: 1.4;
+  }
+
+  .cu-tag {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .cu-form-card {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 24px 16px !important;
+    gap: 30px !important;
+    flex-shrink: 1;
+  }
+
+  .cu-input,
+  .cu-textarea {
+    font-size: 16px !important;
+    padding: 12px 16px !important;
+    border-radius: 12px;
+  }
+
+  .cu-input::placeholder,
+  .cu-textarea::placeholder {
+    font-size: 16px;
+  }
+
+  .cu-submit {
+    font-size: 18px !important;
+    padding: 12px 16px !important;
+    border-radius: 12px;
+  }
+
+  .cu-note {
+    font-size: 14px;
+  }
+
+  .cu-stats-pill {
+    width: 100%;
+    font-size: 14px !important;
+    padding: 10px 16px;
+    letter-spacing: 0.12em !important;
+    white-space: normal !important;
+  }
+
+  .cu-skyline-wrap {
+    width: 100% !important;
+    height: 120px !important;
+    margin-top: 20px;
+  }
+}

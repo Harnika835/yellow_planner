@@ -1,0 +1,1077 @@
+/* ══════════════════════════════════════
+   SERVICES PAGE
+   ══════════════════════════════════════ */
+.services-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════
+   SECTION 1 — HERO
+   ══════════════════════ */
+.sv-s1 {
+  width: 100%;
+  height: 345px;
+  background: #FFEDD8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 80px;
+  box-sizing: border-box;
+}
+
+/* ── Eyebrow — "SERVICES" ── */
+.sv-s1__eyebrow {
+  font-family: 'Gilroy-Regular';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E08F21;
+}
+
+/* ── Title ── */
+.sv-s1__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 54px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #E08F21;
+  text-align: center;
+  margin: 0;
+  max-width: 968px;
+}
+
+/* ── Subtitle ── */
+.sv-s1__subtitle {
+  font-family: 'Gilroy-Regular';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #E08F21;
+  text-align: center;
+  margin: 0;
+  max-width: 968px;
+}
+
+/* ── Stats pill ── */
+.sv-s1__stats {
+  width: fit-content;
+  background: #F8F6F1;
+  border-radius: 12px;
+  padding: 8px 32px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.24em;
+  color: #F99F21;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ══════════════════════
+   SECTION 2 — EVERYTHING YOU NEED
+   ══════════════════════ */
+.sv-s2 {
+  width: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 80px;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
+/* ── Section title ── */
+.sv-s2__title {
+  font-family: 'Gilroy-Regular';
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Cards row ── */
+.sv-s2__cards {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1307px;
+}
+
+/* ── Single card — default (idle) state ── */
+.sv-s2__card {
+  width: 425px;
+  max-width: 100%;
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #D5D1CA;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ── Icon image — 182×182, sits at top with padding ── */
+.sv-s2__card-icon {
+  width: 182px;
+  height: 182px;
+  object-fit: contain;
+  margin-top: 6px;
+  border-bottom: 1px solid rgba(249, 159, 33, 0.5);
+  border-radius: 0 0 8px 8px;
+  box-sizing: border-box;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.sv-s2__card--active .sv-s2__card-icon,
+.sv-s2__card:hover .sv-s2__card-icon {
+  opacity: 1;
+}
+
+/* ── Card title — default grey-ish text ── */
+.sv-s2__card-title {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: 0;
+  color: #4D4945;
+  text-align: center;
+  margin: 20px 20px 8px 20px;
+  transition: color 0.25s ease;
+}
+
+/* ── Card description ── */
+.sv-s2__card-desc {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: #8F9496;
+  text-align: center;
+  margin: 0 20px 28px 20px;
+  transition: color 0.25s ease;
+}
+
+/* ── ACTIVE / HOVER state — matches "Wedding Planning" card style ── */
+.sv-s2__card--active,
+.sv-s2__card:hover {
+  background: #FFEDD8;
+  border-color: #FFEDD8;
+}
+
+.sv-s2__card--active .sv-s2__card-title,
+.sv-s2__card:hover .sv-s2__card-title {
+  color: #F99F21;
+}
+
+.sv-s2__card--active .sv-s2__card-desc,
+.sv-s2__card:hover .sv-s2__card-desc {
+  color: #F99F21;
+}
+
+/* ══════════════════════
+   SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED
+   ══════════════════════ */
+.sv-s3 {
+  width: 100%;
+  background: #FFF6EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 80px;
+  box-sizing: border-box;
+  gap: 4px;
+}
+
+.sv-s3__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  margin: 0;
+}
+
+.sv-s3__subtitle {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+/* ── Radial layout — center image + 5 floating pills ── */
+.sv-s3__radial {
+  position: relative;
+  width: 780px;
+  max-width: 100%;
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-s3__radial-img {
+  width: 390px;
+  height: 390px;
+  object-fit: contain;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.sv-s3__pill {
+  position: absolute;
+  background: #FFEDD8;
+  border-radius: 8px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: #F99F21;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+/* --- Wedding Planning Pills --- */
+.sv-s3__pill--wp-budget {
+  top: 64px;
+  left: 70px;
+}
+
+.sv-s3__pill--wp-timeline {
+  top: 64px;
+  right: 70px;
+}
+
+.sv-s3__pill--wp-vendor {
+  top: 165px;
+  left: 22px;
+}
+
+.sv-s3__pill--wp-venue {
+  bottom: 64px;
+  left: 80px;
+  z-index: 0;
+}
+
+.sv-s3__pill--wp-guest {
+  bottom: 64px;
+  right: 70px;
+  z-index: 0;
+}
+
+/* --- Decor & Design Pills --- */
+.sv-s3__pill--dd-theme {
+  top: 64px;
+  left: 50px;
+}
+
+.sv-s3__pill--dd-mood {
+  top: 64px;
+  right: 100px;
+}
+
+.sv-s3__pill--dd-floral {
+  top: 165px;
+  left: 72px;
+}
+
+.sv-s3__pill--dd-stage {
+  top: 165px;
+  right: 72px;
+}
+
+.sv-s3__pill--dd-venue {
+  bottom: 64px;
+  left: 100px;
+  z-index: 0;
+}
+
+/* --- Event Management Pills (User Custom Positioned) --- */
+.sv-s3__pill--em-hospitality {
+  top: 64px;
+  left: 120px;
+}
+
+.sv-s3__pill--em-logistics {
+  top: 64px;
+  right: 140px;
+}
+
+.sv-s3__pill--em-vendor {
+  bottom: 64px;
+  left: 50px;
+  z-index: 0;
+}
+
+.sv-s3__pill--em-execution {
+  bottom: 64px;
+  right: 50px;
+  z-index: 0;
+}
+
+/* ── CTA actions row ── */
+.sv-s3__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.sv-s3__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  cursor: pointer;
+  border: none;
+  box-sizing: border-box;
+}
+
+.sv-s3__btn--primary {
+  background: #F8F6F1;
+  border: 1px solid #ECE3D6;
+  color: #F99F21;
+}
+
+.sv-s3__btn--primary:hover {
+  background: #F99F21;
+  border-color: #F99F21;
+  color: #FFFFFF;
+}
+
+.sv-s3__btn--secondary {
+  background: #F8F6F1;
+  border: 1px solid #ECE3D6;
+  color: #F99F21;
+}
+
+.sv-s3__btn--secondary:hover {
+  background: #F99F21;
+  border-color: #F99F21;
+  color: #FFFFFF;
+}
+
+/* ══════════════════════
+   SECTION 4 — HOW WE BRING CELEBRATIONS TO LIFE
+   ══════════════════════ */
+.sv-s4 {
+  position: relative;
+  width: 100%;
+  height: 582px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sv-s4__inner {
+  position: relative;
+  z-index: 1;
+  width: 1084px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.sv-s4__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+.sv-s4__flow {
+  position: relative;
+  width: 1084px;
+  height: 321px;
+}
+
+.sv-s4__connector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sv-s4__step {
+  width: 152px;
+  height: 152px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  position: absolute;
+  z-index: 1;
+  cursor: default;
+  background: #FFF6EB;
+  padding: 16px;
+}
+
+.sv-s4__step--discover {
+  left: 0;
+  top: 0;
+}
+
+.sv-s4__step--plan {
+  left: 234px;
+  top: 169px;
+}
+
+.sv-s4__step--design {
+  left: 466px;
+  top: 0;
+}
+
+.sv-s4__step--coordinate {
+  left: 700px;
+  top: 169px;
+}
+
+.sv-s4__step--celebrate {
+  left: 932px;
+  top: 0;
+}
+
+.sv-s4__step--active {
+  background: #F99F21 !important;
+  box-shadow: 0 0 0 8px #FFDCB2, 0px 8px 24px rgba(249, 159, 33, 0.35);
+}
+
+.sv-s4__step-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sv-s4__step-label {
+  font-family: 'Gilroy-Medium', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sv-s4__step--active .sv-s4__step-label {
+  font-family: 'Gilroy-SemiBold', sans-serif;
+  color: #FFF6EB !important;
+}
+
+.sv-s4__step--active .sv-s4__step-icon {
+  filter: brightness(0) invert(1) !important;
+}
+
+.sv-s4__step--discover:not(.sv-s4__step--active) .sv-s4__step-icon {
+  filter: brightness(0) saturate(100%) invert(67%) sepia(57%) saturate(893%) hue-rotate(351deg) brightness(103%) contrast(100%);
+}
+
+@keyframes sv-dashFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sv-diamondPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.sv-s4__conn--inactive {
+  stroke: #FFB965;
+  stroke-width: 3;
+  stroke-dasharray: 12 12;
+}
+
+.sv-s4__conn--active {
+  stroke: #F99F21;
+  stroke-width: 4;
+  stroke-dasharray: 12 12;
+  animation: sv-dashFlow 0.5s linear infinite;
+}
+
+.sv-s4__diamond--inactive {
+  fill: #FFB965;
+}
+
+.sv-s4__diamond--active {
+  fill: #F99F21;
+  animation: sv-diamondPulse 0.5s ease-in-out infinite;
+}
+
+/* ══════════════════════
+   SECTION 5 — EVERY GUEST MATTERS
+   ══════════════════════ */
+.sv-s5 {
+  width: 100%;
+  background: #FFF6EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 218px;
+  box-sizing: border-box;
+  gap: 24px;
+}
+
+.sv-s5__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0;
+}
+
+.sv-s5__subtitle {
+  font-family: 'Gilroy-Regular';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  margin: 0;
+  max-width: 1007px;
+}
+
+/* ── White rounded card rows ── */
+.sv-s5__row {
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 48px;
+  padding: 24px 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 84px;
+  width: fit-content;
+}
+
+/* ── Single item — icon + label ── */
+.sv-s5__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sv-s5__item-icon {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: #FFEDD8;
+  object-fit: cover;
+}
+
+.sv-s5__item-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── Request Quote button ── */
+.sv-s5__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #F8F6F1;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 8px;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: #F99F21;
+  cursor: pointer;
+}
+
+.sv-s5__btn:hover {
+  background: #FFEDD8;
+}
+
+/* ══════════════════════
+   SECTION 7 — FAQ
+   (no background — sits on white page background)
+   ══════════════════════ */
+.sv-s7 {
+  width: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 80px;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
+.sv-s7__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── FAQ list ── */
+.sv-s7__list {
+  width: 100%;
+  max-width: 575px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Single FAQ item ── */
+.sv-s7__item {
+  width: 100%;
+}
+
+/* ── Question row (clickable) ── */
+.sv-s7__question {
+  width: 100%;
+  background: #FFF6EB;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: 'Gilroy-Regular';
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #000000;
+  text-align: left;
+}
+
+/* ── Caret icon ── */
+.sv-s7__caret {
+  flex-shrink: 0;
+  color: #000000;
+  transition: transform 0.25s ease;
+}
+
+.sv-s7__caret--open {
+  transform: rotate(180deg);
+}
+
+/* ── Answer text — shown when expanded ── */
+.sv-s7__answer {
+  background: #FFF6EB;
+  border-radius: 0 0 8px 8px;
+  margin: -8px 0 0 0;
+  padding: 0 24px 16px 24px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-Regular';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 140%;
+  color: #4D4945;
+}
+
+/* ══════════════════════
+   SECTION 8 — CTA BANNER
+   ══════════════════════ */
+.sv-s8 {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #E9D2A7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 436px;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.sv-s8__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4D4945;
+  text-align: center;
+  margin: 0;
+}
+
+.sv-s8__subtitle {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #8F9496;
+  text-align: center;
+  margin: 0;
+}
+
+.sv-s8__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: #000000;
+  border: 1px solid rgba(236, 227, 214, 0.20);
+  border-radius: 8px;
+  padding: 10px 24px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.16em;
+  color: #ECE3D6;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.sv-s8__btn:hover {
+  background: #1a1a1a;
+}
+
+/* ── Recent Glimpses override — force white over body's #FAF4EC ── */
+.services-page .pw-s3 {
+  background: #FFFFFF;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+
+  /* Section 1 - Hero */
+  .sv-s1 {
+    height: auto;
+    padding: 40px 16px;
+    gap: 12px;
+  }
+
+  .sv-s1__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s1__subtitle {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .sv-s1__stats {
+    font-size: 14px;
+    padding: 6px 16px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Section 2 - Everything You Need */
+  .sv-s2 {
+    padding: 40px 16px;
+    gap: 24px;
+  }
+
+  .sv-s2__title {
+    font-size: 22px;
+  }
+
+  .sv-s2__cards {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sv-s2__card {
+    width: 100% !important;
+  }
+
+  .sv-s2__card-icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sv-s2__card-title {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 16px 16px 8px;
+  }
+
+  .sv-s2__card-desc {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 16px 20px;
+  }
+
+  /* Section 3 - What's Included */
+  .sv-s3 {
+    padding: 40px 16px;
+  }
+
+  .sv-s3__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s3__subtitle {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .sv-s3__radial {
+    height: auto !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .sv-s3__radial-img {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .sv-s3__pill {
+    position: static !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .sv-s3__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .sv-s3__btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Section 4 - Process */
+  .sv-s4 {
+    height: auto !important;
+    padding: 40px 16px !important;
+  }
+
+  .sv-s4__inner {
+    width: 100% !important;
+  }
+
+  .sv-s4__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s4__flow {
+    width: 100% !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .sv-s4__connector {
+    display: none !important;
+  }
+
+  .sv-s4__step {
+    position: static !important;
+    width: 100% !important;
+    max-width: 320px;
+    height: auto !important;
+    padding: 16px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .sv-s4__step-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .sv-s4__step-label {
+    font-size: 18px !important;
+    white-space: normal !important;
+    text-align: left !important;
+  }
+
+  /* Section 5 - Every Guest Matters */
+  .sv-s5 {
+    padding: 40px 16px;
+  }
+
+  .sv-s5__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s5__subtitle {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .sv-s5__row {
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 24px 16px !important;
+    gap: 20px !important;
+    border-radius: 24px !important;
+    align-items: center !important;
+  }
+
+  .sv-s5__item-icon {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .sv-s5__item-label {
+    font-size: 18px !important;
+    white-space: normal !important;
+  }
+
+  .sv-s5__btn {
+    width: 100% !important;
+    justify-content: center;
+    font-size: 18px !important;
+  }
+
+  /* Section 7 - FAQ */
+  .sv-s7 {
+    padding: 40px 16px;
+  }
+
+  .sv-s7__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s7__list {
+    max-width: 100%;
+  }
+
+  .sv-s7__question {
+    font-size: 18px !important;
+    padding: 12px 16px !important;
+  }
+
+  .sv-s7__answer {
+    font-size: 14px !important;
+    padding: 0 16px 12px 16px !important;
+  }
+
+  /* Section 8 - CTA Banner */
+  .sv-s8 {
+    padding: 40px 16px;
+  }
+
+  .sv-s8__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .sv-s8__subtitle {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .sv-s8__btn {
+    width: 100% !important;
+    justify-content: center;
+    font-size: 18px !important;
+  }
+}

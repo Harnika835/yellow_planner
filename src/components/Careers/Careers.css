@@ -1,0 +1,1006 @@
+/* ══════════════════════════════════════
+   CAREERS PAGE
+   ══════════════════════════════════════ */
+.careers-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════
+   SECTION 1 — HERO BANNER IMAGE
+   ══════════════════════ */
+.cr-s1 {
+  width: 100%;
+  height: 252px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cr-s1__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* ══════════════════════
+   SECTION 2 — INTRO / CTA BLOCK
+   ══════════════════════ */
+.cr-s2 {
+  width: 100%;
+  background-color: #FFEDD8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  box-sizing: border-box;
+}
+
+.cr-s2__content {
+  width: 791px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cr-s2__eyebrow {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 12%;
+  color: #FBBA60;
+  margin-bottom: 8px;
+}
+
+.cr-s2__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 54px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #F99F21;
+  margin: 0 0 16px;
+}
+
+.cr-s2__subtext {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #E08F21;
+  width: 791px;
+  max-width: 100%;
+  margin: 0 0 24px;
+}
+
+.cr-s2__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  height: 44px;
+  background-color: #F99F21;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 18px;
+  letter-spacing: 0%;
+  color: #F8F6F1;
+  white-space: nowrap;
+}
+
+.cr-s2__btn-icon {
+  flex-shrink: 0;
+  color: #F8F6F1;
+}
+/* ══════════════════════
+   SECTION 3 — MORE THAN EVENTS
+   ══════════════════════ */
+.cr-s3 {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 64px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.cr-s3__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0 0 40px;
+}
+
+.cr-s3__cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24px; /* assumption — horizontal gap between cards not specified in screenshots */
+  flex-wrap: wrap;
+}
+
+.cr-s3__card {
+  width: 317px;
+  min-height: 244px;
+  background-color: #FFF6EB;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.cr-s3__icon {
+  width: 91.38px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.cr-s3__text {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #F99F21;
+  margin: 0;
+}
+
+/* ══════════════════════
+   SECTION 4 — BEHIND THE SCENES TEAM
+   ══════════════════════ */
+.cr-s4 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 40px;
+  box-sizing: border-box;
+}
+
+.cr-s4__inner {
+  width: 1223px;
+  max-width: 100%;
+  background-color: #F99F21;
+  border-radius: 12px;
+  padding: 24px 0 24px 24px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cr-s4__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #FFFFFF;
+  width: 417px;
+  max-width: 100%;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.cr-s4__images {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.cr-s4__imgwrap {
+  position: relative;
+  width: 247px;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cr-s4__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cr-s4__badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 4px 16px;
+  border-radius: 10000px;
+  background-color: rgba(0, 0, 0, 0.6); /* assumption — flat #000000 shown in Figma, opacity added for legibility over photos */
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 12%;
+  color: #FFFFFF;
+  text-align: center;
+  white-space: nowrap;
+}
+/* ══════════════════════
+   SECTION 5 — MEMORABLE EXPERIENCES CARDS
+   ══════════════════════ */
+.cr-s5 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 0 40px;
+  box-sizing: border-box;
+}
+
+.cr-s5__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0 0 40px;
+}
+
+.cr-s5__cards {
+  width: 1223px;
+  max-width: 100%;
+  display: flex;
+  gap: 24px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cr-s5__cards::-webkit-scrollbar {
+  display: none;
+}
+
+.cr-s5__card {
+  width: 317px;
+  min-width: 317px;
+  height: 174px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+}
+
+.cr-s5__title {
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #F99F21;
+  margin: 0;
+}
+
+.cr-s5__text {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #F99F21;
+  margin: 0;
+}
+
+/* ══════════════════════
+   SECTION 6 — OPEN POSITIONS
+   ══════════════════════ */
+.cr-s6 {
+  width: 100%;
+  background-color: #F8F6F1;
+  padding: 64px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.cr-s6__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0 0 40px;
+}
+
+.cr-s6__layout {
+  width: 1223px;
+  max-width: 100%;
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+/* LEFT LIST — same fixed height as the detail panel; scrolls internally
+   rather than growing past it. */
+.cr-s6__list {
+  width: 328px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 818px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-right: 16px;
+}
+
+.cr-s6__list::-webkit-scrollbar {
+  display: none;
+}
+
+.cr-s6__scrollbar {
+  width: 8px;
+  height: 818px;
+  border-radius: 12px;
+  background-color: #E5E0D8;
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 16px;
+}
+
+.cr-s6__scrollbar-thumb {
+  position: absolute;
+  width: 8px;
+  background-color: #F99F21;
+  border-radius: 12px;
+  transition: top 0.15s ease;
+}
+
+.cr-s6__item {
+  width: 100%;
+  height: 159px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #D5D1CA;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cr-s6__item--active {
+  border-color: #F99F21;
+}
+
+.cr-s6__item--active .cr-s6__item-badge {
+  background-color: #F99F21;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cr-s6__item--active .cr-s6__item-title {
+  color: #FFFFFF;
+}
+
+.cr-s6__item--active .cr-s6__item-meta {
+  color: #F99F21;
+}
+
+.cr-s6__item-title {
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 120%;
+  color: #8F9496;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.cr-s6__item-meta {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  color: #8F9496;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.cr-s6__pin {
+  width: 14px;
+  height: 14px;
+  filter: brightness(0) saturate(100%) invert(62%) sepia(6%) saturate(250%) hue-rotate(160deg);
+}
+
+.cr-s6__item--active .cr-s6__pin,
+.cr-s6__detail .cr-s6__pin {
+  filter: none;
+}
+
+.cr-s6__divider {
+  display: inline-block;
+  width: 2px;
+  height: 26px;
+  background-color: currentColor;
+  margin: 0 4px;
+}
+
+/* RIGHT DETAIL PANEL — capped to the same height as the list; long job
+   descriptions scroll internally instead of stretching the panel taller. */
+.cr-s6__detail {
+  width: 856px;
+  max-width: 100%;
+  height: 818px;
+  background-color: #FFFFFF;
+  border-radius: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: hidden;
+}
+
+.cr-s6__detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cr-s6__detail-title {
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 100%;
+  color: #F99F21;
+  margin: 0 0 8px;
+}
+
+.cr-s6__detail-meta {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  color: #F99F21;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.cr-s6__detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cr-s6__share {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.cr-s6__apply-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  gap: 10px;
+  height: 46px;
+  background-color: #F99F21;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 100%;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.cr-s6__detail-subheading,
+.cr-s6__detail-subsubheading {
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-weight: 400;
+  font-size: 24px; /* assumption — heading size not directly captured in screenshots */
+  color: #F99F21;
+  margin: 0;
+}
+
+.cr-s6__detail-text {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  color: #F99F21;
+  margin: 0;
+}
+
+.cr-s6__detail-list {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 140%; /* assumption — bullet line-height not specified, added for readability */
+  color: #F99F21;
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ══════════════════════
+   SECTION 7 — VOICES FROM THE TEAM
+   ══════════════════════ */
+.cr-s7 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 0 40px;
+  box-sizing: border-box;
+}
+
+.cr-s7__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0 0 40px;
+}
+
+.cr-s7__cards {
+  width: 1223px;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cr-s7__cards::-webkit-scrollbar {
+  display: none;
+}
+
+.cr-s7__card {
+  width: 473px;
+  min-width: 473px;
+  height: 213px;
+  background-color: #FFF6EB;
+  border-radius: 12px;
+  padding: 12px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cr-s7__photo {
+  width: 202px;
+  height: 183px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #D9D9D9;
+}
+
+.cr-s7__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* assumption — internal text gap not specified */
+}
+
+.cr-s7__name {
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #2E2A26;
+  margin: 0;
+}
+
+.cr-s7__quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #4D4945;
+  margin: 0;
+}
+
+.cr-s7__role {
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #4D4945;
+  margin: 0;
+}
+
+/* ══════════════════════
+   SECTION 8 — READY TO CREATE SOMETHING EXTRAORDINARY (CTA)
+   ══════════════════════ */
+.cr-s8 {
+  width: 100%;
+  background-color: #F8F6F1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+
+.cr-s8__content {
+  width: 791px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.cr-s8__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px; /* assumption — gap between heading/subtext not separately specified in Figma */
+}
+
+.cr-s8__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0;
+}
+
+.cr-s8__subtext {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #FCA83C;
+  margin: 0;
+}
+
+.cr-s8__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 44px;
+  padding: 10px 16px;
+  background-color: #F99F21;
+  border: 1px solid rgba(236, 227, 214, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 18px;
+  letter-spacing: 0%;
+  color: #F8F6F1;
+  white-space: nowrap;
+}
+
+.cr-s8__btn-icon {
+  flex-shrink: 0;
+  color: #F8F6F1;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  /* Section 1 - Hero */
+  .cr-s1 {
+    height: 180px;
+  }
+
+  /* Section 2 - Intro */
+  .cr-s2 {
+    padding: 40px 16px;
+  }
+
+  .cr-s2__heading {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .cr-s2__subtext {
+    font-size: 16px;
+    line-height: 1.4;
+    width: 100% !important;
+  }
+
+  .cr-s2__btn {
+    font-size: 18px;
+  }
+
+  /* Section 3 - Cards */
+  .cr-s3 {
+    padding: 40px 16px;
+  }
+
+  .cr-s3__heading {
+    font-size: 28px !important;
+    margin-bottom: 24px;
+  }
+
+  .cr-s3__cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cr-s3__card {
+    width: 100% !important;
+    max-width: 320px;
+    min-height: auto;
+    padding: 24px 16px;
+  }
+
+  .cr-s3__text {
+    font-size: 18px;
+  }
+
+  /* Section 4 - Behind the scenes */
+  .cr-s4 {
+    padding: 0 16px 40px;
+  }
+
+  .cr-s4__inner {
+    flex-direction: column;
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  .cr-s4__heading {
+    font-size: 28px !important;
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .cr-s4__images {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .cr-s4__imgwrap {
+    width: 100% !important;
+    max-width: 280px;
+    height: 260px;
+    margin: 0 auto;
+  }
+
+  /* Section 5 - Memorable experiences */
+  .cr-s5 {
+    padding: 40px 16px;
+  }
+
+  .cr-s5__heading {
+    font-size: 28px !important;
+    margin-bottom: 24px;
+  }
+
+  .cr-s5__cards {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    overflow-x: visible;
+  }
+
+  .cr-s5__card {
+    width: 100% !important;
+    max-width: 320px;
+    min-width: auto !important;
+    height: auto !important;
+    padding: 24px 16px;
+    gap: 12px;
+  }
+
+  .cr-s5__title {
+    font-size: 20px;
+  }
+
+  .cr-s5__text {
+    font-size: 16px;
+  }
+
+  /* Section 6 - Open Positions */
+  .cr-s6 {
+    padding: 40px 16px;
+  }
+
+  .cr-s6__heading {
+    font-size: 28px !important;
+    margin-bottom: 24px;
+  }
+
+  .cr-s6__layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cr-s6__list {
+    width: 100% !important;
+    height: auto !important;
+    gap: 16px !important;
+    margin-right: 0 !important;
+  }
+
+  .cr-s6__item {
+    height: auto !important;
+    padding: 16px !important;
+  }
+
+  .cr-s6__item-title {
+    font-size: 18px !important;
+  }
+
+  .cr-s6__scrollbar {
+    display: none !important;
+  }
+
+  .cr-s6__detail {
+    width: 100% !important;
+    height: auto !important;
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+    overflow-y: visible !important;
+  }
+
+  .cr-s6__detail-top {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .cr-s6__detail-title {
+    font-size: 24px !important;
+  }
+
+  .cr-s6__detail-meta {
+    font-size: 16px !important;
+  }
+
+  .cr-s6__apply-btn {
+    width: 100% !important;
+    font-size: 20px !important;
+    justify-content: center;
+  }
+
+  .cr-s6__detail-subheading,
+  .cr-s6__detail-subsubheading {
+    font-size: 18px !important;
+  }
+
+  .cr-s6__detail-text,
+  .cr-s6__detail-list {
+    font-size: 16px !important;
+  }
+
+  /* Section 7 - Team voices */
+  .cr-s7 {
+    padding: 40px 16px;
+  }
+
+  .cr-s7__heading {
+    font-size: 28px !important;
+    margin-bottom: 24px;
+  }
+
+  .cr-s7__cards {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    overflow-x: visible;
+  }
+
+  .cr-s7__card {
+    width: 100% !important;
+    min-width: auto !important;
+    height: auto !important;
+    flex-direction: column !important;
+    padding: 24px 16px !important;
+    gap: 16px !important;
+  }
+
+  .cr-s7__photo {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50% !important;
+  }
+
+  .cr-s7__info {
+    text-align: center;
+  }
+
+  .cr-s7__quote {
+    font-size: 18px !important;
+    text-align: center;
+  }
+
+  .cr-s7__name {
+    font-size: 16px !important;
+  }
+
+  .cr-s7__role {
+    font-size: 14px !important;
+  }
+
+  /* Section 8 - CTA */
+  .cr-s8 {
+    padding: 40px 16px;
+  }
+
+  .cr-s8__content {
+    gap: 20px;
+  }
+
+  .cr-s8__heading {
+    font-size: 28px !important;
+  }
+
+  .cr-s8__subtext {
+    font-size: 18px !important;
+  }
+
+  .cr-s8__btn {
+    width: 100% !important;
+    justify-content: center;
+    font-size: 18px !important;
+  }
+}

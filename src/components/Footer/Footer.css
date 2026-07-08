@@ -1,0 +1,264 @@
+/* ── FOOTER ── */
+.f-footer {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 534px;
+  margin: 0 auto;
+  background: #AF711F;
+  box-sizing: border-box;
+  padding: 76px 75px;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+/* ── MAIN ROW ── */
+.f-footer__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* ── Col 1: Brand ── */
+.f-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.f-footer__logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.f-footer__logo {
+  width: 134px;
+  object-fit: contain;
+}
+
+.f-footer__logo-sub {
+  font-family: 'Gilroy-Medium', 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  line-height: 100%;
+  text-align: center;
+  align-self: flex-start;
+  padding-left: 4px;
+}
+
+.f-footer__address {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #F8F6F1;
+  line-height: 100%;
+  text-align: justify;
+  margin: 0;
+}
+
+.f-footer__tagline {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #F8F6F1;
+  line-height: 20px;
+  text-align: justify;
+  margin: 0;
+}
+
+/* ── Badges ── */
+.f-footer__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.f-footer__badges-row2 {
+  display: flex;
+  gap: 10px;
+}
+
+.f-footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Gilroy-Medium', 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #F99F21;
+  letter-spacing: 0.12em;
+  line-height: 16px;
+  border: 0.51px solid #E08F21;
+  border-radius: 999px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  background: #F8F6F1;
+}
+
+/* ── Nav columns ── */
+.f-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.f-footer__col-heading {
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #F8F6F1;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+.f-footer__col-heading--mt {
+  margin-top: 16px;
+}
+
+.f-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f-footer__link {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #F8F6F1;
+  line-height: 22px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  display: inline-block;
+}
+
+.f-footer__link:hover {
+  opacity: 0.75;
+}
+
+/* ── Quick Contact WhatsApp row ── */
+.f-footer__contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.f-footer__wa-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ── DIVIDER ── */
+.f-footer__divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(248, 246, 241, 0.30);
+}
+
+/* ── BOTTOM BAR ── */
+.f-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 48px;
+  width: 100%;
+}
+
+.f-footer__copy {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #ECE8E2;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+
+.f-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.f-footer__legal-link {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #ECE8E2;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.f-footer__legal-link:hover {
+  opacity: 0.7;
+}
+
+/* ── Mobile Viewport Styling ── */
+@media (max-width: 768px) {
+  .f-footer {
+    padding: 40px 16px 32px;
+    gap: 32px;
+    min-height: auto;
+  }
+
+  .f-footer__main {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .f-footer__brand {
+    width: 100%;
+  }
+
+  .f-footer__address {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .f-footer__tagline {
+    font-size: 14px;
+  }
+
+  .f-footer__badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .f-footer__col {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .f-footer__link {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .f-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .f-footer__legal {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}

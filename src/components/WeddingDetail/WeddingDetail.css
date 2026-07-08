@@ -1,0 +1,811 @@
+/* ══════════════════════════════════════
+   WEDDING DETAIL — SECTION 1
+   Paste into WeddingDetail.css
+   ══════════════════════════════════════ */
+
+/* ── Page wrapper ── */
+.wd-s1 {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 68px 109px 80px 109px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+/* ══════════════════════
+   HERO STRIP
+   ══════════════════════ */
+.wd-s1__hero-strip {
+  width: 100%;
+  height: 265px;
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.wd-s1__hero-img {
+  flex: 1;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Left image — rounded left corners only */
+  border-radius: 0;
+}
+
+/* First image — left radius */
+.wd-s1__hero-img:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+/* Last image — right radius */
+.wd-s1__hero-img:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* ══════════════════════
+   TITLE
+   ══════════════════════ */
+.wd-s1__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0 0 16px 0;
+}
+
+/* ══════════════════════
+   META ROW
+   ══════════════════════ */
+/* ── Ticker outer wrapper — clips overflow ── */
+.wd-s1__meta-ticker {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* ── Scrolling strip ── */
+.wd-s1__meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: wd-meta-scroll 18s linear infinite;
+}
+
+/* ── One copy of the items ── */
+.wd-s1__meta-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  flex-shrink: 0;
+  padding-right: 32px;
+}
+
+@keyframes wd-meta-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.wd-s1__meta-label {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #4D4945;
+}
+
+.wd-s1__meta-value {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #4D4945;
+}
+
+/* Bullet separator — 16px on each side */
+.wd-s1__meta-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4D4945;
+  flex-shrink: 0;
+  display: inline-block;
+  margin: 0 -16px;
+}
+
+/* ══════════════════════
+   EVENT TABS ROW
+   (Complete Event / Vision / Challenge / Solution)
+   ══════════════════════ */
+.wd-s1__event-tabs {
+  width: 928px;
+  height: 49px;
+  background: #FFF6EB;
+  border-radius: 12px;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  align-self: center;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.wd-s1__event-tab {
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0;
+  background: transparent;
+  color: #FCA83C;
+  font-family: 'Gilroy-Regular';
+  font-weight: 400;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wd-s1__event-tab:first-child:not(.wd-s1__event-tab--active) { border-radius: 12px 0 0 12px; }
+.wd-s1__event-tab:last-child:not(.wd-s1__event-tab--active)  { border-radius: 0 12px 12px 0; }
+
+/* Active tab — filled orange */
+.wd-s1__event-tab--active {
+  background: #FCA83C;
+  color: #FFFFFF;
+  font-family: 'Gilroy-SemiBold';
+  border-radius: 12px;
+}
+
+/* ══════════════════════
+   PHOTO FILTER TABS
+   (All / Bride & Bride Groom / Wedding / Reception)
+   ══════════════════════ */
+.wd-s1__photo-tabs {
+  width: 1040px;
+  height: 41px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-self: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.wd-s1__photo-tab {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0 0 10px 0;
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #FCA83C;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Active tab text — SemiBold */
+.wd-s1__photo-tab--active {
+  font-family: 'Gilroy-SemiBold';
+  font-weight: 400;
+}
+
+/* Orange underline bar — 242×4px, radius 8px */
+.wd-s1__photo-tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 242px;
+  height: 4px;
+  background: #FCA83C;
+  border-radius: 8px;
+}
+
+/* ══════════════════════
+   PHOTO GRID
+   ══════════════════════ */
+.wd-s1__photo-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Row containers ── */
+.wd-s1__photo-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ── ODD rows (1, 3): 3 cols — ratio ~297 : 572 : 254 ── */
+/* col1 */
+.wd-s1__photo--r1c1 {
+  width: 254px;
+  height: 446px;
+  flex-shrink: 0;
+}
+
+/* col2 */
+.wd-s1__photo--r1c2 {
+  flex: 1;          /* takes remaining space */
+  height: 381px;
+  align-self: flex-end; /* bottom-align so tops vary */
+}
+
+/* col3 */
+.wd-s1__photo--r1c3 {
+  width: 254px;
+  height: 381px;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+/* ── EVEN rows (2, 4): 2 cols ── */
+.wd-s1__photo--r2c1 {
+  flex: 1;
+  height: 320px;
+}
+
+.wd-s1__photo--r2c2 {
+  flex: 1;
+  height: 320px;
+}
+
+/* ── Individual card ── */
+.wd-s1__photo-card {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* First card in first row — orange border (featured/selected) */
+.wd-s1__photo-card--featured {
+  border: 1.5px solid #FCA83C;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════
+   LOGO BELOW GRID
+   ══════════════════════ */
+.wd-s1__logo-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.wd-s1__logo {
+  width: 127px;
+  height: auto;
+  display: block;
+}
+
+/* Hover — elevate all cards with border + shadow */
+.wd-s1__photo-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+}
+
+.wd-s1__photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  border: 1.5px solid #FCA83C;
+  box-sizing: border-box;
+}
+
+.wd-s1__photo-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+/* ══════════════════════
+   VISION TAB CONTENT
+   ══════════════════════ */
+.wd-s1__vision {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 8px;
+}
+
+/* ── Image collage — left side ── */
+.wd-s1__vision-collage {
+  position: relative;
+  width: 300px;
+  height: 690px;
+  flex-shrink: 0;
+}
+
+.wd-s1__vision-img {
+  position: absolute;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image 1 — top, base layer */
+.wd-s1__vision-img--1 {
+  top: 0;
+  left: 0;
+  width: 296px;
+  height: 276px;
+  z-index: 1;
+}
+
+/* Image 2 — placed ON TOP of images 1 & 3, overlapping middle */
+.wd-s1__vision-img--2 {
+  top: 222px;
+  left: 40px;
+  width: 266px;
+  height: 250px;
+  z-index: 3;
+}
+
+/* Image 3 — below, sits behind image 2's bottom overlap */
+.wd-s1__vision-img--3 {
+  top: 428px;
+  left: 0;
+  width: 300px;
+  height: 262px;
+  border-radius: 16px;
+  object-position: center top;
+  z-index: 1;
+}
+
+/* ── Text column — right side ── */
+.wd-s1__vision-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 208px;
+  padding-bottom: 208px;
+}
+
+.wd-s1__vision-para {
+  background: #FFF6EB;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+}
+
+.wd-s1__vision-para b {
+  font-family: 'Gilroy-SemiBold';
+  font-weight: 400;
+  color: #4D4945;
+}
+
+/* ── Logo spacing variant for Vision (shorter content above) ── */
+.wd-s1__logo-wrap--vision {
+  margin-top: 40px;
+}
+
+/* ── Override body cream background for Recent Glimpses in WeddingDetail ── */
+.wd-page .pw-s3 {
+  background: #FFFFFF;
+}
+
+/* ══════════════════════
+   CHALLENGE TAB CONTENT
+   ══════════════════════ */
+
+/* ── Outer wrapper — collage + text stacked vertically ── */
+.wd-s1__challenge {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+/* ── Collage container — relative positioning canvas ── */
+/* Figma: 1004 × 505, centered with ~218px side margins inside the 1222px content area */
+.wd-s1__challenge-collage {
+  position: relative;
+  width: 1004px;
+  max-width: 100%;
+  height: 505px;
+  align-self: center;
+}
+
+.wd-s1__challenge-img {
+  position: absolute;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Image 1 — top-left, b&w, two men — 209×243 */
+.wd-s1__challenge-img--1 {
+  top: 0;
+  left: 134px;
+  width: 209px;
+  height: 243px;
+  z-index: 1;
+}
+
+/* Image 2 — center, tall, couple at table — 278×323 (overlaps rows) */
+.wd-s1__challenge-img--2 {
+  top: 21px;
+  left: 358px;
+  width: 278px;
+  height: 323px;
+  z-index: 2;
+}
+
+/* Image 3 — top-right, woman draping garland — 353×222 */
+.wd-s1__challenge-img--3 {
+  top: 0;
+  left: 651px;
+  width: 353px;
+  height: 222px;
+  z-index: 1;
+}
+
+/* Image 4 — bottom-left, man in red + woman — 343×216 */
+.wd-s1__challenge-img--4 {
+  top: 258px;
+  left: 0;
+  width: 343px;
+  height: 216px;
+  z-index: 1;
+}
+
+/* Image 5 — bottom-right, man arranging flowers — 176×247 */
+.wd-s1__challenge-img--5 {
+  top: 258px;
+  left: 651px;
+  width: 176px;
+  height: 247px;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+/* ── Paragraph below collage — full width card ── */
+.wd-s1__challenge-para {
+  width: 100%;
+  max-width: 1160px;
+  background: #FFF6EB;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+}
+
+/* ── Logo spacing variant for Challenge ── */
+.wd-s1__logo-wrap--challenge {
+  margin-top: 16px;
+}
+
+/* ══════════════════════
+   SOLUTION TAB CONTENT
+   ══════════════════════ */
+
+/* ── Outer wrapper — collage + text stacked vertically ── */
+.wd-s1__solution {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+/* ── Collage container — relative positioning canvas ── */
+/* Figma: spans left:237 to left:866+337=1203, top:698 to top:937+310=1247 (height ~549) */
+.wd-s1__solution-collage {
+  position: relative;
+  width: 1003px;
+  max-width: 100%;
+  height: 549px;
+  align-self: center;
+}
+
+.wd-s1__solution-img {
+  position: absolute;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Image 1 — top-left, red mandap/hall interior — 258×176 */
+.wd-s1__solution-img--1 {
+  top: 0;
+  left: 0;
+  width: 258px;
+  height: 176px;
+  z-index: 1;
+}
+
+/* Image 2 — top-center, green leaf garland on pillar — 335×226 */
+.wd-s1__solution-img--2 {
+  top: 0;
+  left: 276px;
+  width: 335px;
+  height: 226px;
+  z-index: 1;
+}
+
+/* Image 3 — bottom-left, narrow pillar decor — 257.95×274 */
+.wd-s1__solution-img--3 {
+  top: 189px;
+  left: 0;
+  width: 258px;
+  height: 274px;
+  z-index: 1;
+}
+
+/* Image 4 — right side, tall, spans both rows — 337×376 */
+.wd-s1__solution-img--4 {
+  top: 0;
+  left: 629px;
+  width: 337px;
+  height: 376px;
+  z-index: 2;
+}
+
+/* Image 5 — bottom-center, floral walkway arrangement — 333×310 */
+.wd-s1__solution-img--5 {
+  top: 239px;
+  left: 278px;
+  width: 333px;
+  height: 310px;
+  z-index: 1;
+}
+
+/* ── Paragraph below collage — full width card ── */
+.wd-s1__solution-para {
+  width: 100%;
+  max-width: 1160px;
+  background: #FFF6EB;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+}
+
+/* ── Logo spacing variant for Solution ── */
+.wd-s1__logo-wrap--solution {
+  margin-top: 16px;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  .wd-s1 {
+    padding: 30px 16px;
+  }
+
+  /* Hero strip */
+  .wd-s1__hero-strip {
+    height: auto !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .wd-s1__hero-img {
+    width: 100% !important;
+    height: 180px !important;
+    border-radius: 8px !important;
+  }
+
+  .wd-s1__title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  /* Meta ticker font size */
+  .wd-s1__meta-label,
+  .wd-s1__meta-value {
+    font-size: 16px !important;
+  }
+
+  .wd-s1__meta-track {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  /* Event tabs */
+  .wd-s1__event-tabs {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    margin-bottom: 24px !important;
+  }
+
+  .wd-s1__event-tab {
+    width: 100% !important;
+    height: 44px !important;
+    background: #FFF6EB !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    flex: none !important;
+  }
+
+  /* Photo tabs */
+  .wd-s1__photo-tabs {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .wd-s1__photo-tab {
+    width: 100% !important;
+    font-size: 16px !important;
+    padding: 8px 0 !important;
+  }
+
+  .wd-s1__photo-tab-bar {
+    display: none !important;
+  }
+
+  /* Photo grid */
+  .wd-s1__photo-grid {
+    gap: 16px !important;
+  }
+
+  .wd-s1__photo-row {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .wd-s1__photo-card {
+    width: 100% !important;
+    height: 240px !important;
+    max-width: none !important;
+    align-self: stretch !important;
+  }
+
+  /* Vision tab */
+  .wd-s1__vision {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .wd-s1__vision-collage {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    justify-content: center !important;
+  }
+
+  .wd-s1__vision-img {
+    position: static !important;
+    width: calc(33.3% - 8px) !important;
+    height: 100px !important;
+  }
+
+  .wd-s1__vision-text {
+    padding: 0 !important;
+  }
+
+  .wd-s1__vision-para {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    padding: 16px !important;
+  }
+
+  /* Challenge tab */
+  .wd-s1__challenge {
+    gap: 20px !important;
+  }
+
+  .wd-s1__challenge-collage {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    justify-content: center !important;
+  }
+
+  .wd-s1__challenge-img {
+    position: static !important;
+    width: calc(33.3% - 8px) !important;
+    height: 100px !important;
+  }
+
+  .wd-s1__challenge-para {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    padding: 16px !important;
+  }
+
+  /* Solution tab */
+  .wd-s1__solution {
+    gap: 20px !important;
+  }
+
+  .wd-s1__solution-collage {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    justify-content: center !important;
+  }
+
+  .wd-s1__solution-img {
+    position: static !important;
+    width: calc(33.3% - 8px) !important;
+    height: 100px !important;
+  }
+
+  .wd-s1__solution-para {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    padding: 16px !important;
+  }
+}

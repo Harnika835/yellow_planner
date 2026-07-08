@@ -1,0 +1,382 @@
+import React, { useState, useEffect } from 'react';
+import './Services.css';
+import '../Portfolio/Portfolio.css';
+import '../PortfolioWeddings/PortfolioWeddings.css';
+import ConsultationModal from '../ConsultationModal/ConsultationModal';
+
+const RoundedStar = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+      fill="#FCA83C" stroke="#FCA83C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const testimonials = [
+  { img: '/images/review-1.png', name: 'Esha and Karthik',    stars: 5, text: 'Hey!\nFirstly I wanted to thank you Harika for everything you and your team have done to make my vision become reality! I loved every small detail you incorporated and loved all t...' },
+  { img: '/images/review-2.png', name: 'Hasitha and Nehal',   stars: 4, text: 'Thank you so much Yellow planners team ❤️ Each and every single person here put all the effort they could to make the last weekend as amazing it was. Everyone loved all the arrangements at the venue an......' },
+  { img: '/images/review-3.png', name: 'Meghna and Preetam',  stars: 5, text: 'We cannot express enough how thrilled we are with the wedding planning services provided. From the very beginning, your team went above and beyond to ensure our dream wedding came to life. Their dedica......' },
+];
+
+const STEPS = ['discover', 'plan', 'design', 'coordinate', 'celebrate'];
+const STEP_CONNECTOR = { discover: 0, plan: 1, design: 2, coordinate: 3, celebrate: -1 };
+// Corner radius of the L-shaped connectors below (currently 32 — was 20). Raise/lower this
+// value and recompute the "C" control points to change how curvy the corners look.
+const CONNECTORS = [
+  {
+    path: 'M 76 152 L 76 165 C 76 209.18, 111.82 245, 156 245 L 234 245',
+    diamonds: [{ x: 70, y: 146, cx: 76, cy: 152 }, { x: 228, y: 239, cx: 234, cy: 245 }],
+  },
+  {
+    path: 'M 310 169 L 310 156 C 310 111.82, 345.82 76, 390 76 L 466 76',
+    diamonds: [{ x: 304, y: 163, cx: 310, cy: 169 }, { x: 460, y: 70, cx: 466, cy: 76 }],
+  },
+  {
+    path: 'M 618 76 L 696 76 C 740.18, 76, 776 111.82, 776 156 L 776 169',
+    diamonds: [{ x: 612, y: 70, cx: 618, cy: 76 }, { x: 770, y: 163, cx: 776, cy: 169 }],
+  },
+  {
+    path: 'M 852 245 L 928 245 C 972.18, 245, 1008 209.18, 1008 165 L 1008 152',
+    diamonds: [{ x: 846, y: 239, cx: 852, cy: 245 }, { x: 1002, y: 146, cx: 1008, cy: 152 }],
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Do you only plan weddings?',
+    answer: 'No — while weddings are our specialty, we also plan corporate events, engagements, birthdays, and other celebrations.',
+  },
+  {
+    question: 'Do you provide decor services?',
+    answer: 'Yes, our in-house design team handles everything from concept to execution, including florals, lighting, and themed setups.',
+  },
+  {
+    question: 'Can you manage destination events?',
+    answer: 'Absolutely — we coordinate venues, vendors, and logistics for destination weddings and events across India and abroad.',
+  },
+];
+
+const SERVICES_DATA = {
+  'wedding-planning': {
+    title: 'Wedding Planning',
+    image: '/images/sv-mandap-icon.png',
+    pills: [
+      { text: 'Budget Planning', class: 'sv-s3__pill--wp-budget' },
+      { text: 'Timeline Planning', class: 'sv-s3__pill--wp-timeline' },
+      { text: 'Vendor Coordination', class: 'sv-s3__pill--wp-vendor' },
+      { text: 'Venue Shortlisting', class: 'sv-s3__pill--wp-venue' },
+      { text: 'Guest Management', class: 'sv-s3__pill--wp-guest' },
+    ]
+  },
+  'decor-design': {
+    title: 'Decor & Design',
+    image: '/images/sv-decor-icon.png',
+    pills: [
+      { text: 'Theme Development', class: 'sv-s3__pill--dd-theme' },
+      { text: 'Mood Boards', class: 'sv-s3__pill--dd-mood' },
+      { text: 'Floral Styling', class: 'sv-s3__pill--dd-floral' },
+      { text: 'Stage Styling', class: 'sv-s3__pill--dd-stage' },
+      { text: 'Venue Styling', class: 'sv-s3__pill--dd-venue' },
+    ]
+  },
+  'event-management': {
+    title: 'Event Management',
+    image: '/images/sv-event-icon.png',
+    pills: [
+      { text: 'Hospitality', class: 'sv-s3__pill--em-hospitality' },
+      { text: 'Logistics', class: 'sv-s3__pill--em-logistics' },
+      { text: 'Vendor Management', class: 'sv-s3__pill--em-vendor' },
+      { text: 'On-Ground Execution', class: 'sv-s3__pill--em-execution' },
+    ]
+  }
+};
+
+export default function Services() {
+  const [activeStep, setActiveStep] = useState('discover');
+  const [openFaq, setOpenFaq] = useState(null);
+  const [showConsultation, setShowConsultation] = useState(false);
+  const [activeService, setActiveService] = useState('wedding-planning');
+
+  useEffect(() => {
+    let i = 0;
+    const timer = setInterval(() => {
+      i = (i + 1) % STEPS.length;
+      setActiveStep(STEPS[i]);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="services-page">
+
+      {/* ── SECTION 1 — HERO ── */}
+      <section className="sv-s1">
+        <span className="sv-s1__eyebrow">SERVICES</span>
+        <h1 className="sv-s1__title">Creating Extraordinary Celebrations, End To End</h1>
+        <p className="sv-s1__subtitle">
+          From planning and design to flawless execution, we manage every detail so you can focus on making memories.
+        </p>
+        <div className="sv-s1__stats">
+          1000+ Events&nbsp;&nbsp;|&nbsp;&nbsp;12+ Years&nbsp;&nbsp;|&nbsp;&nbsp;100+ Trusted Vendors
+        </div>
+      </section>
+
+      {/* ── SECTION 2 — EVERYTHING YOU NEED ── */}
+      <section className="sv-s2">
+        <h2 className="sv-s2__title">Everything You Need, Under One Roof</h2>
+
+        <div className="sv-s2__cards">
+          <div
+            className={`sv-s2__card ${activeService === 'wedding-planning' ? 'sv-s2__card--active' : ''}`}
+            onClick={() => setActiveService('wedding-planning')}
+          >
+            <img src="/images/sv-icon-wedding-planning.png" alt="Wedding Planning" className="sv-s2__card-icon" />
+            <h3 className="sv-s2__card-title">Wedding Planning</h3>
+            <p className="sv-s2__card-desc">Turning your vision into a celebration that feels uniquely yours.</p>
+          </div>
+
+          <div
+            className={`sv-s2__card ${activeService === 'decor-design' ? 'sv-s2__card--active' : ''}`}
+            onClick={() => setActiveService('decor-design')}
+          >
+            <img src="/images/sv-icon-decor-design.png" alt="Decor &amp; Design" className="sv-s2__card-icon" />
+            <h3 className="sv-s2__card-title">Decor &amp; Design</h3>
+            <p className="sv-s2__card-desc">Creating immersive experiences through thoughtful design and storytelling.</p>
+          </div>
+
+          <div
+            className={`sv-s2__card ${activeService === 'event-management' ? 'sv-s2__card--active' : ''}`}
+            onClick={() => setActiveService('event-management')}
+          >
+            <img src="/images/sv-icon-event-management.png" alt="Event Management" className="sv-s2__card-icon" />
+            <h3 className="sv-s2__card-title">Event Management</h3>
+            <p className="sv-s2__card-desc">Ensuring every moment unfolds seamlessly.</p>
+          </div>
+        </div>
+      </section>
+      {/* ── SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED ── */}
+<section className="sv-s3">
+  <h2 className="sv-s3__title">{SERVICES_DATA[activeService].title}</h2>
+  <p className="sv-s3__subtitle">What's Included</p>
+
+  <div className="sv-s3__radial">
+    <img
+      src={SERVICES_DATA[activeService].image}
+      alt={SERVICES_DATA[activeService].title}
+      className="sv-s3__radial-img"
+    />
+
+    {SERVICES_DATA[activeService].pills.map((pill, idx) => (
+      <span key={idx} className={`sv-s3__pill ${pill.class}`}>
+        {pill.text}
+      </span>
+    ))}
+  </div>
+
+  <div className="sv-s3__actions">
+    <button className="sv-s3__btn sv-s3__btn--primary" onClick={() => setShowConsultation(true)}>
+      BOOK A CONSULTATION
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </svg>
+    </button>
+    <button className="sv-s3__btn sv-s3__btn--secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4.1-1.1L3 20l1.1-5.4A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z" />
+      </svg>
+      WHATSAPP US
+    </button>
+  </div>
+</section>
+
+      {/* ── SECTION 4 — HOW WE BRING CELEBRATIONS TO LIFE ── */}
+      <section className="sv-s4">
+        <div className="sv-s4__inner">
+          <h2 className="sv-s4__title">How We Bring Celebrations to Life</h2>
+
+          <div className="sv-s4__flow">
+            <svg className="sv-s4__connector" viewBox="0 0 1084 321" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              {CONNECTORS.map((conn, idx) => {
+                const active = STEP_CONNECTOR[activeStep] === idx;
+                return (
+                  <g key={idx}>
+                    <path
+                      d={conn.path}
+                      className={active ? 'sv-s4__conn--active' : 'sv-s4__conn--inactive'}
+                      fill="none"
+                    />
+                    {conn.diamonds.map((d, di) => (
+                      <rect
+                        key={di}
+                        x={d.x} y={d.y}
+                        width="12" height="12"
+                        className={active ? 'sv-s4__diamond--active' : 'sv-s4__diamond--inactive'}
+                        transform={`rotate(45 ${d.cx} ${d.cy})`}
+                      />
+                    ))}
+                  </g>
+                );
+              })}
+            </svg>
+
+            {[
+              { key: 'discover',   label: 'Discover',   icon: '/images/au-proc-discover.png' },
+              { key: 'plan',       label: 'Plan',       icon: '/images/au-proc-plan.png' },
+              { key: 'design',     label: 'Design',     icon: '/images/au-proc-design.png' },
+              { key: 'coordinate', label: 'Coordinate', icon: '/images/au-proc-coordinate.png' },
+              { key: 'celebrate',  label: 'Celebrate',  icon: '/images/au-proc-celebrate.png' },
+            ].map(({ key, label, icon }) => (
+              <div
+                key={key}
+                className={`sv-s4__step sv-s4__step--${key}${activeStep === key ? ' sv-s4__step--active' : ''}`}
+              >
+                <img src={icon} alt={label} className="sv-s4__step-icon" />
+                <span className="sv-s4__step-label">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* ── SECTION 5 — EVERY GUEST MATTERS ── */}
+<section className="sv-s5">
+  <h2 className="sv-s5__title">Every Guest Matters</h2>
+  <p className="sv-s5__subtitle">
+    Creating seamless experiences from the moment an invitation is sent until the final farewell.
+  </p>
+
+  <div className="sv-s5__row sv-s5__row--three">
+    <div className="sv-s5__item">
+      <img src="/images/sv-icon-rsvp.png" alt="RSVP Management" className="sv-s5__item-icon" />
+      <span className="sv-s5__item-label">RSVP Management</span>
+    </div>
+    <div className="sv-s5__item">
+      <img src="/images/sv-icon-guest-communication.png" alt="Guest Communication" className="sv-s5__item-icon" />
+      <span className="sv-s5__item-label">Guest Communication</span>
+    </div>
+    <div className="sv-s5__item">
+      <img src="/images/sv-icon-room-allocation.png" alt="Room Allocation" className="sv-s5__item-icon" />
+      <span className="sv-s5__item-label">Room Allocation</span>
+    </div>
+  </div>
+
+  <div className="sv-s5__row sv-s5__row--two">
+    <div className="sv-s5__item">
+      <img src="/images/sv-icon-hospitality.png" alt="Hospitality" className="sv-s5__item-icon" />
+      <span className="sv-s5__item-label">Hospitality</span>
+    </div>
+    <div className="sv-s5__item">
+      <img src="/images/sv-icon-departure-assistance.png" alt="Departure Assistance" className="sv-s5__item-icon" />
+      <span className="sv-s5__item-label">Departure Assistance</span>
+    </div>
+  </div>
+
+  <button className="sv-s5__btn" onClick={() => setShowConsultation(true)}>
+    Request Quote
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  </button>
+</section>
+
+      {/* ── SECTION 6 — CLIENT TESTIMONIALS ── */}
+      <section className="p-s2">
+        <h2 className="p-s2__title">Client Testimonials</h2>
+        <div className="p-s2__cards">
+          {testimonials.map((card, i) => (
+            <div className="p-s2__card" key={i}>
+              <img src={card.img} alt={card.name} className="p-s2__card-img" />
+              <div className="p-s2__card-body">
+                <span className="p-s2__card-name">{card.name}</span>
+                <div className="p-s2__card-stars">
+                  {Array.from({ length: card.stars }).map((_, j) => (
+                    <RoundedStar key={j} size={16} />
+                  ))}
+                </div>
+                <p className="p-s2__card-text">{card.text}</p>
+                <button className="p-s2__read-more">
+                  Read More
+                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SECTION 7 — FAQ ── */}
+      <section className="sv-s7">
+        <h2 className="sv-s7__title">Frequently Asked Questions</h2>
+
+        <div className="sv-s7__list">
+          {faqItems.map((item, i) => (
+            <div className="sv-s7__item" key={i}>
+              <button
+                className="sv-s7__question"
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              >
+                <span>{item.question}</span>
+                <svg
+                  width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" strokeWidth="2"
+                  strokeLinecap="round" strokeLinejoin="round"
+                  className={`sv-s7__caret${openFaq === i ? ' sv-s7__caret--open' : ''}`}
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              {openFaq === i && (
+                <p className="sv-s7__answer">{item.answer}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SECTION 8 — CTA BANNER ── */}
+      <section className="sv-s8">
+        <h2 className="sv-s8__title">Let's Create Something Extraordinary Together</h2>
+        <p className="sv-s8__subtitle">Tell us about your event and we'll help bring it to life.</p>
+        <button className="sv-s8__btn" onClick={() => setShowConsultation(true)}>
+          START PLANNING
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </section>
+
+      {/* ── SECTION 9 — RECENT GLIMPSES ── */}
+      <section className="pw-s3">
+        <h2 className="pw-s3__title">Recent Glimpses</h2>
+        <div className="pw-s3__row">
+          {[
+            { img: '/images/glimpse-1.jpg', name: 'Samyuktha & Vedh', location: 'Hyderabad', textTop: false },
+            { img: '/images/glimpse-2.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: true  },
+            { img: '/images/glimpse-3.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+            { img: '/images/glimpse-4.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+            { img: '/images/glimpse-5.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+          ].map((card, i) => (
+            <div key={i} className={`pw-s3__card ${i % 2 === 0 ? 'pw-s3__card--down' : 'pw-s3__card--up'}`}>
+              <img src={card.img} alt={card.name} className="pw-s3__card-img" />
+              <div className={`pw-s3__card-info${card.textTop ? ' pw-s3__card-info--top' : ''}`}>
+                <span className="pw-s3__card-name">{card.name}</span>
+                <span className="pw-s3__card-location">
+                  <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  {card.location}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ConsultationModal isOpen={showConsultation} onClose={() => setShowConsultation(false)} />
+    </div>
+  );
+}

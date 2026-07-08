@@ -1,0 +1,787 @@
+/* ══════════════════════════════════════
+   LIGHTBOX
+   ══════════════════════════════════════ */
+.pw-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.pw-lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 10;
+}
+
+.pw-lightbox__arrow {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 64px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.pw-lightbox__arrow:hover {
+  color: #FCA83C;
+}
+
+.pw-lightbox__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 660px;
+  width: 90vw;
+}
+
+.pw-lightbox__logo {
+  width: 134px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  margin-bottom: 10px;
+}
+
+.pw-lightbox__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 12px 0;
+  align-self: flex-start;
+}
+
+.pw-lightbox__img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+.pw-lightbox__counter {
+  font-family: 'Gilroy-Regular';
+  font-size: 16px;
+  color: #fff;
+  margin-top: 12px;
+}
+
+/* ══════════════════════════════════════
+   PORTFOLIO WEDDINGS PAGE
+   ══════════════════════════════════════ */
+.pw-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════
+   SECTION 1 — WEDDING GRID
+   ══════════════════════════════════════ */
+.pw-s1 {
+  width: 100%;
+  background: #FFEDD8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 68px 228px 80px 228px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+/* ── Filter tabs — same style as portfolio page ── */
+.pw-s1__tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 36px;
+  width: 834px;
+  margin-bottom: 40px;
+}
+
+.pw-s1__tab {
+  width: 254px;
+  height: 49px;
+  background: #FFF6EB;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Active tab — Weddings orange */
+.pw-s1__tab--active {
+  background: #F99F21;
+  box-shadow: 0 4px 16px rgba(249, 159, 33, 0.35);
+}
+
+.pw-s1__tab--active .pw-s1__tab-label {
+  color: #FFFFFF;
+}
+
+.pw-s1__tab--active .pw-s1__tab-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Tab label */
+.pw-s1__tab-label {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #C78020;
+  transition: color 0.2s ease;
+}
+
+/* Tab icon */
+.pw-s1__tab-icon {
+  width: 24px;
+  height: 29px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: filter 0.2s ease;
+}
+
+/* ── Section title ── */
+.pw-s1__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0 0 40px 0;
+}
+
+/* ── 4-column grid ── */
+.pw-s1__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 204px);
+  grid-template-rows: repeat(3, 331px);
+  gap: 24px;
+  width: fit-content;
+}
+
+/* ── Single card ── */
+.pw-s1__card {
+  width: 204px;
+  height: 331px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+
+/* Hover — orange glow */
+.pw-s1__card:hover {
+  box-shadow: 0 0 0 2.5px #FFB965, 0 8px 24px rgba(255, 185, 101, 0.35);
+}
+
+/* Card image */
+.pw-s1__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+
+/* Gradient overlay — bottom */
+.pw-s1__card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  padding: 16px 12px 12px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Couple name */
+.pw-s1__card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 100%;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Location */
+.pw-s1__card-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.pw-s1__card-location svg {
+  flex-shrink: 0;
+}
+/* ══════════════════════════════════════
+   SECTION 2 — RECENT PROJECTS
+   ══════════════════════════════════════ */
+.pw-s2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 185px 80px 185px;
+  box-sizing: border-box;
+  gap: 24px;
+  background: #FFFFFF;
+}
+
+/* ── Inner wrapper — sized to cards width so header aligns with cards ── */
+.pw-s2__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: fit-content;
+}
+
+/* ── Header row ── */
+.pw-s2__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Title — same as p-s1__recent-title */
+.pw-s2__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0;
+}
+
+/* Arrow — same as p-s1__recent-arrow */
+.pw-s2__arrow {
+  font-size: 22px;
+  color: #FCA83C;
+  display: inline-block;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ── Cards row ── */
+.pw-s2__cards {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 96px;
+  width: 100%;
+}
+
+/* Single card — matches p-s1__card */
+.pw-s2__card {
+  width: 280px;
+  height: 380px;
+  background: transparent;
+  border-radius: 12px;
+  padding: 4px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+}
+
+.pw-s2__card:hover {
+  width: 318px;
+  height: 428px;
+  background: #FFD39F;
+}
+
+/* Card image */
+.pw-s2__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Overlay gradient — hidden until hover */
+.pw-s2__card-overlay {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.80) 0%,
+    rgba(0, 0, 0, 0.50) 40%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  padding: 16px 12px 12px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pw-s2__card:hover .pw-s2__card-overlay {
+  opacity: 1;
+}
+
+/* Couple name */
+.pw-s2__card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #FFFFFF;
+  text-align: center;
+  margin: 0 0 4px 0;
+}
+
+/* Meta row */
+.pw-s2__card-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-s2__card-meta span {
+  font-family: 'Gilroy-Medium';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F8F6F1;
+}
+
+/* Meta icon */
+.pw-s2__meta-icon {
+  width: 10px;
+  height: 11px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+/* ══════════════════════════════════════
+   SECTION 3 — RECENT GLIMPSES
+   ══════════════════════════════════════ */
+.pw-s3 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 98px 100px 98px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+}
+
+.pw-s3__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0 0 40px 0;
+  align-self: flex-start;
+}
+
+/* Cards row */
+.pw-s3__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  width: 100%;
+  padding-bottom: 60px;
+}
+
+/* Individual card */
+.pw-s3__card {
+  position: relative;
+  width: 204px;
+  height: 331px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0px 0px 7.5px 0px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.25s ease;
+}
+
+.pw-s3__card:hover {
+  box-shadow: 0 -3px 0 0 #FFB965, 0 3px 0 0 #FFB965, 0px 0px 7.5px 0px rgba(0, 0, 0, 0.25);
+}
+
+/* Stagger */
+@keyframes pw-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-22px); }
+}
+
+.pw-s3__card--down {
+  margin-top: 60px;
+  animation: pw-float 3s ease-in-out infinite;
+}
+
+.pw-s3__card--up {
+  margin-top: 0;
+  animation: pw-float 3s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+.pw-s3__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text overlay — bottom (default) */
+.pw-s3__card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 12px 16px 12px;
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.60) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Text overlay — top variant */
+.pw-s3__card-info--top {
+  bottom: auto;
+  top: 0;
+  padding: 16px 12px 40px 12px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.60) 0%, transparent 100%);
+}
+
+.pw-s3__card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 100%;
+}
+
+.pw-s3__card-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 100%;
+}
+
+.pw-s3__card-location svg {
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   SECTION 6 — CTA BANNER
+   ══════════════════════════════════════ */
+.pw-s6 {
+  width: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0 60px 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.pw-s6__banner {
+  width: 819px;
+  background: #E08F21;
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pw-s6__banner-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.pw-s6__banner-sub {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F8F6F1;
+  margin: 0;
+}
+
+.pw-s6__banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 49px;
+  width: 345px;
+  background: #000000;
+  border: 1px solid rgba(236, 227, 214, 0.20);
+  border-radius: 8px;
+  padding: 10px 24px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.16em;
+  color: #ECE3D6;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.pw-s6__banner-btn:hover {
+  background: #1a1a1a;
+}
+
+.pw-s6__stats {
+  width: 819px;
+  height: 49px;
+  background: #F8F6F1;
+  border-radius: 12px;
+  padding: 10px 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.pw-s6__stats-text {
+  font-family: 'Gilroy-SemiBold';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.24em;
+  color: #F99F21;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  /* Lightbox */
+  .pw-lightbox {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .pw-lightbox__arrow {
+    font-size: 36px !important;
+    padding: 0 4px;
+  }
+
+  .pw-lightbox__close {
+    top: 16px;
+    right: 16px;
+    font-size: 24px;
+  }
+
+  /* Section 1 - Grid */
+  .pw-s1 {
+    padding: 40px 16px;
+  }
+
+  .pw-s1__tabs {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .pw-s1__tab {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto;
+  }
+
+  .pw-s1__tab-label {
+    font-size: 18px;
+  }
+
+  .pw-s1__title {
+    font-size: 28px !important;
+    margin-bottom: 24px !important;
+    line-height: 1.2;
+  }
+
+  .pw-s1__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: auto !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .pw-s1__card {
+    width: 100% !important;
+    height: 240px !important;
+  }
+
+  /* Section 2 - Recent Projects */
+  .pw-s2 {
+    padding: 40px 16px;
+  }
+
+  .pw-s2__inner {
+    width: 100% !important;
+  }
+
+  .pw-s2__title {
+    font-size: 26px !important;
+  }
+
+  .pw-s2__cards {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .pw-s2__card {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 380px !important;
+  }
+
+  .pw-s2__card:hover {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 380px !important;
+    background: transparent !important;
+  }
+
+  .pw-s2__card-overlay {
+    opacity: 1 !important;
+  }
+
+  /* Section 3 - Recent Glimpses */
+  .pw-s3 {
+    padding: 40px 16px;
+  }
+
+  .pw-s3__title {
+    font-size: 26px !important;
+    align-self: center !important;
+    text-align: center;
+  }
+
+  .pw-s3__row {
+    flex-direction: column !important;
+    gap: 16px !important;
+    align-items: center !important;
+    padding-bottom: 20px !important;
+  }
+
+  .pw-s3__card {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 380px !important;
+    margin-top: 0 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Section 6 - CTA Banner & Stats */
+  .pw-s6 {
+    padding: 40px 16px;
+  }
+
+  .pw-s6__banner {
+    width: 100% !important;
+    padding: 24px 16px !important;
+  }
+
+  .pw-s6__banner-title {
+    font-size: 28px !important;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .pw-s6__banner-sub {
+    font-size: 16px !important;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .pw-s6__banner-btn {
+    width: 100% !important;
+    font-size: 18px !important;
+  }
+
+  .pw-s6__stats {
+    width: 100% !important;
+    padding: 10px 16px !important;
+    height: auto !important;
+  }
+
+  .pw-s6__stats-text {
+    font-size: 14px !important;
+    letter-spacing: 0.12em !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+}

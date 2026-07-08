@@ -1,0 +1,1524 @@
+/* ══════════════════════════════════════
+   ABOUT US PAGE
+   ══════════════════════════════════════ */
+.au-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #FFEDD8;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════
+   SECTION 1 — INTRO / HERO
+   ══════════════════════════════════════ */
+.au-s1 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 216px 0 215px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+/* ── Hero block (tagline + collage + desc + divider) ── */
+.au-s1__hero {
+  width: 100%;
+  max-width: 1009px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Tagline ── */
+.au-s1__tagline {
+  font-family: 'Cormorant Garamond';
+  font-size: 36px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+/* ── Photo collage ── */
+.au-s1__collage {
+  position: relative;
+  width: 1009px;
+  height: 300px;   /* enough to contain all staggered photos */
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.au-s1__photo {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Exact sizes & positions from Figma (scaled to fit 1009px container) */
+.au-s1__photo--1 { width: 161px; height: 222px; top: 59px;  left: 0px;   }
+.au-s1__photo--2 { width: 177px; height: 281px; top: 0px;   left: 161px; }
+.au-s1__photo--3 { width: 152px; height: 230px; top: 51px;  left: 338px; }
+.au-s1__photo--4 { width: 124px; height: 182px; top: 99px;  left: 490px; }
+.au-s1__photo--5 { width: 220px; height: 214px; top: 67px;  left: 604px; }
+.au-s1__photo--6 { width: 181px; height: 265px; top: 16px;  left: 824px; }
+
+/* ── Description ── */
+.au-s1__desc {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0 0 20px 0;
+  width: 100%;
+}
+
+/* ── Divider ── */
+.au-s1__divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+  margin-bottom: 36px;
+}
+
+.au-s1__divider-line {
+  flex: 1;
+  height: 1.5px;
+  background: #C78020;
+  position: relative;
+}
+
+.au-s1__divider-line:first-of-type::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: #C78020;
+  border-radius: 50%;
+}
+
+.au-s1__divider-line:last-of-type::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: #C78020;
+  border-radius: 50%;
+}
+
+.au-s1__divider-icon {
+  width: 45px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: 0 8px;
+}
+
+/* ══════════════════════════════════════
+   OUR STORY CARD
+   ══════════════════════════════════════ */
+.au-s1__story-card {
+  width: 1241px;
+  background: rgba(255, 255, 255, 0.40);
+  border-radius: 12px;
+  padding: 0 37.5px 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  margin-bottom: 60px;
+  position: relative;
+  overflow: visible;
+}
+
+/* right border */
+.au-s1__story-card::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: 1.5px;
+  background-image: repeating-linear-gradient(to bottom, #F99F21 0, #F99F21 18px, transparent 18px, transparent 28px);
+  pointer-events: none;
+}
+
+/* bottom border — starts from right content area */
+.au-s1__story-card::before {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 346.5px;
+  right: 8px;
+  height: 1.5px;
+  background-image: repeating-linear-gradient(to right, #F99F21 0, #F99F21 18px, transparent 18px, transparent 28px);
+  pointer-events: none;
+}
+
+/* ── Left label column ── */
+.au-s1__story-label-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 346.5px;
+  padding: 175px 0 13.5px 0px;
+  margin-left: -90px;
+}
+
+.au-s1__story-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  color: #FCA83C;
+  white-space: nowrap;
+}
+
+.au-s1__story-curve {
+  position: absolute;
+  top: 220px;
+  left: 78.5px;
+  transform: rotate(-95deg);   
+  width: 244px;
+  height: 226px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Right content column ── */
+.au-s1__story-content {
+  flex: 0 0 857px;
+  width: 857px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 100.5px 0 37.5px 0;
+  box-sizing: border-box;
+  margin-left: 90px;
+}
+
+/* Subtitle */
+.au-s1__story-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: right;
+  margin: 0;
+}
+
+/* Body paragraphs */
+.au-s1__story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.au-s1__story-body p {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+}
+
+.au-s1__story-body strong {
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  color: #4D4945;
+}
+
+/* ══════════════════════════════════════
+   OUR PHILOSOPHY + LOGO BLOCK
+   ══════════════════════════════════════ */
+.au-s1__philosophy {
+  width: calc(100% + 431px);
+  margin-left: -215px;
+  margin-right: -216px;
+  background: #FFF6EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0 60px 0;
+  box-sizing: border-box;
+  position: relative;
+  min-height: 748px;
+}
+
+/* "Our Philosophy" label + curve */
+.au-s1__phil-label-wrap {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 200px;
+  box-sizing: border-box;
+}
+
+.au-s1__phil-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  color: #F99F21;
+}
+
+.au-s1__phil-curve {
+  width: 244px;
+  height: 226px;
+  align-self: flex-end;
+  margin-right: 80px;
+  transform: rotate(-180deg);
+}
+
+/* ── Logo display block ── */
+.au-s1__logo-block {
+  position: relative;
+  width: 772px;
+  height: 346px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 145px;
+}
+
+.au-s1__logo-img {
+  width: 772px;
+  height: 346px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative ellipses (48×48, Hard Light blend) */
+.au-s1__logo-ellipse {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F4E9D2;
+  mix-blend-mode: hard-light;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.au-s1__logo-ellipse--tl {
+  top: 0px;
+  left: 133px;
+}
+
+.au-s1__logo-ellipse--br {
+  bottom: 80px;
+  left: 348px;
+}
+
+.au-s1__logo-ellipse--flower {
+  top: 195px;
+  left: 450px;
+  width: 48px;
+  height: 48px;
+}
+
+/* ══════════════════════════════════════
+   PHILOSOPHY CARD OVERLAY & CLOSE BUTTON
+   ══════════════════════════════════════ */
+.au-phil-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 33, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 24px;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+}
+
+.au-phil-card {
+  position: relative;
+  width: 1085px;
+  max-width: 90vw;
+  background: #FFFBF7;
+  border-radius: 20px;
+  border: 1px solid #FFFFFF;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.au-phil-card__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #8F9496;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.au-phil-card__close:hover {
+  color: #4D4945;
+}
+
+/* Responsive styles for philosophy card */
+@media (max-width: 768px) {
+  .au-phil-card {
+    flex-direction: column;
+    padding: 32px 20px 24px 20px;
+    gap: 16px;
+    text-align: center;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .au-phil-card__title {
+    width: 100% !important;
+    height: auto !important;
+    font-size: 32px !important;
+  }
+  .au-phil-card__desc {
+    font-size: 18px !important;
+    line-height: 24px !important;
+  }
+}
+
+.au-phil-card__img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.au-phil-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.au-phil-card__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46.33px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #4D4945;
+  margin: 0;
+  width: 688.39px;
+  height: 56px;
+}
+
+.au-phil-card__desc {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 26.47px;
+  font-weight: 400;
+  line-height: 36.4px;
+  letter-spacing: 0.01em;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+  width: 688.39px;
+}
+
+/* ══════════════════════════════════════
+   SECTION 2 — WHY CLIENTS CHOOSE US
+   ══════════════════════════════════════ */
+.au-s2 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 748px;
+  background: #FFF6EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── Decorative side illustrations (behind card) ── */
+.au-s2__decor {
+  position: absolute;
+  width: 360px;
+  height: 240px;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.au-s2__decor--left {
+  top: 96px;
+  left: 50px;
+}
+
+.au-s2__decor--right {
+  bottom: 200px;
+  right: 76px;
+}
+
+/* ── Inner card ── */
+.au-s2__card {
+  position: relative;
+  z-index: 2;
+  width: 1004px;
+  background: #FFEDD8;
+  border: 1px solid rgba(199, 128, 32, 0.20);
+  border-radius: 16px;
+  padding: 32px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── TOP ROW ── */
+.au-s2__top-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 150px;
+}
+
+/* ── BOTTOM ROW ── */
+.au-s2__bottom-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 150px;
+}
+
+/* ── White feature card ── */
+.au-s2__feature-card {
+  width: 320px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+.au-s2__feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 28px rgba(199, 128, 32, 0.18);
+}
+
+.au-s2__feature-card--right {
+  text-align: right;
+}
+
+/* ── Square the corner where icon box meets feature card ── */
+
+/* Top-row left card: bottom-left corner touches left top icon's top-right corner */
+.au-s2__top-row .au-s2__feature-card:first-child {
+  border-bottom-left-radius: 0;
+}
+/* Top-row right card: bottom-right corner touches right top icon's top-left corner */
+.au-s2__top-row .au-s2__feature-card:last-child {
+  border-bottom-right-radius: 0;
+}
+/* Bottom-row left card: top-left corner touches left bottom icon's bottom-right corner */
+.au-s2__bottom-row .au-s2__feature-card:first-child {
+  border-top-left-radius: 0;
+}
+/* Bottom-row right card: top-right corner touches right bottom icon's bottom-left corner */
+.au-s2__bottom-row .au-s2__feature-card:last-child {
+  border-top-right-radius: 0;
+}
+
+/* Left icon column top icon: top-right corner touches Personalized Planning card */
+.au-s2__icons-col:first-child .au-s2__icon-box:first-child {
+  border-top-right-radius: 0;
+}
+/* Left icon column bottom icon: bottom-right corner touches Flawless Execution card */
+.au-s2__icons-col:first-child .au-s2__icon-box:last-child {
+  border-bottom-right-radius: 0;
+}
+/* Right icon column top icon: top-left corner touches Creative Design card */
+.au-s2__icons-col:last-child .au-s2__icon-box:first-child {
+  border-top-left-radius: 0;
+}
+/* Right icon column bottom icon: bottom-left corner touches Stress-Free Experience card */
+.au-s2__icons-col:last-child .au-s2__icon-box:last-child {
+  border-bottom-left-radius: 0;
+}
+
+.au-s2__feature-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #2E2A26;
+  display: block;
+}
+
+.au-s2__feature-sub {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #2E2A26;
+  display: block;
+}
+
+/* ── MIDDLE ROW: icons left | heading | icons right ── */
+.au-s2__middle {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0 54px;
+  min-height: 240px;
+}
+
+/* ── Icon column (left or right) ── */
+.au-s2__icons-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* ── Dark icon box 96×96 ── */
+.au-s2__icon-box {
+  width: 96px;
+  height: 96px;
+  background: #2D1F0F;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.au-s2__icon {
+  width: 64px;
+  height: 64px;
+  background-color: #FFCA8C;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  flex-shrink: 0;
+}
+
+/* ── Center heading ── */
+.au-s2__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ══════════════════════════════════════
+   SECTION 3 — OUR PROCESS
+   ══════════════════════════════════════ */
+.au-s3 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 582px;
+  background: #FFEEDA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Inner container */
+.au-s3__inner {
+  position: relative;
+  z-index: 2;
+  width: 1084px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Title */
+.au-s3__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+/* Flow wrapper — contains SVG + both rows */
+.au-s3__flow {
+  position: relative;
+  width: 1084px;
+  height: 321px;
+}
+
+/* SVG connector — stretches full flow area */
+.au-s3__connector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Step card base ── */
+.au-s3__step {
+  width: 152px;
+  height: 152px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  position: absolute;
+  z-index: 1;
+  cursor: default;
+  background: #FFF6EB;
+  padding: 16px;
+}
+
+/* Specific step positions */
+.au-s3__step--discover {
+  left: 0;
+  top: 0;
+}
+.au-s3__step--plan {
+  left: 234px;
+  top: 169px;
+}
+.au-s3__step--design {
+  left: 466px;
+  top: 0;
+}
+.au-s3__step--coordinate {
+  left: 700px;
+  top: 169px;
+}
+.au-s3__step--celebrate {
+  left: 932px;
+  top: 0;
+}
+
+/* Active step — orange fill */
+.au-s3__step--active {
+  background: #F99F21 !important;
+  box-shadow: 0 0 0 8px #FFDCB2, 0px 8px 24px rgba(249, 159, 33, 0.35);
+}
+
+/* Icon */
+.au-s3__step-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Label — inactive */
+.au-s3__step-label {
+  font-family: 'Gilroy-Medium', 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Label — active overrides */
+.au-s3__step--active .au-s3__step-label {
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  color: #FFF6EB !important;
+}
+
+/* Icon tint — active (white tint via filter) */
+.au-s3__step--active .au-s3__step-icon {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Discover icon — normalize to black then tint orange to match other step icons */
+.au-s3__step--discover:not(.au-s3__step--active) .au-s3__step-icon {
+  filter: brightness(0) saturate(100%) invert(67%) sepia(57%) saturate(893%) hue-rotate(351deg) brightness(103%) contrast(100%);
+}
+
+/* ── Connector path animations ── */
+@keyframes au-dashFlow {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes au-diamondPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.au-s3__conn--inactive {
+  stroke: #FFB965;
+  stroke-width: 3;
+  stroke-dasharray: 12 12;
+}
+
+.au-s3__conn--active {
+  stroke: #F99F21;
+  stroke-width: 4;
+  stroke-dasharray: 12 12;
+  animation: au-dashFlow 0.5s linear infinite;
+}
+
+.au-s3__diamond--inactive {
+  fill: #FFB965;
+}
+
+.au-s3__diamond--active {
+  fill: #F99F21;
+  animation: au-diamondPulse 0.5s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════
+   SECTION 4 — AWARDS & RECOGNITION
+   ══════════════════════════════════════ */
+.au-s4 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 332px;
+  background: #FFEEDA;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Decorative floral watermark — RIGHT side */
+.au-s4__watermark {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 320px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* Inner content */
+.au-s4__inner {
+  position: relative;
+  z-index: 1;
+  width: 1232px;
+  padding-top: 54px;
+  padding-bottom: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+/* Title */
+.au-s4__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0;
+}
+
+/* Logo row — full width, evenly stretched */
+.au-s4__logos {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+/* Individual logo card — flex:1 to fill equally */
+.au-s4__logo-card {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 121px;
+  background: #F99F21;
+  border-radius: 12px;
+  padding: 24px 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo image inside card */
+.au-s4__logo-img {
+  width: 203px;
+  max-width: 100%;
+  height: 73px;
+  object-fit: contain;
+  display: block;
+}
+/* ══════════════════════════════════════
+   SECTION 5 — EVENTS WE CURATE
+   ══════════════════════════════════════ */
+.au-s5 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 366px;
+  background: #FFEDD8;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Inner — left-aligned, 100px from left */
+.au-s5__inner {
+  width: 100%;
+  padding: 54px 100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Title */
+.au-s5__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0;
+}
+
+/* 4-column grid */
+.au-s5__grid {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Each column — vertical stack of tags */
+.au-s5__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Tag pill */
+.au-s5__tag {
+  display: inline-flex;
+  align-items: center;
+  width: 272px;
+  height: 49px;
+  background: #FFF6EB;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #C78020;
+  white-space: nowrap;
+}
+/* ══════════════════════════════════════
+   SECTION 6 — CLIENT TESTIMONIALS + CTA
+   ══════════════════════════════════════ */
+.au-s6 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 54px 100px 60px 100px;
+  gap: 32px;
+}
+
+/* Section title */
+.au-s6__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FCA83C;
+  margin: 0;
+}
+
+/* ── 3 cards row ── */
+.au-s6__cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Single testimonial card */
+.au-s6__card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Card image */
+.au-s6__card-img {
+  width: 100%;
+  height: 295px;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+  display: block;
+}
+
+/* Card body */
+.au-s6__card-body {
+  background: #FFF6EB;
+  border-radius: 0 0 12px 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+/* Client name */
+.au-s6__card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #4D4945;
+  line-height: 100%;
+}
+
+/* Stars */
+.au-s6__card-stars {
+  display: flex;
+  gap: 6px;
+}
+
+/* Review text */
+.au-s6__card-text {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #4D4945;
+  text-align: justify;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Read More link-style button */
+.au-s6__read-more {
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F99F21;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── CTA Banner ── */
+.au-s6__cta {
+  width: 1222px;
+  background: #E08F21;
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: center;
+}
+
+.au-s6__cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* CTA heading */
+.au-s6__cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* CTA subtext */
+.au-s6__cta-sub {
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #F8F6F1;
+  margin: 0;
+}
+
+/* CTA button — Plan Your Event */
+.au-s6__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: fit-content;
+  height: 49px;
+  background: #000000;
+  border: 1px solid rgba(236, 227, 214, 0.20);
+  border-radius: 8px;
+  padding: 10px 24px;
+  box-sizing: border-box;
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.au-s6__cta-btn:hover {
+  background: #1a1a1a;
+}
+
+/* ── Mobile Responsive Overrides ── */
+@media (max-width: 768px) {
+  .au-page {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Section 1 */
+  .au-s1 {
+    padding: 24px 16px 0;
+  }
+
+  .au-s1__tagline {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .au-s1__collage {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .au-s1__photo {
+    position: static !important;
+    width: calc(50% - 10px) !important;
+    height: 140px !important;
+    max-width: none !important;
+  }
+
+  .au-s1__desc {
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .au-s1__story-card {
+    width: 100% !important;
+    flex-direction: column !important;
+    padding: 24px 16px !important;
+    margin-bottom: 40px !important;
+  }
+
+  .au-s1__story-card::before,
+  .au-s1__story-card::after {
+    display: none !important;
+  }
+
+  .au-s1__story-label-wrap {
+    width: 100% !important;
+    padding: 0 !important;
+    margin-left: 0 !important;
+    align-items: center !important;
+  }
+
+  .au-s1__story-label {
+    font-size: 28px;
+  }
+
+  .au-s1__story-curve {
+    display: none !important;
+  }
+
+  .au-s1__story-content {
+    width: 100% !important;
+    flex: none !important;
+    margin-left: 0 !important;
+    padding: 20px 0 0 !important;
+  }
+
+  .au-s1__story-subtitle {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .au-s1__story-body p,
+  .au-s1__story-body strong {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+
+  /* Philosophy */
+  .au-s1__philosophy {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 40px 16px !important;
+    min-height: auto !important;
+  }
+
+  .au-s1__phil-label-wrap {
+    position: static !important;
+    padding: 0 !important;
+    align-items: center !important;
+    margin-bottom: 16px !important;
+  }
+
+  .au-s1__phil-label {
+    font-size: 28px;
+  }
+
+  .au-s1__phil-curve {
+    display: none !important;
+  }
+
+  .au-s1__logo-block {
+    width: 100% !important;
+    height: auto !important;
+    margin-top: 16px !important;
+  }
+
+  .au-s1__logo-img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .au-s1__logo-ellipse {
+    display: none !important;
+  }
+
+  /* Section 2 (Why Choose Us) */
+  .au-s2 {
+    height: auto !important;
+    padding: 40px 16px !important;
+  }
+
+  .au-s2__decor {
+    display: none !important;
+  }
+
+  .au-s2__card {
+    width: 100% !important;
+    padding: 24px 16px !important;
+  }
+
+  .au-s2__top-row,
+  .au-s2__bottom-row,
+  .au-s2__middle {
+    flex-direction: column !important;
+    padding: 0 !important;
+    align-items: center !important;
+    gap: 16px !important;
+    min-height: auto !important;
+  }
+
+  .au-s2__icons-col {
+    flex-direction: row !important;
+    gap: 12px !important;
+  }
+
+  .au-s2__icon-box {
+    width: 72px !important;
+    height: 72px !important;
+    padding: 12px !important;
+  }
+
+  .au-s2__icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .au-s2__heading {
+    order: -1 !important;
+    font-size: 28px;
+    margin-bottom: 8px;
+    flex: none !important;
+  }
+
+  .au-s2__feature-card {
+    width: 100% !important;
+    text-align: center !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+  }
+
+  .au-s2__feature-title {
+    font-size: 20px;
+  }
+
+  .au-s2__feature-sub {
+    font-size: 16px;
+  }
+
+  /* Section 3 (Process) */
+  .au-s3 {
+    height: auto !important;
+    padding: 40px 16px !important;
+  }
+
+  .au-s3__inner {
+    width: 100% !important;
+  }
+
+  .au-s3__title {
+    font-size: 28px;
+  }
+
+  .au-s3__flow {
+    width: 100% !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .au-s3__connector {
+    display: none !important;
+  }
+
+  .au-s3__step {
+    position: static !important;
+    width: 100% !important;
+    max-width: 320px;
+    height: auto !important;
+    padding: 16px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .au-s3__step-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .au-s3__step-label {
+    font-size: 18px !important;
+    white-space: normal !important;
+    text-align: left !important;
+  }
+
+  /* Section 4 (Awards) */
+  .au-s4 {
+    min-height: auto !important;
+  }
+
+  .au-s4__inner {
+    width: 100% !important;
+    padding: 40px 16px !important;
+  }
+
+  .au-s4__title {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .au-s4__logos {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .au-s4__logo-card {
+    width: 100% !important;
+    flex: none !important;
+    height: auto !important;
+    padding: 16px !important;
+  }
+
+  .au-s4__watermark {
+    display: none !important;
+  }
+
+  /* Section 5 (Events We Curate) */
+  .au-s5__inner {
+    padding: 40px 16px !important;
+  }
+
+  .au-s5__title {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .au-s5__grid {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .au-s5__col {
+    width: 100%;
+    align-items: center;
+  }
+
+  .au-s5__tag {
+    width: 100% !important;
+    max-width: 320px;
+    justify-content: center;
+    font-size: 18px !important;
+  }
+
+  /* Section 6 (Testimonials) */
+  .au-s6 {
+    padding: 40px 16px !important;
+  }
+
+  .au-s6__title {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .au-s6__cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .au-s6__card {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  .au-s6__card-img {
+    height: 200px;
+  }
+
+  .au-s6__cta {
+    width: 100% !important;
+    padding: 24px 16px !important;
+  }
+
+  .au-s6__cta-title {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  .au-s6__cta-sub {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    text-align: center;
+  }
+
+  .au-s6__cta-btn {
+    width: 100% !important;
+    justify-content: center;
+  }
+}
