@@ -218,8 +218,8 @@ img {
 .menu-drawer {
   position: fixed;
   top: 0;
-  right: -100%;
-  width: 100vw;
+  right: -270px; /* slides out to the right */
+  width: 270px !important; /* exact Figma width */
   height: 100vh;
   background: #231F1C !important; /* exact Figma charcoal color */
   z-index: 99999 !important;
@@ -229,6 +229,7 @@ img {
   box-sizing: border-box !important;
   overflow-y: auto !important;
   transition: right 0.3s ease-in-out !important;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3) !important;
 }
 
 .menu-drawer--open {
@@ -312,7 +313,8 @@ img {
 }
 
 .menu-drawer__btn {
-  width: 234px !important; /* exact Figma width */
+  width: 100% !important; /* fills the available space in the 270px wide drawer */
+  max-width: 234px !important; /* exact Figma maximum width */
   height: 42px !important; /* exact Figma height */
   border-radius: 4px !important; /* exact Figma radius */
   display: flex !important;

@@ -706,6 +706,10 @@
 }
 
 /* Flow wrapper — contains SVG + both rows */
+.au-s3__flow-scroll {
+  width: 100%;
+}
+
 .au-s3__flow {
   position: relative;
   width: 1084px;
@@ -1187,63 +1191,124 @@
 
   /* Section 1 */
   .au-s1 {
-    padding: 24px 16px 0;
+    padding: 24px 16px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .au-s1__hero {
+    align-items: center !important;
+    width: 100% !important;
   }
 
   .au-s1__tagline {
-    font-size: 26px;
-    line-height: 1.2;
-    margin-bottom: 16px;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 20px !important; /* exact Figma size */
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #F99F21 !important;
+    text-align: center !important;
+    margin: 0 auto 20px auto !important;
+    max-width: 294px !important; /* exact Figma width */
   }
 
   .au-s1__collage {
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 24px;
+    position: relative !important;
+    width: 355px !important; /* exact Figma width */
+    height: 105px !important; /* scaled height to maintain stagger aspect ratio */
+    margin: 0 auto 24px auto !important;
+    display: block !important;
   }
 
   .au-s1__photo {
-    position: static !important;
-    width: calc(50% - 10px) !important;
-    height: 140px !important;
-    max-width: none !important;
+    position: absolute !important;
   }
 
+  /* Scaled down collage items by factor 0.352 to fit 355px mobile viewport */
+  .au-s1__photo--1 { width: 57px !important; height: 78px !important; top: 21px !important; left: 0px !important; }
+  .au-s1__photo--2 { width: 62px !important; height: 99px !important; top: 0px !important; left: 57px !important; }
+  .au-s1__photo--3 { width: 54px !important; height: 81px !important; top: 18px !important; left: 119px !important; }
+  .au-s1__photo--4 { width: 44px !important; height: 64px !important; top: 35px !important; left: 172px !important; }
+  .au-s1__photo--5 { width: 77px !important; height: 75px !important; top: 24px !important; left: 213px !important; }
+  .au-s1__photo--6 { width: 64px !important; height: 93px !important; top: 6px !important; left: 290px !important; }
+
   .au-s1__desc {
-    font-size: 16px;
-    line-height: 1.4;
-    text-align: left;
+    font-family: 'Gilroy-Regular', sans-serif !important;
+    font-size: 12px !important; /* exact Figma size */
+    line-height: 18px !important; /* exact Figma line-height */
+    color: #4D4945 !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 355px !important; /* exact Figma max-width */
+    margin: 0 auto 24px auto !important;
   }
 
   .au-s1__story-card {
     width: 100% !important;
+    max-width: 330px !important; /* exact Figma width */
+    margin: 110px auto 40px auto !important; /* added 110px top margin to make room for label & curve */
     flex-direction: column !important;
     padding: 24px 16px !important;
-    margin-bottom: 40px !important;
+    background: rgba(255, 255, 255, 0.40) !important;
+    box-sizing: border-box !important;
+    border: none !important; /* no border on top and left */
+    position: relative !important;
   }
 
-  .au-s1__story-card::before,
   .au-s1__story-card::after {
-    display: none !important;
+    display: block !important;
+    content: '' !important;
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    width: 1.5px !important;
+    background-image: repeating-linear-gradient(to bottom, #F99F21 0, #F99F21 18px, transparent 18px, transparent 28px) !important;
+  }
+
+  .au-s1__story-card::before {
+    display: block !important;
+    content: '' !important;
+    position: absolute !important;
+    bottom: 8px !important;
+    left: 8px !important; /* starts from left edge on mobile */
+    right: 8px !important;
+    height: 1.5px !important;
+    background-image: repeating-linear-gradient(to right, #F99F21 0, #F99F21 18px, transparent 18px, transparent 28px) !important;
   }
 
   .au-s1__story-label-wrap {
-    width: 100% !important;
+    position: absolute !important;
+    top: -95px !important; /* position above the card */
+    left: 10px !important;
+    width: auto !important;
     padding: 0 !important;
-    margin-left: 0 !important;
-    align-items: center !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
   }
 
   .au-s1__story-label {
-    font-size: 28px;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px !important; /* exact Figma size */
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
   }
 
   .au-s1__story-curve {
-    display: none !important;
+    display: block !important; /* show connecting line */
+    position: absolute !important;
+    top: 22px !important;
+    left: 80px !important;
+    width: 130px !important;
+    height: 110px !important;
+    transform: scaleX(-1) rotate(-15deg) !important; /* flips horizontally to bow upwards and connect left-to-right */
+    pointer-events: none !important;
   }
 
   .au-s1__story-content {
@@ -1254,14 +1319,15 @@
   }
 
   .au-s1__story-subtitle {
-    font-size: 22px;
-    text-align: center;
+    font-size: 20px !important;
+    text-align: center !important;
+    margin-bottom: 16px !important;
   }
 
   .au-s1__story-body p,
   .au-s1__story-body strong {
-    font-size: 16px !important;
-    line-height: 1.4 !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
     text-align: left !important;
   }
 
@@ -1290,158 +1356,412 @@
   }
 
   .au-s1__logo-block {
-    width: 100% !important;
-    height: auto !important;
-    margin-top: 16px !important;
+    position: relative !important;
+    width: 355px !important;
+    height: 159px !important;
+    margin: 16px auto 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
   }
 
   .au-s1__logo-img {
-    width: 100% !important;
-    height: auto !important;
+    width: 355px !important;
+    height: 159px !important;
+    object-fit: contain !important;
+    display: block !important;
   }
 
   .au-s1__logo-ellipse {
-    display: none !important;
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    position: absolute !important;
+    z-index: 2 !important;
+    border-radius: 50% !important;
+    background: #F4E9D2 !important;
+    mix-blend-mode: hard-light !important;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15) !important;
+    cursor: pointer !important;
   }
 
-  /* Section 2 (Why Choose Us) */
+  .au-s1__logo-ellipse--tl {
+    top: 0px !important;
+    left: 61px !important;
+  }
+
+  .au-s1__logo-ellipse--br {
+    bottom: 37px !important;
+    left: 160px !important;
+  }
+
+  .au-s1__logo-ellipse--flower {
+    top: 90px !important;
+    left: 207px !important;
+  }
+
+  /* Section 2 (Why Choose Us) Mobile Redesign */
   .au-s2 {
     height: auto !important;
     padding: 40px 16px !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   .au-s2__decor {
     display: none !important;
   }
 
-  .au-s2__card {
-    width: 100% !important;
-    padding: 24px 16px !important;
-  }
-
+  /* Reset sub-layouts to contents so absolute positioning works directly on children */
   .au-s2__top-row,
+  .au-s2__middle,
   .au-s2__bottom-row,
-  .au-s2__middle {
-    flex-direction: column !important;
-    padding: 0 !important;
-    align-items: center !important;
-    gap: 16px !important;
-    min-height: auto !important;
-  }
-
   .au-s2__icons-col {
-    flex-direction: row !important;
-    gap: 12px !important;
+    display: contents !important;
   }
 
-  .au-s2__icon-box {
-    width: 72px !important;
-    height: 72px !important;
-    padding: 12px !important;
+  .au-s2__card {
+    position: relative !important;
+    width: 332px !important; /* exact Figma width */
+    height: 531px !important; /* exact Figma height */
+    background: #FFEDD8 !important;
+    border: 1px solid rgba(199, 128, 32, 0.20) !important;
+    border-radius: 16px !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box !important;
   }
 
-  .au-s2__icon {
-    width: 48px !important;
-    height: 48px !important;
-  }
-
+  /* Center Heading at the very top */
   .au-s2__heading {
-    order: -1 !important;
-    font-size: 28px;
-    margin-bottom: 8px;
+    position: absolute !important;
+    top: 10px !important;
+    left: 0 !important;
+    width: 100% !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    text-align: center !important;
+    margin: 0 !important;
+    height: auto !important;
+    display: block !important;
     flex: none !important;
   }
 
+  /* Shared Feature Card Sizing on Mobile */
   .au-s2__feature-card {
-    width: 100% !important;
-    text-align: center !important;
+    position: absolute !important;
+    width: 268px !important; /* exact Figma width (267.83px) */
+    height: 59px !important; /* exact Figma height */
+    max-width: 268px !important;
+    max-height: 59px !important;
+    overflow: hidden !important;
+    background: #FFFFFF !important;
     border-radius: 12px !important;
-    padding: 16px !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
   }
 
   .au-s2__feature-title {
-    font-size: 20px;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    color: #2E2A26 !important;
   }
 
   .au-s2__feature-sub {
-    font-size: 16px;
+    font-family: 'Gilroy-Regular', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    color: #4D4945 !important;
+    margin-top: 2px !important;
   }
 
-  /* Section 3 (Process) */
+  /* Shared Icon Box Sizing on Mobile */
+  .au-s2__icon-box {
+    position: absolute !important;
+    width: 40.17px !important; /* exact Figma width */
+    height: 48px !important; /* exact Figma height */
+    background: #2D1F0F !important;
+    border-radius: 8px !important;
+    padding: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .au-s2__icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* Alternating Positions on Mobile (Padding offset is 12px).
+     Icon boxes (48px tall) now sit ABOVE their 59px-tall paired card —
+     icon's bottom edge = card's top edge — with the shared corner squared
+     off on both pieces so they read as one interlocking shape. */
+
+  /* ── Row 1: Stress-Free Experience + Stress Icon ── */
+  /* Card on left */
+  .au-s2__bottom-row .au-s2__feature-card:last-child {
+    left: 12px !important;
+    top: 80px !important;
+    text-align: right !important;
+    border-radius: 12px !important;
+    border-top-right-radius: 0 !important; /* touches icon bottom-left */
+  }
+  /* Icon on right, sitting above the card */
+  .au-s2__icon-box--stress {
+    left: 280px !important; /* 12 + 268 = 280px */
+    top: 32px !important; /* 80 - 48 = 32px */
+    border-radius: 8px !important;
+    border-bottom-left-radius: 0 !important; /* touches card top-right */
+  }
+
+  /* ── Row 2: Execution Icon + Flawless Execution ── */
+  /* Icon on left, sitting above the card */
+  .au-s2__icon-box--execution {
+    left: 12px !important;
+    top: 156px !important; /* 204 - 48 = 156px */
+    border-radius: 8px !important;
+    border-bottom-right-radius: 0 !important; /* touches card top-left */
+  }
+  /* Card on right */
+  .au-s2__bottom-row .au-s2__feature-card:first-child {
+    left: 52px !important; /* 12 + 40 = 52px */
+    top: 204px !important;
+    text-align: left !important;
+    border-radius: 12px !important;
+    border-top-left-radius: 0 !important; /* touches icon bottom-right */
+  }
+
+  /* ── Row 3: Creative Design + Design Icon ── */
+  /* Card on left */
+  .au-s2__top-row .au-s2__feature-card:last-child {
+    left: 12px !important;
+    top: 328px !important;
+    text-align: right !important;
+    border-radius: 12px !important;
+    border-top-right-radius: 0 !important; /* touches icon bottom-left */
+  }
+  /* Icon on right, sitting above the card */
+  .au-s2__icon-box--design {
+    left: 280px !important;
+    top: 280px !important; /* 328 - 48 = 280px */
+    border-radius: 8px !important;
+    border-bottom-left-radius: 0 !important; /* touches card top-right */
+  }
+
+  /* ── Row 4: Planning Icon + Personalized Planning ── */
+  /* Icon on left, sitting above the card */
+  .au-s2__icon-box--planning {
+    left: 12px !important;
+    top: 404px !important; /* 452 - 48 = 404px */
+    border-radius: 8px !important;
+    border-bottom-right-radius: 0 !important; /* touches card top-left */
+  }
+  /* Card on right */
+  .au-s2__top-row .au-s2__feature-card:first-child {
+    left: 52px !important;
+    top: 452px !important;
+    text-align: left !important;
+    border-top-left-radius: 0 !important; /* touches icon bottom-right */
+    border-radius: 12px !important;
+  }
+
+  /* Section 3 (Process) Mobile Redesign */
   .au-s3 {
     height: auto !important;
     padding: 40px 16px !important;
+    background: #FFF6EB !important;
   }
 
   .au-s3__inner {
     width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
   }
 
   .au-s3__title {
-    font-size: 28px;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    text-align: center !important;
+    margin: 0 auto 24px auto !important;
   }
 
-  .au-s3__flow {
+  .au-s3__flow-scroll {
     width: 100% !important;
-    height: auto !important;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding: 4px 12px 16px 12px !important; /* leaves room for card shadow and padding */
+    box-sizing: border-box !important;
   }
 
-  .au-s3__connector {
+  .au-s3__flow-scroll::-webkit-scrollbar {
     display: none !important;
   }
 
+  .au-s3__flow {
+    position: relative !important;
+    display: block !important;
+    width: 615px !important; /* 529px (last step left) + 86px (card width) = 615px */
+    height: 270px !important; /* mathematically aligned height */
+  }
+
+  .au-s3__connector {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 615px !important;
+    height: 270px !important;
+    z-index: 2 !important;
+  }
+
   .au-s3__step {
-    position: static !important;
-    width: 100% !important;
-    max-width: 320px;
-    height: auto !important;
-    padding: 16px !important;
-    flex-direction: row !important;
+    position: absolute !important;
+    width: 86px !important; /* scaled to fit math */
+    height: 86px !important; /* scaled to fit math */
+    border-radius: 12px !important;
+    background: #FFF6EB !important;
+    display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 16px !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    z-index: 3 !important;
+    padding: 10px !important;
+    box-shadow: 0px 4px 10px rgba(199, 128, 32, 0.1) !important;
+  }
+
+  /* Specific step positions mathematically aligned with SVG paths */
+  .au-s3__step--discover {
+    left: 0px !important;
+    top: 42px !important;
+  }
+  .au-s3__step--plan {
+    left: 133px !important;
+    top: 142px !important;
+  }
+  .au-s3__step--design {
+    left: 264px !important;
+    top: 21px !important;
+  }
+  .au-s3__step--coordinate {
+    left: 397px !important;
+    top: 142px !important;
+  }
+  .au-s3__step--celebrate {
+    left: 529px !important;
+    top: 42px !important;
   }
 
   .au-s3__step-icon {
-    width: 40px !important;
-    height: 40px !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
   }
 
   .au-s3__step-label {
-    font-size: 18px !important;
-    white-space: normal !important;
-    text-align: left !important;
+    font-family: 'Gilroy-SemiBold', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    color: #4D4945 !important;
+    text-align: center !important;
+  }
+
+  .au-s3__step--active {
+    background: #FCA83C !important;
+  }
+
+  .au-s3__step--active .au-s3__step-label {
+    color: #FFFFFF !important;
+  }
+
+  .au-s3__step--active .au-s3__step-icon {
+    filter: brightness(0) invert(1) !important;
   }
 
   /* Section 4 (Awards) */
   .au-s4 {
     min-height: auto !important;
+    padding: 30px 0 !important;
   }
 
   .au-s4__inner {
     width: 100% !important;
-    padding: 40px 16px !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
   }
 
   .au-s4__title {
-    font-size: 28px;
-    text-align: center;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px !important; /* exact Figma size */
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    text-align: left !important;
+    margin: 0 0 16px 0 !important;
   }
 
   .au-s4__logos {
-    flex-direction: column;
-    gap: 16px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 4px 0 !important;
+    scrollbar-width: none !important;
+  }
+
+  .au-s4__logos::-webkit-scrollbar {
+    display: none !important;
   }
 
   .au-s4__logo-card {
-    width: 100% !important;
     flex: none !important;
-    height: auto !important;
-    padding: 16px !important;
+    width: 116.11px !important; /* exact Figma width */
+    height: 63.09px !important; /* exact Figma height */
+    padding: 8px !important;
+    border-radius: 12px !important;
+    background: #F99F21 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .au-s4__logo-img {
+    width: 105.69px !important; /* exact Figma width */
+    height: 38.1px !important; /* exact Figma height */
+    object-fit: contain !important;
+    display: block !important;
   }
 
   .au-s4__watermark {
@@ -1454,27 +1774,44 @@
   }
 
   .au-s5__title {
-    font-size: 28px;
-    text-align: center;
+    font-size: 24px;
+    text-align: left;
   }
 
   .au-s5__grid {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 10px;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .au-s5__col {
-    width: 100%;
-    align-items: center;
+    display: contents;
   }
 
   .au-s5__tag {
-    width: 100% !important;
-    max-width: 320px;
+    flex: 0 0 calc(50% - 5px);
+    width: auto !important;
+    max-width: none;
+    height: auto;
+    padding: 6px 8px;
     justify-content: center;
-    font-size: 18px !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+
+  /* Reflow the 4 desktop columns into the Figma 2-per-row mobile order */
+  .au-s5__col:nth-child(1) > .au-s5__tag:nth-child(1) { order: 1; }  /* Weddings */
+  .au-s5__col:nth-child(1) > .au-s5__tag:nth-child(2) { order: 2; }  /* Corporate Events */
+  .au-s5__col:nth-child(2) > .au-s5__tag:nth-child(1) { order: 3; }  /* Destination Weddings */
+  .au-s5__col:nth-child(2) > .au-s5__tag:nth-child(2) { order: 4; }  /* Birthdays */
+  .au-s5__col:nth-child(3) > .au-s5__tag:nth-child(1) { order: 5; }  /* Bridal Shower */
+  .au-s5__col:nth-child(3) > .au-s5__tag:nth-child(2) { order: 6; }  /* Baby Shower */
+  .au-s5__col:nth-child(4) > .au-s5__tag:nth-child(1) { order: 7; }  /* Anniversaries */
+  .au-s5__col:nth-child(4) > .au-s5__tag:nth-child(2) { order: 8; }  /* House Warming */
+  .au-s5__col:nth-child(1) > .au-s5__tag:nth-child(3) { order: 9; }  /* Engagement */
 
   /* Section 6 (Testimonials) */
   .au-s6 {
@@ -1487,38 +1824,61 @@
   }
 
   .au-s6__cards {
-    flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .au-s6__cards::-webkit-scrollbar {
+    display: none;
   }
 
   .au-s6__card {
-    width: 100% !important;
     flex: none !important;
+    width: 321px;
+    border-radius: 13px;
+    padding: 8px;
+    scroll-snap-align: start;
   }
 
   .au-s6__card-img {
-    height: 200px;
+    width: 100%;
+    height: 220px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+  }
+
+  .au-s6__card-text {
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   .au-s6__cta {
     width: 100% !important;
-    padding: 24px 16px !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    gap: 16px !important;
   }
 
   .au-s6__cta-title {
-    font-size: 28px !important;
-    line-height: 1.2 !important;
-    text-align: center;
+    font-size: 24px !important;
+    line-height: 100% !important;
+    text-align: left;
   }
 
   .au-s6__cta-sub {
-    font-size: 16px !important;
-    line-height: 1.3 !important;
-    text-align: center;
+    font-size: 14px !important;
+    line-height: 100% !important;
+    text-align: left;
   }
 
   .au-s6__cta-btn {
     width: 100% !important;
+    height: auto !important;
     justify-content: center;
+    letter-spacing: 0.16em;
+    color: #ECE3D6;
   }
 }

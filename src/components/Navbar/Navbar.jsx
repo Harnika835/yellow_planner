@@ -68,7 +68,7 @@ export default function Navbar() {
         <div className={`menu-drawer ${isOpen ? 'menu-drawer--open' : ''}`}>
           <div className="menu-drawer__header">
             <div className="menu-drawer__logo" onClick={() => { closeMenu(); navigate('/'); }}>
-              <img src={logoImg} alt="Yellow Planners" className="menu-drawer__logo-img" />
+              <img src="/images/logo-white.png" alt="Yellow Planners" className="menu-drawer__logo-img" />
               <span className="menu-drawer__logo-sub">Est. 2014 &bull; Hyderabad</span>
             </div>
             <button className="menu-drawer__close" onClick={closeMenu} aria-label="Close menu">
@@ -110,7 +110,7 @@ export default function Navbar() {
 
           <div className="menu-drawer__footer">
             <div className="menu-drawer__footer-logo">
-              <img src={logoImg} alt="Yellow Planners" className="menu-drawer__footer-logo-img" />
+              <img src="/images/logo-white.png" alt="Yellow Planners" className="menu-drawer__footer-logo-img" />
               <span className="menu-drawer__footer-logo-sub">Est. 2014 &bull; Hyderabad</span>
             </div>
             <p className="menu-drawer__address">

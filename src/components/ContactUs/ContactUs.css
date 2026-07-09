@@ -380,8 +380,9 @@
 
   .cu-card {
     flex-direction: column;
-    padding: 24px 16px;
-    gap: 32px;
+    border-radius: 12px;
+    padding: 24px 20px;
+    gap: 36px;
   }
 
   .cu-left {
@@ -390,17 +391,24 @@
 
   .cu-heading__line1,
   .cu-heading__line2 {
-    font-size: 36px !important;
+    font-size: 26px !important;
   }
 
-  .cu-decor--stars-left,
   .cu-decor--ring {
     display: none !important;
   }
 
+  .cu-decor--stars-left {
+    top: 60px;
+    left: -12px;
+    width: 48px;
+    height: 53px;
+    z-index: 0;
+  }
+
   .cu-subtitle {
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 12px;
+    line-height: 14px;
   }
 
   .cu-info-icon {
@@ -414,7 +422,8 @@
   }
 
   .cu-info-label {
-    font-size: 18px !important;
+    font-size: 16px !important;
+    color: rgba(60, 60, 67, 0.6);
   }
 
   .cu-info-value {
@@ -434,9 +443,13 @@
   .cu-form-card {
     width: 100% !important;
     min-height: auto !important;
-    padding: 24px 16px !important;
-    gap: 30px !important;
+    padding: 12px 8px !important;
+    gap: 54px !important;
     flex-shrink: 1;
+  }
+
+  .cu-form-logo {
+    width: 111px;
   }
 
   .cu-input,
@@ -470,8 +483,8 @@
   }
 
   .cu-skyline-wrap {
-    width: 100% !important;
-    height: 120px !important;
-    margin-top: 20px;
+    width: 334px !important;
+    height: 81px !important;
+    margin: 20px auto 0;
   }
 }

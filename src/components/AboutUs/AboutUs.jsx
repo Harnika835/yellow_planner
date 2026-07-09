@@ -62,6 +62,14 @@ const philosophyCards = {
 export default function AboutUs() {
   const [activeCard, setActiveCard] = useState(null);
   const [activeStep, setActiveStep] = useState('discover');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth <= 768);
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     let i = 0;
@@ -257,10 +265,10 @@ export default function AboutUs() {
 
       {/* Left: top icon + bottom icon */}
       <div className="au-s2__icons-col">
-        <div className="au-s2__icon-box">
+        <div className="au-s2__icon-box au-s2__icon-box--planning">
           <div className="au-s2__icon" style={{WebkitMaskImage:'url(/images/au-icon-planning.png)',maskImage:'url(/images/au-icon-planning.png)'}} />
         </div>
-        <div className="au-s2__icon-box">
+        <div className="au-s2__icon-box au-s2__icon-box--execution">
           <div className="au-s2__icon" style={{WebkitMaskImage:'url(/images/au-icon-execution.png)',maskImage:'url(/images/au-icon-execution.png)'}} />
         </div>
       </div>
@@ -270,10 +278,10 @@ export default function AboutUs() {
 
       {/* Right: top icon + bottom icon */}
       <div className="au-s2__icons-col">
-        <div className="au-s2__icon-box">
+        <div className="au-s2__icon-box au-s2__icon-box--design">
           <div className="au-s2__icon" style={{WebkitMaskImage:'url(/images/au-icon-design.png)',maskImage:'url(/images/au-icon-design.png)'}} />
         </div>
-        <div className="au-s2__icon-box">
+        <div className="au-s2__icon-box au-s2__icon-box--stress">
           <div className="au-s2__icon" style={{WebkitMaskImage:'url(/images/au-icon-stress.png)',maskImage:'url(/images/au-icon-stress.png)'}} />
         </div>
       </div>
@@ -303,11 +311,14 @@ export default function AboutUs() {
     {/* Title */}
     <h2 className="au-s3__title">Our Process</h2>
 
-    {/* Process flow */}
+    {/* Process flow — wrapped in a scroll container so it can scroll horizontally on mobile
+        while the native 1084px-wide zigzag (flow/connector/steps) stays unscaled. */}
+    <div className="au-s3__flow-scroll">
     <div className="au-s3__flow">
 
-      {/* SVG dashed connector paths — active connector animates as marching dashes */}
-      <svg className="au-s3__connector" viewBox="0 0 1084 321" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      {/* SVG dashed connector paths — active connector animates as marching dashes.
+          Same native-size zigzag is reused on mobile inside a horizontal scroll container. */}
+      <svg className="au-s3__connector" viewBox="0 0 1084 321" width={isMobile ? "615" : "1084"} height={isMobile ? "270" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
         {CONNECTORS.map((conn, idx) => {
           const active = STEP_CONNECTOR[activeStep] === idx;
           return (
@@ -318,12 +329,10 @@ export default function AboutUs() {
                 fill="none"
               />
               {conn.diamonds.map((d, di) => (
-                <rect
+                <polygon
                   key={di}
-                  x={d.x} y={d.y}
-                  width="12" height="12"
+                  points={`${d.cx},${d.cy - 8.485} ${d.cx + 8.485},${d.cy} ${d.cx},${d.cy + 8.485} ${d.cx - 8.485},${d.cy}`}
                   className={active ? 'au-s3__diamond--active' : 'au-s3__diamond--inactive'}
-                  transform={`rotate(45 ${d.cx} ${d.cy})`}
                 />
               ))}
             </g>
@@ -348,6 +357,7 @@ export default function AboutUs() {
         </div>
       ))}
 
+    </div>
     </div>
   </div>
 </section>
