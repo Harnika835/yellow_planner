@@ -225,6 +225,33 @@
 
   .f-footer__brand {
     width: 100%;
+    order: 1;
+  }
+
+  .f-footer__logo-wrap {
+    align-items: center;
+    width: 100%;
+  }
+
+  .f-footer__logo {
+    width: 134.3px;
+    height: 71.9px;
+  }
+
+  .f-footer__logo-sub {
+    align-self: center;
+  }
+
+  .f-footer__col--company {
+    order: 2;
+  }
+
+  .f-footer__col--services {
+    order: 3;
+  }
+
+  .f-footer__col--contact {
+    order: 4;
   }
 
   .f-footer__address {
@@ -236,9 +263,24 @@
     font-size: 14px;
   }
 
+  .f-footer__badges {
+    align-items: stretch;
+    width: 100%;
+  }
+
   .f-footer__badge {
     font-size: 12px;
     padding: 4px 10px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .f-footer__badges-row2 {
+    width: 100%;
+  }
+
+  .f-footer__badges-row2 .f-footer__badge {
+    flex: 1;
   }
 
   .f-footer__col {
@@ -246,19 +288,34 @@
     gap: 8px;
   }
 
-  .f-footer__link {
+  .f-footer__col-heading {
+    font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
     font-size: 16px;
-    line-height: 1.4;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  .f-footer__link {
+    font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
   }
 
   .f-footer__bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .f-footer__copy {
+    order: 2;
   }
 
   .f-footer__legal {
-    flex-wrap: wrap;
-    gap: 12px 20px;
+    order: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }

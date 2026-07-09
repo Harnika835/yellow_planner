@@ -213,3 +213,181 @@ img {
     padding: 0 16px;
   }
 }
+
+/* ── Unifed Mobile Menu Overlay Drawer ── */
+.menu-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100vw;
+  height: 100vh;
+  background: #231F1C !important; /* exact Figma charcoal color */
+  z-index: 99999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  transition: right 0.3s ease-in-out !important;
+}
+
+.menu-drawer--open {
+  right: 0 !important;
+}
+
+.menu-drawer__header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 32px !important;
+  width: 100% !important;
+}
+
+.menu-drawer__logo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  cursor: pointer !important;
+}
+
+.menu-drawer__logo-img {
+  height: 32px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.menu-drawer__logo-sub {
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 8px !important;
+  color: #FFFFFF !important;
+  margin-top: 4px !important;
+  letter-spacing: 0.05em !important;
+}
+
+.menu-drawer__close {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: #FEB051 !important;
+  padding: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.menu-drawer__links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 40px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important; /* spacing between items */
+  text-align: left !important;
+  width: 100% !important;
+}
+
+.menu-drawer__link {
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 22px !important; /* exact Figma size */
+  font-weight: 400 !important;
+  line-height: 26px !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  display: block !important;
+  cursor: pointer !important;
+  transition: color 0.2s !important;
+}
+
+.menu-drawer__link--active {
+  color: #FCA83C !important; /* active link color in Figma */
+}
+
+.menu-drawer__ctas {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-bottom: auto !important;
+  width: 100% !important;
+  align-items: center !important;
+}
+
+.menu-drawer__btn {
+  width: 234px !important; /* exact Figma width */
+  height: 42px !important; /* exact Figma height */
+  border-radius: 4px !important; /* exact Figma radius */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 20px !important; /* exact Figma size */
+  font-weight: 400 !important;
+  line-height: 14px !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.menu-drawer__btn--wa {
+  background: #79B97D !important; /* exact Figma green background */
+}
+
+.menu-drawer__btn--quote {
+  background: #FCA83C !important; /* exact Figma orange background */
+}
+
+.menu-drawer__btn-icon {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+}
+
+.menu-drawer__footer {
+  margin-top: 40px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding-top: 24px !important;
+  width: 100% !important;
+}
+
+.menu-drawer__footer-logo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.menu-drawer__footer-logo-img {
+  height: 28px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.menu-drawer__footer-logo-sub {
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 7px !important;
+  color: #999790 !important;
+  margin-top: 2px !important;
+}
+
+.menu-drawer__address {
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 10px !important;
+  color: #999790 !important;
+  line-height: 1.4 !important;
+  max-width: 280px !important;
+  margin: 0 !important;
+}
+
+.menu-drawer__motto {
+  font-family: 'Gilroy-Regular', sans-serif !important;
+  font-size: 10px !important;
+  color: #B88724 !important;
+  font-style: italic !important;
+  margin: 0 !important;
+}

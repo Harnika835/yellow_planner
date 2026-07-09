@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import ConsultationModal from '../ConsultationModal/ConsultationModal';
 import './Home.css';
 
@@ -38,9 +37,11 @@ const navLinks = [
 
 export default function Home() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [activeSlide, setActiveSlide] = useState(0);
   const [showConsultation, setShowConsultation] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activePlanCard, setActivePlanCard] = useState(null);
 
   return (
     <div className="h-page">
@@ -54,7 +55,7 @@ export default function Home() {
           />
 
           {/* Navbar overlaid on hero */}
-          <nav className="h-navbar">
+          <nav className={`h-navbar ${isMenuOpen ? 'h-navbar--open' : ''}`}>
             <div className="h-navbar__logo" onClick={() => { setIsMenuOpen(false); navigate('/'); }}>
               <img src={logoImg} alt="Yellow Planners" className="h-navbar__logo-img" />
               <span className="h-navbar__logo-sub">Est. 2014 &bull; Hyderabad</span>
@@ -70,7 +71,8 @@ export default function Home() {
               <span className="h-navbar__toggle-line"></span>
             </button>
 
-            <ul className={`h-navbar__links ${isMenuOpen ? 'h-navbar__links--open' : ''}`}>
+            {/* Desktop-only links */}
+            <ul className="h-navbar__links">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <span
@@ -82,6 +84,63 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            {/* Mobile menu drawer overlay */}
+            <div className={`menu-drawer ${isMenuOpen ? 'menu-drawer--open' : ''}`}>
+              <div className="menu-drawer__header">
+                <div className="menu-drawer__logo" onClick={() => { setIsMenuOpen(false); navigate('/'); }}>
+                  <img src={logoImg} alt="Yellow Planners" className="menu-drawer__logo-img" />
+                  <span className="menu-drawer__logo-sub">Est. 2014 &bull; Hyderabad</span>
+                </div>
+                <button className="menu-drawer__close" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FEB051" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <ul className="menu-drawer__links">
+                {navLinks.map((link) => (
+                  <li key={link.label}>
+                    <span
+                      className={`menu-drawer__link ${location.pathname === link.path ? 'menu-drawer__link--active' : ''}`}
+                      onClick={() => { setIsMenuOpen(false); navigate(link.path); }}
+                    >
+                      {link.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="menu-drawer__ctas">
+                <a href="https://wa.me/91987654321" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>Chat with us</span>
+                </a>
+                <button 
+                  className="menu-drawer__btn menu-drawer__btn--quote"
+                  onClick={() => { setIsMenuOpen(false); setShowConsultation(true); }}
+                >
+                  Get a Quote
+                </button>
+              </div>
+
+              <div className="menu-drawer__footer">
+                <div className="menu-drawer__footer-logo">
+                  <img src={logoImg} alt="Yellow Planners" className="menu-drawer__footer-logo-img" />
+                  <span className="menu-drawer__footer-logo-sub">Est. 2014 &bull; Hyderabad</span>
+                </div>
+                <p className="menu-drawer__address">
+                  4th Floor, 1-64/K/2, Opposite Kakatiya Hills Arch, Kavuri Hills Phase 3, Madhapur Rd, Jubilee Hills, Hyderabad, Telangana, 500033
+                </p>
+                <p className="menu-drawer__motto">
+                  Crafting moments into memories since 2014.
+                </p>
+              </div>
+            </div>
           </nav>
 
           {/* Slide info — bottom right */}
@@ -127,27 +186,37 @@ export default function Home() {
       </section>
 
       {/* ── SECTION 2: STATS BAR ── */}
-      <section className="h-stats">
-        <div className="h-stats__row">
-          {[
-            { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
-            { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
-            { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
-            { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
-            { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
-          ].map((stat, i) => (
-            <div className="h-stats__card-wrapper" key={i}>
-              <div className="h-stats__card">
-                <img src={stat.icon} alt="" className="h-stats__icon" />
-                <div className="h-stats__text">
-                  <span className="h-stats__number">{stat.number}</span>
-                  <span className="h-stats__label">{stat.label}</span>
+      <div className="h-stats-container">
+        <div
+          className="h-stats__rings-left"
+          style={{ WebkitMaskImage: "url('/images/circularrings.png')", maskImage: "url('/images/circularrings.png')" }}
+        />
+        <div
+          className="h-stats__rings-right"
+          style={{ WebkitMaskImage: "url('/images/circularrings.png')", maskImage: "url('/images/circularrings.png')" }}
+        />
+        <section className="h-stats">
+          <div className="h-stats__row">
+            {[
+              { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
+              { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
+              { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
+              { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
+              { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
+            ].map((stat, i) => (
+              <div className="h-stats__card-wrapper" key={i}>
+                <div className="h-stats__card">
+                  <img src={stat.icon} alt="" className="h-stats__icon" />
+                  <div className="h-stats__text">
+                    <span className="h-stats__number">{stat.number}</span>
+                    <span className="h-stats__label">{stat.label}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* Decorative circular rings — top left, between section 2 and 3 */}
       <div
@@ -225,6 +294,7 @@ export default function Home() {
 
 function JourneySection() {
   const [activeStep, setActiveStep] = useState(0);
+  const [activePlanCard, setActivePlanCard] = useState(null);
   const stepRefs = [useRef(null), useRef(null), useRef(null)];
   const sectionRef = useRef(null);
 
@@ -399,7 +469,10 @@ function JourneySection() {
         <div className="h-plan__grid">
 
           {/* Left large card */}
-          <div className="h-plan__card h-plan__card--large">
+          <div 
+            className={`h-plan__card h-plan__card--large ${activePlanCard === 0 ? 'h-plan__card--active' : ''}`}
+            onClick={() => setActivePlanCard(activePlanCard === 0 ? null : 0)}
+          >
             <img src="/images/plan-weddings.jpg" alt="Weddings" className="h-plan__card-img" />
             <div className="h-plan__card-overlay">
               {/* Top stat */}
@@ -428,7 +501,10 @@ function JourneySection() {
           {/* Right column */}
           <div className="h-plan__right-col">
             {/* Top right card */}
-            <div className="h-plan__card h-plan__card--right-top">
+            <div 
+              className={`h-plan__card h-plan__card--right-top ${activePlanCard === 1 ? 'h-plan__card--active' : ''}`}
+              onClick={() => setActivePlanCard(activePlanCard === 1 ? null : 1)}
+            >
               <img src="/images/plan-corporate.jpg" alt="Corporate" className="h-plan__card-img" />
               <div className="h-plan__card-overlay">
                 {/* Top stat */}
@@ -454,13 +530,16 @@ function JourneySection() {
               </div>
             </div>
             {/* Bottom right card */}
-            <div className="h-plan__card h-plan__card--right-bottom">
+            <div 
+              className={`h-plan__card h-plan__card--right-bottom ${activePlanCard === 2 ? 'h-plan__card--active' : ''}`}
+              onClick={() => setActivePlanCard(activePlanCard === 2 ? null : 2)}
+            >
               <img src="/images/plan-social.jpg" alt="Social" className="h-plan__card-img" />
               <div className="h-plan__card-overlay">
                 {/* Top stat */}
                 <div className="h-plan__stat">
                   <span className="h-plan__stat-number">200+</span>
-                  <span className="h-plan__stat-label">Milestones<br />Celebrated</span>
+                  <span className="h-plan__stat-label">Milestones<br />Milestones<br />Celebrated</span>
                 </div>
                 {/* Arrow button top right */}
                 <button className="h-plan__arrow-btn h-plan__arrow-btn--tr">
@@ -540,8 +619,8 @@ function JourneySection() {
           {[
             { value: '4.9', sub: 'Google Rating', stars: true },
             { value: '900+', sub: 'Events Delivered', stars: false },
-            { value: '98%', sub: 'Recommended Us', stars: false },
-            { value: '200+', sub: '5-Star Reviews', stars: false },
+            { value: '98%', sub: 'Recommend Us', stars: false },
+            { value: '200+', sub: '5-star Reviews', stars: false },
           ].map((s, i) => (
             <div className="h-clients__stat" key={i}>
               <div className="h-clients__stat-top">
@@ -715,7 +794,7 @@ function JourneySection() {
           </div>
 
           {/* Social icons */}
-          <div className="h-connect__socials">
+          <div className="h-connect__socials h-connect__socials--desktop">
             {/* Instagram */}
             <button className="h-connect__social-icon" aria-label="Instagram">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -815,6 +894,31 @@ function JourneySection() {
           </button>
           <p className="h-connect__note">We reply within 24 hours. No spam, ever.</p>
 
+        </div>
+
+        {/* Social icons (Mobile Only) */}
+        <div className="h-connect__socials h-connect__socials--mobile">
+          {/* Instagram */}
+          <button className="h-connect__social-icon" aria-label="Instagram">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </button>
+          {/* Facebook */}
+          <button className="h-connect__social-icon" aria-label="Facebook">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </button>
+          {/* YouTube */}
+          <button className="h-connect__social-icon" aria-label="YouTube">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
+            </svg>
+          </button>
         </div>
       </section>
     </>

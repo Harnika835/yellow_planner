@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         {/* ── Col 2: Services ── */}
-        <div className="f-footer__col">
+        <div className="f-footer__col f-footer__col--services">
           <span className="f-footer__col-heading">SERVICES</span>
           <ul className="f-footer__list">
             {services.map(s => (
@@ -68,7 +68,7 @@ export default function Footer() {
         </div>
 
         {/* ── Col 3: Company ── */}
-        <div className="f-footer__col">
+        <div className="f-footer__col f-footer__col--company">
           <span className="f-footer__col-heading">COMPANY</span>
           <ul className="f-footer__list">
             {company.map(c => (
@@ -82,7 +82,7 @@ export default function Footer() {
         </div>
 
         {/* ── Col 4: Quick Contact ── */}
-        <div className="f-footer__col">
+        <div className="f-footer__col f-footer__col--contact">
           <span className="f-footer__col-heading">QUICK CONTACT</span>
           <div className="f-footer__contact-row">
             <img
