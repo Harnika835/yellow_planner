@@ -186,9 +186,11 @@ export default function Portfolio() {
 
   {/* Stats strip */}
   <div className="p-s3__stats">
-    <span className="p-s3__stats-text">
-      1000+ Events | 11+ Years | Trusted by Families &amp; Brands
-    </span>
+    <span className="p-s3__stats-text">1000+ Events</span>
+    <span className="p-s3__stats-sep">|</span>
+    <span className="p-s3__stats-text">11+ Years</span>
+    <span className="p-s3__stats-sep">|</span>
+    <span className="p-s3__stats-text">Trusted by Families &amp; Brands</span>
   </div>
 
 </section>
