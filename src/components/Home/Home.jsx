@@ -830,6 +830,7 @@ function JourneySection() {
                 className="h-connect__input"
                 type="text"
                 placeholder="Priya Sharma"
+                autoComplete="off"
               />
             </div>
             <div className="h-connect__field h-connect__field--half">
@@ -838,6 +839,7 @@ function JourneySection() {
                 className="h-connect__input"
                 type="tel"
                 placeholder="+91 – 987650000"
+                autoComplete="off"
               />
             </div>
           </div>
@@ -849,6 +851,7 @@ function JourneySection() {
               className="h-connect__input"
               type="email"
               placeholder="Priya@gmail.com"
+              autoComplete="off"
             />
           </div>
 

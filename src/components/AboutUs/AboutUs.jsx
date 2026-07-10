@@ -35,6 +35,29 @@ const CONNECTORS = [
   },
 ];
 
+/* Mobile-native connector layout — matches .au-s3__step mobile positions
+   (86px cards, tighter 115px column spacing, wider 180px vertical stagger)
+   so the dashed paths meet the card edges exactly instead of being a
+   non-uniformly stretched copy of the desktop zigzag. */
+const CONNECTORS_MOBILE = [
+  {
+    path: 'M 43 96 L 43 209 Q 43 233 67 233 L 115 233',
+    diamonds: [{ cx: 43, cy: 96 }, { cx: 115, cy: 233 }],
+  },
+  {
+    path: 'M 158 190 L 158 77 Q 158 53 182 53 L 230 53',
+    diamonds: [{ cx: 158, cy: 190 }, { cx: 230, cy: 53 }],
+  },
+  {
+    path: 'M 316 53 L 364 53 Q 388 53 388 77 L 388 190',
+    diamonds: [{ cx: 316, cy: 53 }, { cx: 388, cy: 190 }],
+  },
+  {
+    path: 'M 431 233 L 479 233 Q 503 233 503 209 L 503 96',
+    diamonds: [{ cx: 431, cy: 233 }, { cx: 503, cy: 96 }],
+  },
+];
+
 const philosophyCards = {
   wisdom: {
     title: 'Wisdom',
@@ -318,8 +341,8 @@ export default function AboutUs() {
 
       {/* SVG dashed connector paths — active connector animates as marching dashes.
           Same native-size zigzag is reused on mobile inside a horizontal scroll container. */}
-      <svg className="au-s3__connector" viewBox="0 0 1084 321" width={isMobile ? "615" : "1084"} height={isMobile ? "270" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        {CONNECTORS.map((conn, idx) => {
+      <svg className="au-s3__connector" viewBox={isMobile ? "0 0 546 276" : "0 0 1084 321"} width={isMobile ? "546" : "1084"} height={isMobile ? "276" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg">
+        {(isMobile ? CONNECTORS_MOBILE : CONNECTORS).map((conn, idx) => {
           const active = STEP_CONNECTOR[activeStep] === idx;
           return (
             <g key={idx}>

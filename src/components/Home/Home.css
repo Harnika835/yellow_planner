@@ -1987,6 +1987,18 @@
   box-shadow: 0 0 0 2px rgba(224, 143, 33, 0.35);
 }
 
+/* Prevent browser autofill from overriding the field's background/text color */
+.h-connect__input:-webkit-autofill,
+.h-connect__input:-webkit-autofill:hover,
+.h-connect__input:-webkit-autofill:focus,
+.h-connect__input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #FFEDD8 inset;
+  box-shadow: 0 0 0 1000px #FFEDD8 inset;
+  -webkit-text-fill-color: #4D4945;
+  caret-color: #4D4945;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 /* Textarea */
 .h-connect__textarea {
   width: 100%;

@@ -651,19 +651,91 @@
 @media (max-width: 768px) {
   /* Lightbox */
   .pw-lightbox {
-    padding: 16px;
-    gap: 8px;
+    padding: 16px !important;
+    gap: 0 !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.9) !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .pw-lightbox__frame {
+    width: 100% !important;
+    max-width: 343px !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .pw-lightbox__logo {
+    width: 100px !important;
+    margin-bottom: 6px !important;
+    align-self: center !important;
+  }
+
+  .pw-lightbox__name {
+    align-self: center !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  .pw-lightbox__img {
+    width: 100% !important;
+    max-height: 60vh !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+  }
+
+  .pw-lightbox__counter {
+    position: absolute !important;
+    top: 12px !important;
+    right: 16px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #fff !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    padding: 2px 8px !important;
+    border-radius: 4px !important;
+    font-family: 'Gilroy-Regular' !important;
   }
 
   .pw-lightbox__arrow {
-    font-size: 36px !important;
-    padding: 0 4px;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 48px !important;
+    padding: 0 !important;
+    z-index: 1001 !important;
+    background: none !important;
+    border: none !important;
+    color: #fff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .pw-lightbox__arrow--left {
+    left: 16px !important;
+  }
+
+  .pw-lightbox__arrow--right {
+    right: 16px !important;
   }
 
   .pw-lightbox__close {
-    top: 16px;
-    right: 16px;
-    font-size: 24px;
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+    font-size: 28px !important;
+    color: #fff !important;
+    z-index: 1002 !important;
+    background: none !important;
+    border: none !important;
   }
 
   /* Section 1 - Grid */
