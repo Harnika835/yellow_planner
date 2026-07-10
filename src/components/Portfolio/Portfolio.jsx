@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './Portfolio.css';
 
 const RoundedStar = ({ size = 16 }) => (
@@ -55,7 +55,8 @@ const recentProjects = [
 
 export default function Portfolio() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('weddings');
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'weddings');
 
   return (
     <div className="p-page">

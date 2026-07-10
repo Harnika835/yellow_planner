@@ -1410,7 +1410,22 @@
   }
 
   .au-s2__decor {
-    display: none !important;
+    display: block !important;
+    width: 150px !important;
+    height: 100px !important;
+    z-index: 0 !important;
+  }
+
+  .au-s2__decor--left {
+    top: auto !important;
+    left: -12px !important;
+    bottom: 60px !important;
+  }
+
+  .au-s2__decor--right {
+    bottom: auto !important;
+    right: -12px !important;
+    top: 60px !important;
   }
 
   /* Reset sub-layouts to contents so absolute positioning works directly on children */

@@ -558,7 +558,7 @@
 
   .p-s1__cards {
     justify-content: flex-start;
-    gap: 16px;
+    gap: 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -ms-overflow-style: none;
@@ -571,17 +571,19 @@
   }
 
   .p-s1__card {
-    width: 234px !important;
+    width: 240px !important;
     max-width: none !important;
-    height: 317px !important;
+    height: 323px !important;
     scroll-snap-align: start;
+    background: transparent !important;
   }
 
+  .p-s1__card:active,
   .p-s1__card:hover {
-    width: 234px !important;
+    width: 240px !important;
     max-width: none !important;
-    height: 317px !important;
-    background: transparent !important;
+    height: 323px !important;
+    background: #FFD39F !important;
   }
 
   .p-s1__card-overlay {

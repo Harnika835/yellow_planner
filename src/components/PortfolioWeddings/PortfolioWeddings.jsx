@@ -45,13 +45,30 @@ export default function PortfolioWeddings() {
       {/* ── SECTION 1: GRID ── */}
       <section className="pw-s1">
 
+        {/* Hero text block — same as portfolio page */}
+        <div className="p-s1__hero">
+          <span className="p-s1__label">OUR WORK</span>
+          <h1 className="p-s1__title">Celebrations We've Brought To Life</h1>
+          <p className="p-s1__subtitle">
+            Explore a collection of thoughtfully planned events, each crafted to reflect
+            our clients' unique stories and vision.
+          </p>
+        </div>
+
         {/* Filter tabs — same as portfolio page */}
         <div className="pw-s1__tabs">
           {tabs.map((tab) => (
             <button
               key={tab.key}
               className={`pw-s1__tab${activeTab === tab.key ? ' pw-s1__tab--active' : ''}`}
-              onClick={() => setActiveTab(tab.key)}
+              onClick={() => {
+                setActiveTab(tab.key);
+                if (tab.key === 'corporate') {
+                  navigate('/portfolio', { state: { activeTab: 'corporate' } });
+                } else if (tab.key === 'more') {
+                  navigate('/portfolio', { state: { activeTab: 'more' } });
+                }
+              }}
             >
               <span className="pw-s1__tab-label">{tab.label}</span>
               <img src={tab.icon} alt={tab.label} className="pw-s1__tab-icon" />
@@ -196,32 +213,37 @@ export default function PortfolioWeddings() {
 
       {/* ── SECTION 4: RECENT GLIMPSES ── */}
       <section className="pw-s3">
-        <h2 className="pw-s3__title">Recent Glimpses</h2>
-        <div className="pw-s3__row">
-          {[
-            { img: '/images/glimpse-1.jpg', name: 'Samyuktha & Vedh', location: 'Hyderabad', textTop: false },
-            { img: '/images/glimpse-2.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: true  },
-            { img: '/images/glimpse-3.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
-            { img: '/images/glimpse-4.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
-            { img: '/images/glimpse-5.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
-          ].map((card, i) => (
-            <div
-              key={i}
-              className={`pw-s3__card ${i % 2 === 0 ? 'pw-s3__card--down' : 'pw-s3__card--up'}`}
-            >
-              <img src={card.img} alt={card.name} className="pw-s3__card-img" />
-              <div className={`pw-s3__card-info${card.textTop ? ' pw-s3__card-info--top' : ''}`}>
-                <span className="pw-s3__card-name">{card.name}</span>
-                <span className="pw-s3__card-location">
-                  <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  {card.location}
-                </span>
+        <div className="pw-s3__inner">
+          <div className="pw-s3__header">
+            <h2 className="pw-s3__title">Recent Glimpses</h2>
+            <span className="pw-s3__arrow">→</span>
+          </div>
+          <div className="pw-s3__row">
+            {[
+              { img: '/images/glimpse-1.jpg', name: 'Samyuktha & Vedh', location: 'Hyderabad', textTop: false },
+              { img: '/images/glimpse-2.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: true  },
+              { img: '/images/glimpse-3.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+              { img: '/images/glimpse-4.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+              { img: '/images/glimpse-5.jpg', name: 'Harshi & Madhav',  location: 'Udaipur',   textTop: false },
+            ].map((card, i) => (
+              <div
+                key={i}
+                className={`pw-s3__card ${i % 2 === 0 ? 'pw-s3__card--down' : 'pw-s3__card--up'}`}
+              >
+                <img src={card.img} alt={card.name} className="pw-s3__card-img" />
+                <div className={`pw-s3__card-info${card.textTop ? ' pw-s3__card-info--top' : ''}`}>
+                  <span className="pw-s3__card-name">{card.name}</span>
+                  <span className="pw-s3__card-location">
+                    <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    {card.location}
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

@@ -424,6 +424,23 @@
   background: #FFFFFF;
 }
 
+.pw-s3__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1244px;
+}
+
+.pw-s3__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
 .pw-s3__title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 42px;
@@ -432,8 +449,15 @@
   line-height: 100%;
   letter-spacing: 0;
   color: #FCA83C;
-  margin: 0 0 40px 0;
-  align-self: flex-start;
+  margin: 0;
+}
+
+.pw-s3__arrow {
+  font-size: 22px;
+  color: #FCA83C;
+  display: inline-block;
+  cursor: pointer;
+  line-height: 1;
 }
 
 /* Cards row */
@@ -656,12 +680,20 @@
 
   .pw-s1__tab {
     width: 100% !important;
-    max-width: 280px !important;
-    margin: 0 auto;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+    margin: 0 !important;
   }
 
   .pw-s1__tab-label {
-    font-size: 18px;
+    font-size: 16px !important;
+  }
+
+  .pw-s1__tab-icon {
+    width: 15px !important;
+    height: 18.39px !important;
   }
 
   .pw-s1__title {
@@ -696,22 +728,33 @@
   }
 
   .pw-s2__cards {
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .pw-s2__cards::-webkit-scrollbar {
+    display: none;
   }
 
   .pw-s2__card {
-    width: 100% !important;
-    max-width: 320px !important;
-    height: 380px !important;
+    width: 240px !important;
+    max-width: none !important;
+    height: 323px !important;
+    scroll-snap-align: start;
+    background: transparent !important;
   }
 
+  .pw-s2__card:active,
   .pw-s2__card:hover {
-    width: 100% !important;
-    max-width: 320px !important;
-    height: 380px !important;
-    background: transparent !important;
+    width: 240px !important;
+    max-width: none !important;
+    height: 323px !important;
+    background: #FFD39F !important;
   }
 
   .pw-s2__card-overlay {
@@ -720,29 +763,78 @@
 
   /* Section 3 - Recent Glimpses */
   .pw-s3 {
-    padding: 40px 16px;
+    padding: 40px 16px !important;
+    overflow: hidden !important;
+  }
+
+  .pw-s3__inner {
+    width: 100% !important;
+  }
+
+  .pw-s3__header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-bottom: 24px !important;
   }
 
   .pw-s3__title {
-    font-size: 26px !important;
-    align-self: center !important;
-    text-align: center;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    margin: 0 !important;
+    align-self: flex-start !important;
+    text-align: left !important;
+  }
+
+  .pw-s3__arrow {
+    font-size: 20px !important;
+    color: #FCA83C !important;
+    display: inline-block !important;
+    line-height: 1 !important;
   }
 
   .pw-s3__row {
-    flex-direction: column !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
     gap: 16px !important;
-    align-items: center !important;
-    padding-bottom: 20px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+    padding-top: 6px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .pw-s3__row::-webkit-scrollbar {
+    display: none !important;
   }
 
   .pw-s3__card {
-    width: 100% !important;
-    max-width: 320px !important;
-    height: 380px !important;
+    width: 204px !important;
+    height: 331px !important;
+    border-radius: 16px !important;
     margin-top: 0 !important;
     animation: none !important;
     transform: none !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start !important;
+    box-shadow: 0px 0px 7.5px 0px rgba(0, 0, 0, 0.25) !important;
+    transition: box-shadow 0.25s ease !important;
+  }
+
+  .pw-s3__card:hover,
+  .pw-s3__card:active {
+    box-shadow: 0 -3px 0 0 #FFB965, 0 3px 0 0 #FFB965, 0px 0px 7.5px 0px rgba(0, 0, 0, 0.25) !important;
   }
 
   /* Section 6 - CTA Banner & Stats */
