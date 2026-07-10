@@ -42,6 +42,29 @@ const CONNECTORS = [
   },
 ];
 
+/* Mobile-native connector layout — mirrors the "Our Process" section on the
+   About Us page (86px cards, 115px column spacing, 180px vertical stagger)
+   so the dashed paths meet the card edges exactly instead of being a
+   non-uniformly stretched copy of the desktop zigzag. */
+const CONNECTORS_MOBILE = [
+  {
+    path: 'M 43 96 L 43 209 Q 43 233 67 233 L 115 233',
+    diamonds: [{ x: 37, y: 90, cx: 43, cy: 96 }, { x: 109, y: 227, cx: 115, cy: 233 }],
+  },
+  {
+    path: 'M 158 190 L 158 77 Q 158 53 182 53 L 230 53',
+    diamonds: [{ x: 152, y: 184, cx: 158, cy: 190 }, { x: 224, y: 47, cx: 230, cy: 53 }],
+  },
+  {
+    path: 'M 316 53 L 364 53 Q 388 53 388 77 L 388 190',
+    diamonds: [{ x: 310, y: 47, cx: 316, cy: 53 }, { x: 382, y: 184, cx: 388, cy: 190 }],
+  },
+  {
+    path: 'M 431 233 L 479 233 Q 503 233 503 209 L 503 96',
+    diamonds: [{ x: 425, y: 227, cx: 431, cy: 233 }, { x: 497, y: 90, cx: 503, cy: 96 }],
+  },
+];
+
 const faqItems = [
   {
     question: 'Do you only plan weddings?',
@@ -97,6 +120,14 @@ export default function Services() {
   const [openFaq, setOpenFaq] = useState(null);
   const [showConsultation, setShowConsultation] = useState(false);
   const [activeService, setActiveService] = useState('wedding-planning');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth <= 768);
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     let i = 0;
@@ -196,8 +227,8 @@ export default function Services() {
           <h2 className="sv-s4__title">How We Bring Celebrations to Life</h2>
 
           <div className="sv-s4__flow">
-            <svg className="sv-s4__connector" viewBox="0 0 1084 321" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              {CONNECTORS.map((conn, idx) => {
+            <svg className="sv-s4__connector" viewBox={isMobile ? "0 0 546 276" : "0 0 1084 321"} width={isMobile ? "546" : "1084"} height={isMobile ? "276" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg">
+              {(isMobile ? CONNECTORS_MOBILE : CONNECTORS).map((conn, idx) => {
                 const active = STEP_CONNECTOR[activeStep] === idx;
                 return (
                   <g key={idx}>

@@ -875,9 +875,46 @@
     width: 100% !important;
   }
 
+  /* Touch devices don't have real :hover — rely only on the tapped/active
+     card's state so every card's icon stays visible instead of fading to
+     0.45 opacity, and only the selected card shows the highlight color. */
+  .sv-s2__card:hover {
+    background: #FFFFFF !important;
+    border-color: #D5D1CA !important;
+  }
+
+  .sv-s2__card:hover .sv-s2__card-title {
+    color: #4D4945 !important;
+  }
+
+  .sv-s2__card:hover .sv-s2__card-desc {
+    color: #8F9496 !important;
+  }
+
+  .sv-s2__card--active {
+    background: #FFEDD8 !important;
+    border-color: #FFEDD8 !important;
+  }
+
+  .sv-s2__card--active .sv-s2__card-title {
+    color: #F99F21 !important;
+  }
+
+  .sv-s2__card--active .sv-s2__card-desc {
+    color: #F99F21 !important;
+  }
+
   .sv-s2__card-icon {
     width: 120px;
     height: 120px;
+  }
+
+  .sv-s2__card:hover .sv-s2__card-icon {
+    opacity: 0.45 !important;
+  }
+
+  .sv-s2__card--active .sv-s2__card-icon {
+    opacity: 1 !important;
   }
 
   .sv-s2__card-title {
@@ -908,24 +945,82 @@
     margin-bottom: 20px;
   }
 
+  /* Radial "what's included" layout — same flanking-pill arrangement as
+     desktop (image centered, pills in a left/right column around it),
+     rebuilt with CSS grid instead of absolute pixel offsets so it scales
+     cleanly and updates instantly whichever service card is selected. */
   .sv-s3__radial {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    grid-template-rows: repeat(3, auto) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    column-gap: 4px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
     height: auto !important;
-    flex-direction: column !important;
-    gap: 12px !important;
   }
 
   .sv-s3__radial-img {
-    width: 200px !important;
-    height: 200px !important;
+    width: 100px !important;
+    height: 100px !important;
+    grid-column: 2 !important;
+    grid-row: 1 / span 3 !important;
   }
 
   .sv-s3__pill {
     position: static !important;
-    width: 100% !important;
-    max-width: 280px !important;
+    width: auto !important;
+    max-width: none !important;
     text-align: center !important;
-    white-space: normal !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    padding: 5px 7px !important;
   }
+
+  /* Left-column pills pull right (toward the image) and right-column pills
+     pull left, so they slide in and tuck partly under the circle image
+     (the image's z-index already sits above the pills — see .sv-s3__radial-img). */
+  .sv-s3__pill--wp-budget,
+  .sv-s3__pill--wp-vendor,
+  .sv-s3__pill--wp-venue,
+  .sv-s3__pill--dd-theme,
+  .sv-s3__pill--dd-floral,
+  .sv-s3__pill--dd-venue,
+  .sv-s3__pill--em-hospitality,
+  .sv-s3__pill--em-vendor {
+    margin-right: -18px;
+  }
+
+  .sv-s3__pill--wp-timeline,
+  .sv-s3__pill--wp-guest,
+  .sv-s3__pill--dd-mood,
+  .sv-s3__pill--dd-stage,
+  .sv-s3__pill--em-logistics,
+  .sv-s3__pill--em-execution {
+    margin-left: -18px;
+  }
+
+  /* Wedding Planning: budget/timeline top, vendor mid-left, venue/guest bottom */
+  .sv-s3__pill--wp-budget   { grid-column: 1; grid-row: 1; justify-self: end; }
+  .sv-s3__pill--wp-timeline { grid-column: 3; grid-row: 1; justify-self: start; }
+  .sv-s3__pill--wp-vendor   { grid-column: 1; grid-row: 2; justify-self: end; }
+  .sv-s3__pill--wp-venue    { grid-column: 1; grid-row: 3; justify-self: end; }
+  .sv-s3__pill--wp-guest    { grid-column: 3; grid-row: 3; justify-self: start; }
+
+  /* Decor & Design: theme/mood top, floral/stage mid, venue bottom-left */
+  .sv-s3__pill--dd-theme  { grid-column: 1; grid-row: 1; justify-self: end; }
+  .sv-s3__pill--dd-mood   { grid-column: 3; grid-row: 1; justify-self: start; }
+  .sv-s3__pill--dd-floral { grid-column: 1; grid-row: 2; justify-self: end; }
+  .sv-s3__pill--dd-stage  { grid-column: 3; grid-row: 2; justify-self: start; }
+  .sv-s3__pill--dd-venue  { grid-column: 1; grid-row: 3; justify-self: end; }
+
+  /* Event Management: hospitality/logistics top, vendor/execution bottom */
+  .sv-s3__pill--em-hospitality { grid-column: 1; grid-row: 1; justify-self: end; }
+  .sv-s3__pill--em-logistics   { grid-column: 3; grid-row: 1; justify-self: start; }
+  .sv-s3__pill--em-vendor      { grid-column: 1; grid-row: 3; justify-self: end; }
+  .sv-s3__pill--em-execution   { grid-column: 3; grid-row: 3; justify-self: start; }
 
   .sv-s3__actions {
     flex-direction: column;
@@ -943,10 +1038,20 @@
   .sv-s4 {
     height: auto !important;
     padding: 40px 16px !important;
+    overflow: visible !important;
   }
 
   .sv-s4__inner {
     width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding-bottom: 4px !important;
+  }
+
+  .sv-s4__inner::-webkit-scrollbar {
+    display: none !important;
   }
 
   .sv-s4__title {
@@ -955,72 +1060,131 @@
   }
 
   .sv-s4__flow {
-    width: 100% !important;
-    height: auto !important;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
+    position: relative !important;
+    display: block !important;
+    align-self: flex-start !important; /* left-align so scroll starts on Discover, not centered/clipped */
+    width: 546px !important; /* 460px (last step left) + 86px (card width) = 546px */
+    height: 276px !important; /* 190px (low-row top) + 86px (card height) = 276px */
+    flex-shrink: 0 !important;
   }
 
   .sv-s4__connector {
-    display: none !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 546px !important;
+    height: 276px !important;
+    z-index: 2 !important;
   }
 
   .sv-s4__step {
-    position: static !important;
-    width: 100% !important;
-    max-width: 320px;
-    height: auto !important;
-    padding: 16px !important;
-    flex-direction: row !important;
+    position: absolute !important;
+    width: 86px !important;
+    height: 86px !important;
+    border-radius: 12px !important;
+    background: #FFF6EB !important;
+    display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 16px !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    z-index: 3 !important;
+    padding: 10px !important;
+    box-shadow: 0px 4px 10px rgba(199, 128, 32, 0.1) !important;
+  }
+
+  /* Specific step positions — mathematically aligned with CONNECTORS_MOBILE
+     paths in Services.jsx (card centers/edges match the path anchor points) */
+  .sv-s4__step--discover {
+    left: 0px !important;
+    top: 10px !important;
+  }
+  .sv-s4__step--plan {
+    left: 115px !important;
+    top: 190px !important;
+  }
+  .sv-s4__step--design {
+    left: 230px !important;
+    top: 10px !important;
+  }
+  .sv-s4__step--coordinate {
+    left: 345px !important;
+    top: 190px !important;
+  }
+  .sv-s4__step--celebrate {
+    left: 460px !important;
+    top: 10px !important;
   }
 
   .sv-s4__step-icon {
-    width: 40px !important;
-    height: 40px !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
   }
 
   .sv-s4__step-label {
-    font-size: 18px !important;
+    font-family: 'Gilroy-SemiBold', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    color: #4D4945 !important;
+    text-align: center !important;
     white-space: normal !important;
-    text-align: left !important;
+  }
+
+  .sv-s4__step--active {
+    background: #FCA83C !important;
+  }
+
+  .sv-s4__step--active .sv-s4__step-label {
+    color: #FFFFFF !important;
+  }
+
+  .sv-s4__step--active .sv-s4__step-icon {
+    filter: brightness(0) invert(1) !important;
   }
 
   /* Section 5 - Every Guest Matters */
   .sv-s5 {
     padding: 40px 16px;
+    gap: 16px !important;
   }
 
   .sv-s5__title {
-    font-size: 28px;
+    font-size: 24px;
     line-height: 1.2;
   }
 
   .sv-s5__subtitle {
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
+    text-align: justify !important;
   }
 
   .sv-s5__row {
-    flex-direction: column !important;
-    width: 100% !important;
-    padding: 24px 16px !important;
-    gap: 20px !important;
-    border-radius: 24px !important;
-    align-items: center !important;
+    flex-direction: row !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    padding: 16px !important;
+    gap: 12px !important;
+    border-radius: 20px !important;
+    border-color: #E5DFD4 !important;
+    align-items: flex-start !important;
+  }
+
+  .sv-s5__item {
+    gap: 8px !important;
   }
 
   .sv-s5__item-icon {
-    width: 100px !important;
-    height: 100px !important;
+    width: 82px !important;
+    height: 82px !important;
   }
 
   .sv-s5__item-label {
-    font-size: 18px !important;
+    font-size: 12px !important;
     white-space: normal !important;
   }
 
@@ -1057,21 +1221,25 @@
   /* Section 8 - CTA Banner */
   .sv-s8 {
     padding: 40px 16px;
+    gap: 32px;
   }
 
   .sv-s8__title {
-    font-size: 28px;
-    line-height: 1.2;
+    font-size: 24px;
+    line-height: 1;
   }
 
   .sv-s8__subtitle {
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1;
   }
 
   .sv-s8__btn {
-    width: 100% !important;
+    width: auto !important;
     justify-content: center;
-    font-size: 18px !important;
+    gap: 12px !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    margin-top: 0 !important;
   }
 }
