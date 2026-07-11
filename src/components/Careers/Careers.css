@@ -750,22 +750,43 @@
 
   /* Section 2 - Intro */
   .cr-s2 {
-    padding: 40px 16px;
+    padding: 16px 16px;
+  }
+
+  .cr-s2__content {
+    width: 258px;
+  }
+
+  .cr-s2__eyebrow {
+    font-size: 8px;
+    margin-bottom: 4px;
   }
 
   .cr-s2__heading {
-    font-size: 28px;
-    line-height: 1.2;
+    font-size: 22px;
+    line-height: 100%;
+    margin: 0 0 8px;
   }
 
   .cr-s2__subtext {
-    font-size: 16px;
-    line-height: 1.4;
-    width: 100% !important;
+    font-size: 10px;
+    line-height: 100%;
+    width: 258px !important;
+    margin: 0 0 16px;
   }
 
   .cr-s2__btn {
-    font-size: 18px;
+    height: 32px;
+    padding: 8px;
+    gap: 8px;
+    border: 1px solid rgba(236, 227, 214, 0.2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .cr-s2__btn-icon {
+    width: 12px;
+    height: 12px;
   }
 
   /* Section 3 - Cards */
@@ -774,8 +795,9 @@
   }
 
   .cr-s3__heading {
-    font-size: 28px !important;
-    margin-bottom: 24px;
+    font-size: 22px !important;
+    line-height: 100%;
+    margin-bottom: 20px;
   }
 
   .cr-s3__cards {
@@ -786,43 +808,56 @@
 
   .cr-s3__card {
     width: 100% !important;
-    max-width: 320px;
+    max-width: 340px;
     min-height: auto;
-    padding: 24px 16px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .cr-s3__icon {
+    width: 40px;
+    height: 32px;
   }
 
   .cr-s3__text {
-    font-size: 18px;
+    font-size: 12px;
+    line-height: 100%;
   }
 
   /* Section 4 - Behind the scenes */
   .cr-s4 {
-    padding: 0 16px 40px;
+    padding: 0 22px 40px;
   }
 
   .cr-s4__inner {
     flex-direction: column;
-    padding: 24px 16px;
-    gap: 24px;
+    align-items: flex-start;
+    width: 100%;
+    padding: 24px;
+    gap: 10px;
+    border-radius: 8px;
   }
 
   .cr-s4__heading {
-    font-size: 28px !important;
+    font-size: 22px !important;
+    line-height: 100%;
     width: 100% !important;
-    text-align: center;
+    text-align: left;
   }
 
   .cr-s4__images {
-    flex-direction: column;
-    gap: 16px;
     width: 100%;
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 
   .cr-s4__imgwrap {
-    width: 100% !important;
-    max-width: 280px;
+    width: 247px !important;
+    max-width: none;
     height: 260px;
-    margin: 0 auto;
+    margin: 0;
+    flex-shrink: 0;
   }
 
   /* Section 5 - Memorable experiences */
@@ -831,28 +866,29 @@
   }
 
   .cr-s5__heading {
-    font-size: 28px !important;
-    margin-bottom: 24px;
+    font-size: 22px !important;
+    line-height: 100%;
+    margin-bottom: 20px;
   }
 
   .cr-s5__cards {
-    flex-direction: column;
+    flex-direction: row;
     gap: 16px;
-    align-items: center;
-    overflow-x: visible;
+    align-items: flex-start;
+    overflow-x: auto;
   }
 
   .cr-s5__card {
-    width: 100% !important;
-    max-width: 320px;
-    min-width: auto !important;
+    width: 212px !important;
+    min-width: 212px !important;
     height: auto !important;
-    padding: 24px 16px;
-    gap: 12px;
+    padding: 8px;
+    gap: 24px;
+    flex-shrink: 0;
   }
 
   .cr-s5__title {
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .cr-s5__text {
@@ -938,8 +974,9 @@
   }
 
   .cr-s7__heading {
-    font-size: 28px !important;
-    margin-bottom: 24px;
+    font-size: 24px !important;
+    line-height: 100%;
+    margin-bottom: 20px;
   }
 
   .cr-s7__cards {
@@ -953,32 +990,35 @@
     width: 100% !important;
     min-width: auto !important;
     height: auto !important;
-    flex-direction: column !important;
-    padding: 24px 16px !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    padding: 8px 12px !important;
     gap: 16px !important;
   }
 
   .cr-s7__photo {
-    width: 120px !important;
-    height: 120px !important;
-    border-radius: 50% !important;
+    width: 109px !important;
+    height: 112px !important;
+    border-radius: 8px !important;
   }
 
   .cr-s7__info {
-    text-align: center;
+    text-align: left;
   }
 
   .cr-s7__quote {
-    font-size: 18px !important;
-    text-align: center;
+    font-size: 16px !important;
+    text-align: left;
   }
 
   .cr-s7__name {
     font-size: 16px !important;
+    font-weight: 400;
   }
 
   .cr-s7__role {
     font-size: 14px !important;
+    font-weight: 400;
   }
 
   /* Section 8 - CTA */
