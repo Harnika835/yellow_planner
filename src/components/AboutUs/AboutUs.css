@@ -1459,39 +1459,40 @@
   .au-s2__card {
     position: relative !important;
     width: 332px !important; /* exact Figma width */
-    height: 531px !important; /* exact Figma height */
+    height: 546px !important;
     background: #FFEDD8 !important;
-    border: 1px solid rgba(199, 128, 32, 0.20) !important;
+    border: 1px solid #D5D1CA !important;
     border-radius: 16px !important;
-    padding: 24px 16px !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
   }
 
-  /* Center Heading at the very top */
+  /* Heading — left-aligned at the top, matching Figma */
   .au-s2__heading {
     position: absolute !important;
-    top: 10px !important;
-    left: 0 !important;
-    width: 100% !important;
+    top: 20px !important;
+    left: 16px !important;
+    width: 300px !important;
     font-family: 'Cormorant Garamond', serif !important;
-    font-size: 26px !important;
+    font-size: 22px !important;
     font-weight: 700 !important;
     font-style: italic !important;
     line-height: 100% !important;
     color: #FCA83C !important;
-    text-align: center !important;
+    text-align: left !important;
     margin: 0 !important;
     height: auto !important;
     display: block !important;
     flex: none !important;
   }
 
-  /* Shared Feature Card Sizing on Mobile */
+  /* Shared Feature Card Sizing on Mobile — full-width, no icon overlap */
   .au-s2__feature-card {
     position: absolute !important;
-    width: 268px !important; /* exact Figma width (267.83px) */
-    height: 59px !important; /* exact Figma height */
-    max-width: 268px !important;
+    left: 16px !important;
+    width: 300px !important;
+    height: 59px !important;
+    max-width: 300px !important;
     max-height: 59px !important;
     overflow: hidden !important;
     background: #FFFFFF !important;
@@ -1501,6 +1502,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    text-align: left !important;
     transition: none !important;
     transform: none !important;
     box-shadow: none !important;
@@ -1508,25 +1510,31 @@
 
   .au-s2__feature-title {
     font-family: 'Cormorant Garamond', serif !important;
-    font-size: 14px !important;
+    font-size: 18px !important;
     font-weight: 600 !important;
-    line-height: 1.2 !important;
+    line-height: 100% !important;
     color: #2E2A26 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .au-s2__feature-sub {
     font-family: 'Gilroy-Regular', sans-serif !important;
-    font-size: 10px !important;
+    font-size: 14px !important;
     font-weight: 400 !important;
-    line-height: 1.2 !important;
+    line-height: 100% !important;
     color: #4D4945 !important;
     margin-top: 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   /* Shared Icon Box Sizing on Mobile */
   .au-s2__icon-box {
     position: absolute !important;
-    width: 40.17px !important; /* exact Figma width */
+    width: 40px !important; /* exact Figma width */
     height: 48px !important; /* exact Figma height */
     background: #2D1F0F !important;
     border-radius: 8px !important;
@@ -1542,77 +1550,44 @@
     height: 24px !important;
   }
 
-  /* Alternating Positions on Mobile (Padding offset is 12px).
-     Icon boxes (48px tall) now sit ABOVE their 59px-tall paired card —
-     icon's bottom edge = card's top edge — with the shared corner squared
-     off on both pieces so they read as one interlocking shape. */
+  /* Alternating Positions on Mobile — icon sits above its paired
+     full-width card with a small gap, alternating right/left corner,
+     matching the Figma stacked-list layout (no overlap, no offset cards). */
 
-  /* ── Row 1: Stress-Free Experience + Stress Icon ── */
-  /* Card on left */
-  .au-s2__bottom-row .au-s2__feature-card:last-child {
-    left: 12px !important;
-    top: 80px !important;
-    text-align: right !important;
-    border-radius: 12px !important;
-    border-top-right-radius: 0 !important; /* touches icon bottom-left */
-  }
-  /* Icon on right, sitting above the card */
+  /* ── Row 1: Stress-Free Experience + Stress Icon (icon top-right) ── */
   .au-s2__icon-box--stress {
-    left: 280px !important; /* 12 + 268 = 280px */
-    top: 32px !important; /* 80 - 48 = 32px */
-    border-radius: 8px !important;
-    border-bottom-left-radius: 0 !important; /* touches card top-right */
+    left: 276px !important;
+    top: 58px !important;
+  }
+  .au-s2__bottom-row .au-s2__feature-card:last-child {
+    top: 110px !important;
   }
 
-  /* ── Row 2: Execution Icon + Flawless Execution ── */
-  /* Icon on left, sitting above the card */
+  /* ── Row 2: Execution Icon + Flawless Execution (icon top-left) ── */
   .au-s2__icon-box--execution {
-    left: 12px !important;
-    top: 156px !important; /* 204 - 48 = 156px */
-    border-radius: 8px !important;
-    border-bottom-right-radius: 0 !important; /* touches card top-left */
+    left: 16px !important;
+    top: 177px !important;
   }
-  /* Card on right */
   .au-s2__bottom-row .au-s2__feature-card:first-child {
-    left: 52px !important; /* 12 + 40 = 52px */
-    top: 204px !important;
-    text-align: left !important;
-    border-radius: 12px !important;
-    border-top-left-radius: 0 !important; /* touches icon bottom-right */
+    top: 229px !important;
   }
 
-  /* ── Row 3: Creative Design + Design Icon ── */
-  /* Card on left */
-  .au-s2__top-row .au-s2__feature-card:last-child {
-    left: 12px !important;
-    top: 328px !important;
-    text-align: right !important;
-    border-radius: 12px !important;
-    border-top-right-radius: 0 !important; /* touches icon bottom-left */
-  }
-  /* Icon on right, sitting above the card */
+  /* ── Row 3: Creative Design + Design Icon (icon top-right) ── */
   .au-s2__icon-box--design {
-    left: 280px !important;
-    top: 280px !important; /* 328 - 48 = 280px */
-    border-radius: 8px !important;
-    border-bottom-left-radius: 0 !important; /* touches card top-right */
+    left: 276px !important;
+    top: 296px !important;
+  }
+  .au-s2__top-row .au-s2__feature-card:last-child {
+    top: 348px !important;
   }
 
-  /* ── Row 4: Planning Icon + Personalized Planning ── */
-  /* Icon on left, sitting above the card */
+  /* ── Row 4: Planning Icon + Personalized Planning (icon top-left) ── */
   .au-s2__icon-box--planning {
-    left: 12px !important;
-    top: 404px !important; /* 452 - 48 = 404px */
-    border-radius: 8px !important;
-    border-bottom-right-radius: 0 !important; /* touches card top-left */
+    left: 16px !important;
+    top: 415px !important;
   }
-  /* Card on right */
   .au-s2__top-row .au-s2__feature-card:first-child {
-    left: 52px !important;
-    top: 452px !important;
-    text-align: left !important;
-    border-top-left-radius: 0 !important; /* touches icon bottom-right */
-    border-radius: 12px !important;
+    top: 467px !important;
   }
 
   /* Section 3 (Process) Mobile Redesign */
