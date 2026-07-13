@@ -1360,7 +1360,7 @@
     transform: scaleX(-1) rotate(-45deg) !important;
     pointer-events: none !important;
     position: relative !important;
-    top: 3  0px !important;
+    top: 30px !important;
     left: 90px !important;
   }
 
