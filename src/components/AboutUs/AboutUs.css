@@ -1719,7 +1719,8 @@
   }
 
   .au-s3__step--active {
-    background: #FCA83C !important;
+    background: #F99F21 !important;
+    box-shadow: 0 0 0 8px #FFDCB2, 0px 6px 16px rgba(249, 159, 33, 0.35) !important;
   }
 
   .au-s3__step--active .au-s3__step-label {
