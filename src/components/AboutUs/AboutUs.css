@@ -418,8 +418,19 @@
     font-size: 32px !important;
   }
   .au-phil-card__desc {
+    width: 100% !important;
     font-size: 18px !important;
     line-height: 24px !important;
+    text-align: left !important;
+  }
+  .au-phil-card__img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 200px !important;
+  }
+  .au-phil-card__content {
+    width: 100% !important;
   }
 }
 
@@ -1609,6 +1620,7 @@
     height: auto !important;
     padding: 40px 16px !important;
     background: #FFF6EB !important;
+    overflow: hidden !important;
   }
 
   .au-s3__inner {

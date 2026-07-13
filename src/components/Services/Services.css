@@ -854,6 +854,8 @@
     font-size: 14px;
     padding: 6px 16px;
     letter-spacing: 0.12em;
+    white-space: normal !important;
+    max-width: 100%;
   }
 
   /* Section 2 - Everything You Need */
@@ -1038,7 +1040,7 @@
   .sv-s4 {
     height: auto !important;
     padding: 40px 16px !important;
-    overflow: visible !important;
+    overflow: hidden !important;
   }
 
   .sv-s4__inner {
