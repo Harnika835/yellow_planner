@@ -1342,9 +1342,9 @@
 
   .au-s1__phil-label-wrap {
     position: static !important;
-    padding: 0 !important;
-    align-items: center !important;
-    margin-bottom: 16px !important;
+    padding: 0 24px 0 0 !important;
+    align-items: flex-end !important;
+    margin-bottom: 8px !important;
   }
 
   .au-s1__phil-label {
@@ -1352,7 +1352,16 @@
   }
 
   .au-s1__phil-curve {
-    display: none !important;
+    display: block !important;
+    width: 120px !important;
+    height: 111px !important;
+    align-self: flex-end !important;
+    margin-right: 40px !important;
+    transform: scaleX(-1) rotate(-45deg) !important;
+    pointer-events: none !important;
+    position: relative !important;
+    top: 3  0px !important;
+    left: 90px !important;
   }
 
   .au-s1__logo-block {
