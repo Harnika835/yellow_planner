@@ -2,6 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
+const RoundedStar = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+      fill="#FCA83C" stroke="#FCA83C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+    />
+  </svg>
+);
+
 const services = [
   'Weddings & Celebrations',
   'Corporate Events & Galas',
@@ -49,7 +58,7 @@ export default function Footer() {
           <div className="f-footer__badges">
             <span className="f-footer__badge">WedMeGood Top Planner 2024</span>
             <div className="f-footer__badges-row2">
-              <span className="f-footer__badge">4.9 ★ Google</span>
+              <span className="f-footer__badge">4.9 <RoundedStar size={14} /> Google</span>
               <span className="f-footer__badge">850+ Events</span>
             </div>
           </div>

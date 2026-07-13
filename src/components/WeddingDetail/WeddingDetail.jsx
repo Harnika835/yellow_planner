@@ -61,7 +61,7 @@ const solutionContent = {
 const photoGridRows = [
   // Row 1 & 3 — 3 cols (tall | wide | narrow)
   [
-    { key: 'r1c1', img: '/images/wd-grid-1.png', cls: 'wd-s1__photo--r1c3', featured: true },
+    { key: 'r1c1', img: '/images/wd-grid-1.png', cls: 'wd-s1__photo--r1c3' },
     { key: 'r1c2', img: '/images/wd-grid-2.png', cls: 'wd-s1__photo--r1c2' },
     { key: 'r1c3', img: '/images/wd-grid-3.png', cls: 'wd-s1__photo--r1c3' },
   ],
@@ -194,7 +194,7 @@ export default function WeddingDetail() {
                       return (
                         <div
                           key={card.key}
-                          className={`wd-s1__photo-card ${card.cls}${card.featured ? ' wd-s1__photo-card--featured' : ''}`}
+                          className={`wd-s1__photo-card ${card.cls}`}
                           onClick={() => openLightbox(idx)}
                           style={{ cursor: 'pointer' }}
                         >

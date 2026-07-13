@@ -297,12 +297,6 @@
   flex-shrink: 0;
 }
 
-/* First card in first row — orange border (featured/selected) */
-.wd-s1__photo-card--featured {
-  border: 1.5px solid #FCA83C;
-  box-sizing: border-box;
-}
-
 /* ══════════════════════
    LOGO BELOW GRID
    ══════════════════════ */
