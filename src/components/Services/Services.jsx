@@ -407,12 +407,7 @@ export default function Services() {
         </div>
       </section>
 
-      <ConsultationModal 
-        isOpen={showConsultation} 
-        onClose={() => setShowConsultation(false)} 
-        isFullPage={false}
-        isQuickQuote={true}
-      />
+      <ConsultationModal isOpen={showConsultation} onClose={() => setShowConsultation(false)} />
     </div>
   );
 }

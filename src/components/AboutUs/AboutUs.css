@@ -1491,9 +1491,9 @@
     position: absolute !important;
     left: 16px !important;
     width: 300px !important;
-    height: 59px !important;
+    height: 64px !important;
     max-width: 300px !important;
-    max-height: 59px !important;
+    max-height: 64px !important;
     overflow: hidden !important;
     background: #FFFFFF !important;
     border-radius: 12px !important;
@@ -1502,6 +1502,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    gap: 2px !important;
     text-align: left !important;
     transition: none !important;
     transform: none !important;
@@ -1512,7 +1513,7 @@
     font-family: 'Cormorant Garamond', serif !important;
     font-size: 18px !important;
     font-weight: 600 !important;
-    line-height: 100% !important;
+    line-height: 1.2 !important;
     color: #2E2A26 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
@@ -1523,7 +1524,7 @@
     font-family: 'Gilroy-Regular', sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
-    line-height: 100% !important;
+    line-height: 1.2 !important;
     color: #4D4945 !important;
     margin-top: 2px !important;
     white-space: nowrap !important;
