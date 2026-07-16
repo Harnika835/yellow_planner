@@ -906,8 +906,8 @@
   }
 
   .cr-s6__layout {
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: column !important;
+    gap: 20px !important;
   }
 
   .cr-s6__list {
@@ -936,12 +936,13 @@
     padding: 20px 16px !important;
     border-radius: 16px !important;
     overflow-y: visible !important;
+    gap: 16px !important;
   }
 
   .cr-s6__detail-top {
-    flex-direction: column;
-    gap: 16px;
-    align-items: flex-start;
+    flex-direction: column !important;
+    gap: 16px !important;
+    align-items: flex-start !important;
   }
 
   .cr-s6__detail-title {
@@ -952,20 +953,39 @@
     font-size: 16px !important;
   }
 
-  .cr-s6__apply-btn {
+  .cr-s6__detail-actions {
     width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .cr-s6__apply-btn {
+    flex: 1 !important;
+    width: auto !important;
     font-size: 20px !important;
-    justify-content: center;
+    height: 46px !important;
+    justify-content: center !important;
   }
 
   .cr-s6__detail-subheading,
   .cr-s6__detail-subsubheading {
     font-size: 18px !important;
+    line-height: 1.3 !important;
+    margin-top: 8px !important;
+    margin-bottom: 4px !important;
   }
 
-  .cr-s6__detail-text,
+  .cr-s6__detail-text {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 8px !important;
+  }
+
   .cr-s6__detail-list {
     font-size: 16px !important;
+    line-height: 1.5 !important;
   }
 
   /* Section 7 - Team voices */
