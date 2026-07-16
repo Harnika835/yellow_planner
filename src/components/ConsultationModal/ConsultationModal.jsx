@@ -91,7 +91,7 @@ const getSlotsList = () => {
   return slots;
 };
 
-export default function ConsultationModal({ isOpen, onClose, isFullPage = false }) {
+export default function ConsultationModal({ isOpen, onClose, isFullPage = false, isQuickQuote = false }) {
   // Onboarding steps (Quote & OTP) state
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -124,7 +124,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false 
 
   const [currentStep, setCurrentStep] = useState(1);
 
-  const TOTAL_STEPS = isFullPage ? 13 : 12;
+  const TOTAL_STEPS = isQuickQuote ? 2 : (isFullPage ? 13 : 12);
 
   const getLogicalStep = (step) => {
     if (!isFullPage) {
@@ -422,8 +422,8 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false 
           </button>
         )}
         
-        {/* Step 1: Get a quick quote */}
-        {currentStep === 1 && (
+         {/* Step 1: Get a quick quote */}
+        {!isSubmitted && currentStep === 1 && (
           <div className={`cm-quote-step${isFullPage ? ' cm-quote-step--no-img' : ''}`}>
             {isFullPage && (
               <button type="button" className="cm-quote-back-arrow" onClick={onClose} aria-label="Close modal">
@@ -544,7 +544,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false 
         )}
 
         {/* Step 2: Enter OTP */}
-        {currentStep === 2 && (
+        {!isSubmitted && currentStep === 2 && (
           <div className={`cm-quote-step${isFullPage ? ' cm-quote-step--no-img' : ''}`}>
             {isFullPage && (
               <button type="button" className="cm-quote-back-arrow" onClick={() => setCurrentStep(1)} aria-label="Go back">
@@ -1188,8 +1188,17 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false 
         {isSubmitted && (
           <>
             <div className="cm-success-state cm-success-state--expert">
-              <h2 className="cm-success-title">Your Meeting has been Scheduled for {selectedExpertSlot}</h2>
-              <p className="cm-success-subtitle">One of our Expert will reach out to you</p>
+              {isQuickQuote ? (
+                <>
+                  <h2 className="cm-success-title">Your Request has been Received</h2>
+                  <p className="cm-success-subtitle">Our team will contact you shortly</p>
+                </>
+              ) : (
+                <>
+                  <h2 className="cm-success-title">Your Meeting has been Scheduled for {selectedExpertSlot}</h2>
+                  <p className="cm-success-subtitle">One of our Expert will reach out to you</p>
+                </>
+              )}
             </div>
             <p className="cm-redirect-text">Re-Directing in {redirectCountdown} Secs</p>
           </>
