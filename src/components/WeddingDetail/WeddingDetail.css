@@ -720,7 +720,7 @@
     height: auto !important;
     display: flex !important;
     flex-direction: row !important;
-    align-items: flex-end !important;
+    align-items: stretch !important;
     justify-content: space-between !important;
     gap: 0 !important;
     margin: 0 auto 24px auto !important;
@@ -732,17 +732,18 @@
     font-family: 'Gilroy-Regular' !important;
     font-weight: 400 !important;
     color: #FCA83C !important;
-    padding: 0 0 4px 0 !important;
+    padding: 4px 0 4px 0 !important;
     white-space: normal !important;
     line-height: 1.2 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     position: relative !important;
     text-align: center !important;
     background: transparent !important;
     border: none !important;
+    min-height: 40px !important;
   }
 
   .wd-s1__photo-tab--active {
@@ -977,4 +978,4 @@
     line-height: 1.4 !important;
     padding: 16px !important;
   }
-}
+}

@@ -2091,6 +2091,11 @@
     height: 60px;
     padding: 0 16px;
     background: rgba(0, 0, 0, 0.40);
+    /* fixed (not absolute) so it stays pinned to the viewport while scrolling on mobile */
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 100;
   }
 
   .h-navbar--open {

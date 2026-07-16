@@ -109,6 +109,17 @@
   .n-navbar {
     height: 72px;
     padding: 0 16px;
+    /* fixed (not sticky) so it reliably stays pinned while scrolling on mobile */
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
+
+  /* compensate for the navbar leaving normal flow — only applies when
+     the navbar is actually rendered right before <main> (i.e. not on
+     the Home page, which uses its own absolutely-positioned hero navbar) */
+  .n-navbar + main {
+    padding-top: 72px;
   }
 
   .n-navbar__logo-img {
