@@ -297,6 +297,8 @@ function JourneySection() {
   const [activePlanCard, setActivePlanCard] = useState(null);
   const stepRefs = [useRef(null), useRef(null), useRef(null)];
   const sectionRef = useRef(null);
+  const containerRef = useRef(null);
+  const lastActiveStepRef = useRef(0);
 
   const steps = [
     {
@@ -317,30 +319,48 @@ function JourneySection() {
   ];
 
   useEffect(() => {
-    const HYSTERESIS = 0.025;
-    let currentStep = 0;
-
     const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const viewH = window.innerHeight;
-      const scrolled = viewH - rect.top;
-      const total = rect.height + viewH;
-      const pct = scrolled / total;
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile) {
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const viewH = window.innerHeight;
+        const scrolled = viewH - rect.top;
+        const total = rect.height + viewH;
+        const pct = scrolled / total;
 
-      let next = currentStep;
-      if (currentStep === 0) {
-        if (pct >= 0.50 + HYSTERESIS) next = 1;
-      } else if (currentStep === 1) {
-        if (pct < 0.50 - HYSTERESIS) next = 0;
-        else if (pct >= 0.70 + HYSTERESIS) next = 2;
+        let next = 0;
+        if (pct >= 0.65) next = 2;
+        else if (pct >= 0.40) next = 1;
+        else next = 0;
+
+        if (next !== lastActiveStepRef.current) {
+          lastActiveStepRef.current = next;
+          setActiveStep(next);
+        }
       } else {
-        if (pct < 0.70 - HYSTERESIS) next = 1;
-      }
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const viewH = window.innerHeight;
+        const maxScroll = rect.height - viewH;
+        if (maxScroll <= 0) return;
 
-      if (next !== currentStep) {
-        currentStep = next;
-        setActiveStep(next);
+        const scrolled = -rect.top;
+        const pct = scrolled / maxScroll;
+
+        let next = 0;
+        if (pct >= 0.66) {
+          next = 2;
+        } else if (pct >= 0.33) {
+          next = 1;
+        } else {
+          next = 0;
+        }
+
+        if (next !== lastActiveStepRef.current) {
+          lastActiveStepRef.current = next;
+          setActiveStep(next);
+        }
       }
     };
 
@@ -351,105 +371,107 @@ function JourneySection() {
 
   return (
     <>
-      <section className="h-journey" ref={sectionRef}>
+      <div className="h-journey-container" ref={containerRef}>
+        <section className="h-journey" ref={sectionRef}>
 
-        {/* Top flower — continuation from section 3 bottom flower */}
-        <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
+          {/* Top flower — continuation from section 3 bottom flower */}
+          <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
 
-        {/* Top right decorative */}
-        <div
-          className="h-journey__flower-right"
-          style={{
-            WebkitMaskImage: "url('/images/journey-flower-right.png')",
-            maskImage: "url('/images/journey-flower-right.png')",
-          }}
-        />
+          {/* Top right decorative */}
+          <div
+            className="h-journey__flower-right"
+            style={{
+              WebkitMaskImage: "url('/images/journey-flower-right.png')",
+              maskImage: "url('/images/journey-flower-right.png')",
+            }}
+          />
 
-        {/* HOW IT WORKS label + heading */}
-        <div className="h-journey__header">
-          <span className="h-journey__label">
-            <span className="h-journey__label-line" />
-            HOW IT WORKS
-          </span>
-          <h2 className="h-journey__heading">
-            Your Journey <em>With Us</em>
-          </h2>
-        </div>
+          {/* HOW IT WORKS label + heading */}
+          <div className="h-journey__header">
+            <span className="h-journey__label">
+              <span className="h-journey__label-line" />
+              HOW IT WORKS
+            </span>
+            <h2 className="h-journey__heading">
+              Your Journey <em>With Us</em>
+            </h2>
+          </div>
 
-        {/* Dynamic section subtitle */}
-        <p className="h-journey__step-title h-journey__section-title">{steps[activeStep]?.title}</p>
+          {/* Dynamic section subtitle */}
+          <p className="h-journey__step-title h-journey__section-title">{steps[activeStep]?.title}</p>
 
-        {/* Steps row */}
-        <div className="h-journey__body">
+          {/* Steps row */}
+          <div className="h-journey__body">
 
-          {steps.map((step, i) => {
-            const isActive = activeStep === i;
-            return (
-              <React.Fragment key={i}>
-                {/* Step */}
-                <div
-                  ref={stepRefs[i]}
-                  className={`h-journey__step ${isActive ? 'h-journey__step--active' : 'h-journey__step--small'}`}
-                  onClick={() => setActiveStep(i)}
-                >
-                  {/* Ring + image */}
-                  <div className="h-journey__ring-wrap">
-                    {/* Badge */}
-                    <div className="h-journey__badge">{i + 1}</div>
+            {steps.map((step, i) => {
+              const isActive = activeStep === i;
+              return (
+                <React.Fragment key={i}>
+                  {/* Step */}
+                  <div
+                    ref={stepRefs[i]}
+                    className={`h-journey__step ${isActive ? 'h-journey__step--active' : 'h-journey__step--small'}`}
+                    onClick={() => { lastActiveStepRef.current = i; setActiveStep(i); }}
+                  >
+                    {/* Ring + image */}
+                    <div className="h-journey__ring-wrap">
+                      {/* Badge */}
+                      <div className="h-journey__badge">{i + 1}</div>
 
-                    {/* Decorative floral ring — always rendered, fades in/out */}
-                    <div className={`h-journey__ring h-journey__ring--spin${isActive ? ' h-journey__ring--visible' : ''}`}>
-                      <img
-                        src="/images/journey-ring.png"
-                        alt=""
-                        className="h-journey__ring-img"
-                      />
-                    </div>
+                      {/* Decorative floral ring — always rendered, fades in/out */}
+                      <div className={`h-journey__ring h-journey__ring--spin${isActive ? ' h-journey__ring--visible' : ''}`}>
+                        <img
+                          src="/images/journey-ring.png"
+                          alt=""
+                          className="h-journey__ring-img"
+                        />
+                      </div>
 
-                    {/* Plain circle ring — always visible on all steps */}
-                    <div className="h-journey__plain-ring">
-                      <div className="h-journey__img-circle">
-                        <img src={step.img} alt={step.title} className="h-journey__step-img" />
+                      {/* Plain circle ring — always visible on all steps */}
+                      <div className="h-journey__plain-ring">
+                        <div className="h-journey__img-circle">
+                          <img src={step.img} alt={step.title} className="h-journey__step-img" />
+                        </div>
                       </div>
                     </div>
+
+                    {/* Description — fades in/out with active step */}
+                    <div className={`h-journey__step-text${isActive ? ' h-journey__step-text--visible' : ''}`}>
+                      <h3 className="h-journey__step-title-inline">{step.title}</h3>
+                      <p className="h-journey__step-desc">{step.desc}</p>
+                    </div>
                   </div>
 
-                  {/* Description — fades in/out with active step */}
-                  <div className={`h-journey__step-text${isActive ? ' h-journey__step-text--visible' : ''}`}>
-                    <h3 className="h-journey__step-title-inline">{step.title}</h3>
-                    <p className="h-journey__step-desc">{step.desc}</p>
-                  </div>
-                </div>
-
-                {/* Dashed arc connector between steps */}
-                {i < steps.length - 1 && (
-                  <div className={`h-journey__connector ${activeStep === i ? 'h-journey__connector--left-active' : ''} ${activeStep === i + 1 ? 'h-journey__connector--right-active' : ''}`}>
-                    <svg
-                      viewBox="0 0 260 180"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d={i === 0
-                          ? "M 0 90 Q 130 160 260 90"
-                          : "M 0 90 Q 130 20 260 90"
-                        }
-                        stroke="#B88724"
-                        strokeWidth="2.5"
-                        strokeDasharray="6 5"
+                  {/* Dashed arc connector between steps */}
+                  {i < steps.length - 1 && (
+                    <div className={`h-journey__connector ${activeStep === i ? 'h-journey__connector--left-active' : ''} ${activeStep === i + 1 ? 'h-journey__connector--right-active' : ''}`}>
+                      <svg
+                        viewBox="0 0 260 180"
                         fill="none"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
+                        xmlns="http://www.w3.org/2000/svg"
+                        preserveAspectRatio="none"
+                      >
+                        <path
+                          d={i === 0
+                            ? "M 0 90 Q 130 160 260 90"
+                            : "M 0 90 Q 130 20 260 90"
+                          }
+                          stroke="#B88724"
+                          strokeWidth="2.5"
+                          strokeDasharray="6 5"
+                          fill="none"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
 
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
       {/* ── SECTION 5: WHAT WE PLAN ── */}
       <section className="h-plan">
 
