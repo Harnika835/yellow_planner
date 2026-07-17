@@ -40,6 +40,15 @@ const slides = [
   { name: 'Arjun & Meera', location: 'DEL', date: "Feb' 2025", image: heroImg },
 ];
 
+const EVENT_TYPES = [
+  'Weddings & Celebrations',
+  'Corporate Events & Galas',
+  'Social Celebrations',
+  'Destination Weddings',
+  'Decor & Styling Only',
+  'Stationery & Favours',
+];
+
 const STATS = [
   { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
   { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
@@ -352,6 +361,26 @@ function JourneySection({ onBookConsultation }) {
       document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, [monthYearOpen]);
+
+  // Event Type selection dropdown state
+  const [eventType, setEventType] = useState('');
+  const [eventTypeOpen, setEventTypeOpen] = useState(false);
+  const eventTypeRef = useRef(null);
+
+  // Close event type popover on click outside
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (eventTypeRef.current && !eventTypeRef.current.contains(event.target)) {
+        setEventTypeOpen(false);
+      }
+    }
+    if (eventTypeOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [eventTypeOpen]);
 
   const steps = [
     {
@@ -975,13 +1004,46 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
 
           {/* Row 3: Event Type + Approx Date */}
           <div className="h-connect__form-row">
-            <div className="h-connect__field h-connect__field--half">
+            <div className="h-connect__field h-connect__field--half" ref={eventTypeRef} style={{ position: 'relative' }}>
               <label className="h-connect__field-label">EVENT TYPE</label>
-              <input
+              <button
+                type="button"
                 className="h-connect__input"
-                type="text"
-                placeholder="Enter event type"
-              />
+                style={{
+                  textAlign: 'left',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  cursor: 'pointer',
+                  border: 'none',
+                  outline: 'none',
+                  textTransform: 'none',
+                  width: '100%',
+                }}
+                onClick={() => setEventTypeOpen(!eventTypeOpen)}
+              >
+                <span style={{ color: eventType ? '#4D4945' : 'rgba(77, 73, 69, 0.55)' }}>
+                  {eventType || 'Select event type'}
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5, flexShrink: 0 }}>
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {eventTypeOpen && (
+                <div className="cm-quote-dropdown-list" style={{ zIndex: 10 }}>
+                  {EVENT_TYPES.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      className={`cm-quote-dropdown-item${eventType === type ? ' cm-quote-dropdown-item--selected' : ''}`}
+                      onClick={() => { setEventType(type); setEventTypeOpen(false); }}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="h-connect__field h-connect__field--half" ref={calendarRef} style={{ position: 'relative' }}>
               <label className="h-connect__field-label">APPROX. DATE</label>
