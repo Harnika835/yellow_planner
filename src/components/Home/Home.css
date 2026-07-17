@@ -288,20 +288,22 @@
 }
 
 .h-stats__number {
-  font-family: 'Gilroy-Bold', 'Plus Jakarta Sans', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.12em;
   color: #FFFFFF;
   text-align: center;
   white-space: nowrap;
 }
 
 .h-stats__label {
-  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
+  font-family: 'Gilroy-Regular', 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 16px;
+  letter-spacing: 0.12em;
   color: #FFFFFF;
   text-align: center;
   white-space: nowrap;

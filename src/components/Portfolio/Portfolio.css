@@ -496,6 +496,63 @@
   color: #F99F21;
 }
 
+/* ── Dropdown Menu container & items ── */
+.p-s1__tab-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.p-s1__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 254px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.p-s1__dropdown-item {
+  width: 238px;
+  height: 49px;
+  background: #FFF6EB;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.p-s1__dropdown-item:hover {
+  background: #FFEAD0;
+}
+
+.p-s1__dropdown-label {
+  font-family: 'Gilroy-Regular';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #FCA83C;
+}
+
+.p-s1__dropdown-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 /* ── Mobile Responsive Overrides ── */
 @media (max-width: 768px) {
   /* Section 1 - Hero */
@@ -547,6 +604,21 @@
   .p-s1__tab-icon {
     width: 15px;
     height: 18.39px;
+  }
+
+  .p-s1__tab-wrapper {
+    width: 100% !important;
+  }
+
+  .p-s1__dropdown {
+    width: 100% !important;
+    left: 0 !important;
+    position: absolute !important;
+    margin-top: 4px;
+  }
+
+  .p-s1__dropdown-item {
+    width: 100% !important;
   }
 
   .p-s1__recent-title {

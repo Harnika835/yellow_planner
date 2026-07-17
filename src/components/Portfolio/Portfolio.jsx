@@ -1,6 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './Portfolio.css';
+
+// Import dropdown icons from assets
+import birthdaysIcon from '../../assets/birthdays.png';
+import housewarmingIcon from '../../assets/housewarming.png';
+import destinationIcon from '../../assets/destination.png';
+import anniversaryIcon from '../../assets/anniversary.png';
+
+const dropdownItems = [
+  { key: 'birthdays', label: 'Birthdays', icon: birthdaysIcon },
+  { key: 'housewarming', label: 'Housewarming', icon: housewarmingIcon },
+  { key: 'destination', label: 'Destination', icon: destinationIcon },
+  { key: 'anniversary', label: 'Anniversary', icon: anniversaryIcon },
+];
 
 const RoundedStar = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -57,6 +70,29 @@ export default function Portfolio() {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'weddings');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Handle route state changes (e.g. from /portfolio-weddings)
+  useEffect(() => {
+    if (location.state?.activeTab === 'more') {
+      setIsDropdownOpen(true);
+      setActiveTab('more');
+    } else if (location.state?.activeTab) {
+      setActiveTab(location.state.activeTab);
+    }
+  }, [location.state]);
 
   return (
     <div className="p-page">
@@ -76,19 +112,64 @@ export default function Portfolio() {
 
         {/* Filter tabs */}
         <div className="p-s1__tabs">
-          {tabs.map((tab) => (
-            <button
-              key={tab.key}
-              className={`p-s1__tab${activeTab === tab.key ? ' p-s1__tab--active' : ''}`}
-              onClick={() => {
-                setActiveTab(tab.key);
-                if (tab.key === 'weddings') navigate('/portfolio-weddings');
-              }}
-            >
-              <span className="p-s1__tab-label">{tab.label}</span>
-              <img src={tab.icon} alt={tab.label} className="p-s1__tab-icon" />
-            </button>
-          ))}
+          {tabs.map((tab) => {
+            if (tab.key === 'more') {
+              const activeDropdownItem = dropdownItems.find(item => item.key === activeTab);
+              const isMoreActive = activeTab === 'more' || !!activeDropdownItem;
+              return (
+                <div
+                  key={tab.key}
+                  className="p-s1__tab-wrapper"
+                  ref={dropdownRef}
+                >
+                  <button
+                    className={`p-s1__tab${isMoreActive ? ' p-s1__tab--active' : ''}`}
+                    onClick={() => setIsDropdownOpen(prev => !prev)}
+                  >
+                    <span className="p-s1__tab-label">
+                      {activeDropdownItem ? activeDropdownItem.label : tab.label}
+                    </span>
+                    <img
+                      src={activeDropdownItem ? activeDropdownItem.icon : tab.icon}
+                      alt={activeDropdownItem ? activeDropdownItem.label : tab.label}
+                      className="p-s1__tab-icon"
+                    />
+                  </button>
+                  {isDropdownOpen && (
+                    <div className="p-s1__dropdown">
+                      {dropdownItems.map((item) => (
+                        <button
+                          key={item.key}
+                          className="p-s1__dropdown-item"
+                          onClick={() => {
+                            setActiveTab(item.key);
+                            setIsDropdownOpen(false);
+                          }}
+                        >
+                          <span className="p-s1__dropdown-label">{item.label}</span>
+                          <img src={item.icon} alt={item.label} className="p-s1__dropdown-icon" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={tab.key}
+                className={`p-s1__tab${activeTab === tab.key ? ' p-s1__tab--active' : ''}`}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  if (tab.key === 'weddings') navigate('/portfolio-weddings');
+                }}
+              >
+                <span className="p-s1__tab-label">{tab.label}</span>
+                <img src={tab.icon} alt={tab.label} className="p-s1__tab-icon" />
+              </button>
+            );
+          })}
         </div>
 
         {/* Recent Projects header */}
