@@ -70,7 +70,9 @@ export default function Footer() {
           <ul className="f-footer__list">
             {services.map(s => (
               <li key={s}>
-                <span className="f-footer__link">{s}</span>
+                <Link to="/services" className="f-footer__link">
+                  {s}
+                </Link>
               </li>
             ))}
           </ul>
