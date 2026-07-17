@@ -185,6 +185,14 @@ export default function Careers() {
               <img src="/images/cr-team-decor.png" alt="Decor setup" className="cr-s4__img" />
               <span className="cr-s4__badge">Decor setup</span>
             </div>
+            <div className="cr-s4__imgwrap">
+              <img src="/images/cr-team-client.png" alt="Client Interactions" className="cr-s4__img" />
+              <span className="cr-s4__badge">Client Interactions</span>
+            </div>
+            <div className="cr-s4__imgwrap">
+              <img src="/images/cr-team-execution.png" alt="Event Execution" className="cr-s4__img" />
+              <span className="cr-s4__badge">Event Execution</span>
+            </div>
           </div>
         </div>
       </section>

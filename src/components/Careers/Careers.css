@@ -209,6 +209,13 @@
   flex: 1;
   flex-wrap: nowrap;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cr-s4__images::-webkit-scrollbar {
+  display: none;
 }
 
 .cr-s4__imgwrap {
