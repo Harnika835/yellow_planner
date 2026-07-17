@@ -40,6 +40,14 @@ const slides = [
   { name: 'Arjun & Meera', location: 'DEL', date: "Feb' 2025", image: heroImg },
 ];
 
+const STATS = [
+  { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
+  { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
+  { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
+  { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
+  { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
+];
+
 const navLinks = [
   { label: 'Home',       path: '/' },
   { label: 'Services',   path: '/services' },
@@ -56,6 +64,7 @@ export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [showConsultation, setShowConsultation] = useState(false);
   const [isQuickQuoteMode, setIsQuickQuoteMode] = useState(false);
+  const [quoteTitle, setQuoteTitle] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activePlanCard, setActivePlanCard] = useState(null);
 
@@ -213,23 +222,11 @@ export default function Home() {
         />
         <section className="h-stats">
           <div className="h-stats__row">
-            {[
-              { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
-              { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
-              { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
-              { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
-              { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
-            ].concat(
-              // duplicated so the marquee loop has no visible seam
-              [
-                { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
-                { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
-                { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
-                { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
-                { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
-              ]
-            ).map((stat, i) => (
-              <div className="h-stats__card-wrapper" key={i} aria-hidden={i >= 5}>
+            {/* rendered 4x back-to-back (not just 2x) so there's always enough
+                duplicated content off-screen to fill wide viewports without
+                the strip running out mid-loop */}
+            {Array.from({ length: 4 }, () => STATS).flat().map((stat, i) => (
+              <div className="h-stats__card-wrapper" key={i} aria-hidden={i >= STATS.length}>
                 <div className="h-stats__card">
                   <img src={stat.icon} alt="" className="h-stats__icon" />
                   <div className="h-stats__text">
@@ -304,15 +301,22 @@ export default function Home() {
         </section>
 
         {/* ── SECTION 4: JOURNEY ── */}
-        <JourneySection onBookConsultation={() => { setIsQuickQuoteMode(true); setShowConsultation(true); }} />
+        <JourneySection
+          onBookConsultation={(customTitle) => {
+            setIsQuickQuoteMode(true);
+            setQuoteTitle(customTitle || '');
+            setShowConsultation(true);
+          }}
+        />
 
       </div>{/* end h-sections-3-4-wrapper */}
       
-      <ConsultationModal 
-        isOpen={showConsultation} 
-        onClose={() => setShowConsultation(false)} 
-        isFullPage={!isQuickQuoteMode} 
+      <ConsultationModal
+        isOpen={showConsultation}
+        onClose={() => { setShowConsultation(false); setQuoteTitle(''); }}
+        isFullPage={!isQuickQuoteMode}
         isQuickQuote={isQuickQuoteMode}
+        quoteTitle={quoteTitle}
       />
     </div>
   );
@@ -636,11 +640,17 @@ function JourneySection({ onBookConsultation }) {
         {/* Add-on tiles row */}
         <div className="h-plan__addons">
           {[
-            { tag: 'DESTINATION', title: <>Destination Weddings</> },
-            { tag: 'DESIGN', title: <>Decor &<br />Styling Only</> },
-            { tag: 'ADD - ON', title: <>Stationery &<br />Favours</> },
+            { tag: 'DESTINATION', title: <>Destination Weddings</>, plain: 'Destination Weddings' },
+            { tag: 'DESIGN', title: <>Decor &<br />Styling Only</>, plain: 'Decor & Styling Only' },
+            { tag: 'ADD - ON', title: <>Stationery &<br />Favours</>, plain: 'Stationery & Favours' },
           ].map((item, i) => (
-            <div className="h-plan__addon" key={i}>
+            <div
+              className="h-plan__addon"
+              key={i}
+              onClick={() => onBookConsultation(`Get a quote for ${item.plain}`)}
+              role="button"
+              tabIndex={0}
+            >
               <div className="h-plan__addon-text">
                 <span className="h-plan__addon-tag">{item.tag}</span>
                 <span className="h-plan__addon-title">{item.title}</span>

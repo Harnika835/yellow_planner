@@ -247,7 +247,6 @@
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 20px;
   position: relative;
   z-index: 2;
   animation: h-stats-marquee 28s linear infinite;
@@ -259,11 +258,12 @@
 
 @keyframes h-stats-marquee {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to   { transform: translateX(-25%); }
 }
 
 .h-stats__card-wrapper {
   filter: drop-shadow(0px 0px 15px rgba(0, 0, 0, 0.25));
+  margin-right: 20px;
 }
 
 .h-stats__card {
@@ -2586,7 +2586,6 @@
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 16px;
     padding: 0;
     width: max-content;
     animation-duration: 18s;
@@ -2599,6 +2598,7 @@
     border-right: none;
     border-bottom: none;
     padding-bottom: 0;
+    margin-right: 16px;
     filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.15));
   }
 

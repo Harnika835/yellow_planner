@@ -91,7 +91,7 @@ const getSlotsList = () => {
   return slots;
 };
 
-export default function ConsultationModal({ isOpen, onClose, isFullPage = false, isQuickQuote = false }) {
+export default function ConsultationModal({ isOpen, onClose, isFullPage = false, isQuickQuote = false, quoteTitle = '' }) {
   // Onboarding steps (Quote & OTP) state
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -435,7 +435,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
             )}
 
             <div className="cm-quote-right">
-              <h2 className="cm-quote-title">Get a quick quote</h2>
+              <h2 className="cm-quote-title">{quoteTitle || 'Get a quick quote'}</h2>
               <p className="cm-quote-subtitle">Share a few details, and our team will get in touch shortly.</p>
               
               <div className="cm-quote-form">
