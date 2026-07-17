@@ -1,9 +1,6 @@
-/* ══════════════════════════════════════
-   ABOUT US PAGE
-   ══════════════════════════════════════ */
 .au-page {
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   margin: 0 auto;
   background: #FFEDD8;
   box-sizing: border-box;
@@ -477,7 +474,7 @@
 .au-s2 {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   height: 748px;
   background: #FFF6EB;
   display: flex;
@@ -682,7 +679,7 @@
 .au-s3 {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   height: 582px;
   background: #FFEEDA;
   display: flex;
@@ -860,7 +857,7 @@
 .au-s4 {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   min-height: 332px;
   background: #FFEEDA;
   box-sizing: border-box;
@@ -946,7 +943,7 @@
 .au-s5 {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   min-height: 366px;
   background: #FFEDD8;
   box-sizing: border-box;
@@ -1019,7 +1016,7 @@
 .au-s6 {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   background: #FFFFFF;
   box-sizing: border-box;
   display: flex;

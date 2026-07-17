@@ -1,9 +1,6 @@
-/* ══════════════════════════════════════
-   PORTFOLIO PAGE
-   ══════════════════════════════════════ */
 .p-page {
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   margin: 0 auto;
   background: #FFEDD8;
   box-sizing: border-box;

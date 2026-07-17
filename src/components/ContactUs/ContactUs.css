@@ -1,7 +1,6 @@
-/* ── CONTACT US PAGE ── */
 .cu-page {
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   min-height: 1177px;
   margin: 0 auto;
   background: #FFEDD8;
@@ -16,6 +15,8 @@
   padding: 66px 75px 0 75px;
   box-sizing: border-box;
   position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 /* ── OUTER CARD ── */

@@ -1,7 +1,6 @@
-/* ── SHARED NAVBAR (all pages except Home) ── */
 .n-navbar {
   width: 100%;
-  max-width: 1440px;
+  max-width: 100%;
   height: 108px;
   display: flex;
   align-items: center;
