@@ -390,6 +390,66 @@
   color: #FFFFFF;
 }
 
+/* --- Desktop Radial Pills Scroll Animation --- */
+@media (min-width: 769px) {
+  .sv-s3__pill {
+    opacity: 0;
+  }
+
+  /* Initial states: translated to the center of the circle */
+  .sv-s3__pill--wp-budget {
+    transform: translate(200px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--wp-timeline {
+    transform: translate(-200px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--wp-vendor {
+    transform: translate(280px, 10px) scale(0.3);
+  }
+  .sv-s3__pill--wp-venue {
+    transform: translate(190px, -100px) scale(0.3);
+  }
+  .sv-s3__pill--wp-guest {
+    transform: translate(-200px, -100px) scale(0.3);
+  }
+
+  .sv-s3__pill--dd-theme {
+    transform: translate(220px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--dd-mood {
+    transform: translate(-170px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--dd-floral {
+    transform: translate(200px, 10px) scale(0.3);
+  }
+  .sv-s3__pill--dd-stage {
+    transform: translate(-200px, 10px) scale(0.3);
+  }
+  .sv-s3__pill--dd-venue {
+    transform: translate(170px, -100px) scale(0.3);
+  }
+
+  .sv-s3__pill--em-hospitality {
+    transform: translate(150px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--em-logistics {
+    transform: translate(-130px, 100px) scale(0.3);
+  }
+  .sv-s3__pill--em-vendor {
+    transform: translate(220px, -100px) scale(0.3);
+  }
+  .sv-s3__pill--em-execution {
+    transform: translate(-220px, -100px) scale(0.3);
+  }
+
+  /* Active states: animate back to original positions */
+  .sv-s3--in-view .sv-s3__pill {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition: transform 2.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease-out;
+  }
+}
+
 /* ══════════════════════
    SECTION 4 — HOW WE BRING CELEBRATIONS TO LIFE
    ══════════════════════ */

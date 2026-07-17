@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Services.css';
 import '../Portfolio/Portfolio.css';
 import '../PortfolioWeddings/PortfolioWeddings.css';
@@ -48,20 +48,20 @@ const CONNECTORS = [
    non-uniformly stretched copy of the desktop zigzag. */
 const CONNECTORS_MOBILE = [
   {
-    path: 'M 43 96 L 43 209 Q 43 233 67 233 L 115 233',
-    diamonds: [{ x: 37, y: 90, cx: 43, cy: 96 }, { x: 109, y: 227, cx: 115, cy: 233 }],
+    path: 'M 43 86 L 43 150 C 43 216.27, 96.73 270, 163 270 L 230 270',
+    diamonds: [{ x: 37, y: 80, cx: 43, cy: 86 }, { x: 224, y: 264, cx: 230, cy: 270 }],
   },
   {
-    path: 'M 158 190 L 158 77 Q 158 53 182 53 L 230 53',
-    diamonds: [{ x: 152, y: 184, cx: 158, cy: 190 }, { x: 224, y: 47, cx: 230, cy: 53 }],
+    path: 'M 302 266 L 302 248 C 302 181.73, 355.73 128, 422 128 L 478 128',
+    diamonds: [{ x: 296, y: 260, cx: 302, cy: 266 }, { x: 472, y: 122, cx: 478, cy: 128 }],
   },
   {
-    path: 'M 316 53 L 364 53 Q 388 53 388 77 L 388 190',
-    diamonds: [{ x: 310, y: 47, cx: 316, cy: 53 }, { x: 382, y: 184, cx: 388, cy: 190 }],
+    path: 'M 521 128 L 577 128 C 643.27, 128, 697 181.73, 697 248 L 697 266',
+    diamonds: [{ x: 515, y: 122, cx: 521, cy: 128 }, { x: 691, y: 260, cx: 697, cy: 266 }],
   },
   {
-    path: 'M 431 233 L 479 233 Q 503 233 503 209 L 503 96',
-    diamonds: [{ x: 425, y: 227, cx: 431, cy: 233 }, { x: 497, y: 90, cx: 503, cy: 96 }],
+    path: 'M 740 270 L 807 270 C 873.27, 270, 927 216.27, 927 150 L 927 86',
+    diamonds: [{ x: 734, y: 264, cx: 740, cy: 270 }, { x: 921, y: 80, cx: 927, cy: 86 }],
   },
 ];
 
@@ -96,10 +96,10 @@ const SERVICES_DATA = {
     title: 'Decor & Design',
     image: '/images/sv-decor-icon.png',
     pills: [
-      { text: 'Theme Development', class: 'sv-s3__pill--dd-theme' },
-      { text: 'Mood Boards', class: 'sv-s3__pill--dd-mood' },
-      { text: 'Floral Styling', class: 'sv-s3__pill--dd-floral' },
-      { text: 'Stage Styling', class: 'sv-s3__pill--dd-stage' },
+      { text: 'Theme Conception', class: 'sv-s3__pill--dd-theme' },
+      { text: 'Mood Boarding', class: 'sv-s3__pill--dd-mood' },
+      { text: 'Floral Design', class: 'sv-s3__pill--dd-floral' },
+      { text: 'Stage Design', class: 'sv-s3__pill--dd-stage' },
       { text: 'Venue Styling', class: 'sv-s3__pill--dd-venue' },
     ]
   },
@@ -121,6 +121,30 @@ export default function Services() {
   const [showConsultation, setShowConsultation] = useState(false);
   const [activeService, setActiveService] = useState('wedding-planning');
   const [isMobile, setIsMobile] = useState(false);
+  const [radialInView, setRadialInView] = useState(false);
+  const [hasIntersected, setHasIntersected] = useState(false);
+  const radialSectionRef = useRef(null);
+
+  useEffect(() => {
+    const currentRef = radialSectionRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasIntersected(true);
+          setRadialInView(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setIsMobile(window.innerWidth <= 768);
@@ -128,6 +152,20 @@ export default function Services() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const handleServiceChange = (serviceKey) => {
+    setRadialInView(false);
+    setActiveService(serviceKey);
+  };
+
+  useEffect(() => {
+    if (hasIntersected) {
+      const timer = setTimeout(() => {
+        setRadialInView(true);
+      }, 200);
+      return () => clearTimeout(timer);
+    }
+  }, [activeService, hasIntersected]);
 
   useEffect(() => {
     let i = 0;
@@ -160,7 +198,7 @@ export default function Services() {
         <div className="sv-s2__cards">
           <div
             className={`sv-s2__card ${activeService === 'wedding-planning' ? 'sv-s2__card--active' : ''}`}
-            onClick={() => setActiveService('wedding-planning')}
+            onClick={() => handleServiceChange('wedding-planning')}
           >
             <img src="/images/sv-icon-wedding-planning.png" alt="Wedding Planning" className="sv-s2__card-icon" />
             <h3 className="sv-s2__card-title">Wedding Planning</h3>
@@ -169,7 +207,7 @@ export default function Services() {
 
           <div
             className={`sv-s2__card ${activeService === 'decor-design' ? 'sv-s2__card--active' : ''}`}
-            onClick={() => setActiveService('decor-design')}
+            onClick={() => handleServiceChange('decor-design')}
           >
             <img src="/images/sv-icon-decor-design.png" alt="Decor &amp; Design" className="sv-s2__card-icon" />
             <h3 className="sv-s2__card-title">Decor &amp; Design</h3>
@@ -178,7 +216,7 @@ export default function Services() {
 
           <div
             className={`sv-s2__card ${activeService === 'event-management' ? 'sv-s2__card--active' : ''}`}
-            onClick={() => setActiveService('event-management')}
+            onClick={() => handleServiceChange('event-management')}
           >
             <img src="/images/sv-icon-event-management.png" alt="Event Management" className="sv-s2__card-icon" />
             <h3 className="sv-s2__card-title">Event Management</h3>
@@ -187,7 +225,7 @@ export default function Services() {
         </div>
       </section>
       {/* ── SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED ── */}
-<section className="sv-s3">
+<section className={`sv-s3 ${radialInView ? 'sv-s3--in-view' : ''}`} ref={radialSectionRef}>
   <h2 className="sv-s3__title">{SERVICES_DATA[activeService].title}</h2>
   <p className="sv-s3__subtitle">What's Included</p>
 
