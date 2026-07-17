@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import TestimonialModal from '../TestimonialModal/TestimonialModal';
 import './Portfolio.css';
 
 // Import dropdown icons from assets
@@ -25,9 +26,58 @@ const RoundedStar = ({ size = 16 }) => (
 );
 
 const testimonials = [
-  { img: '/images/review-1.png', name: 'Esha and Karthik', stars: 5, text: 'Hey!\nFirstly I wanted to thank you Harika for everything you and your team have done to make my vision become reality! I loved every small detail you incorporated and loved all t...' },
-  { img: '/images/review-2.png', name: 'Hasitha and Nehal', stars: 4, text: 'Thank you so much Yellow planners team ❤️ Each and every single person here put all the effort they could to make the last weekend as amazing it was. Everyone loved all the arrangements at the venue an......' },
-  { img: '/images/review-3.png', name: 'Meghna and Preetam', stars: 5, text: 'We cannot express enough how thrilled we are with the wedding planning services provided. From the very beginning, your team went above and beyond to ensure our dream wedding came to life. Their dedica......' },
+  {
+    img: '/images/review-1.png',
+    name: 'Esha and Karthik',
+    stars: 5,
+    text: 'Hey!\nFirstly I wanted to thank you Harika for everything you and your team have done to make my vision become reality! I loved every small detail you incorporated and loved all t...',
+    fullText: `Hey!
+Firstly I wanted to thank you Harika for everything you and your team have done to make my vision become reality! I loved every small detail you incorporated and loved all the elephants in the decor!! You really did an amazing job.`
+  },
+  {
+    img: '/images/review-2.png',
+    name: 'Hasitha and Nehal',
+    stars: 4,
+    text: 'Thank you so much Yellow planners team ❤️ Each and every single person here put all the effort they could to make the last weekend as amazing it was. Everyone loved all the arrangements at the venue an......',
+    fullText: `Thank you so much Yellow planners team ✨\u2665
+
+Each and every single person here put all the effort they could to make the last weekend as amazing it was ✨
+Everyone loved all the arrangements at the venue and the events
+
+Yamini, I haven’t seen a person as prompt as you in any of the follow ups or requests we had – thanks for all the support and the effort 🤍
+
+Pooja, I don’t think anyone could incorporate all the 20000 inputs all of us had in a better way and with no complaints as you did – I am sure it was not easy but we never heard a no from you for any of our requests at any time of the day or night that we made – couldn’t have found a better designer for this event that could handle all of us as well as you did 😊🌝
+Kudos to you ✨
+
+Harika, we literally made our pellikuthru and pellikodudku mood boards in 5 days before the event and the left the most of it to you to design and the decor came out beautifully ♥️ you are one person who I saw up close at home during the execution part of it – it’s not a easy job 😅
+
+To be on your feet the whole time and still have that smile ain’t so easy. Thanks for helping with everything and taking up the whole responsibility of our home decor ✨
+
+Last but not the least Vineeth and Phani you guys are the absolute best ♥️
+The amount of time and care you catered to us in the last 2 months is insane – again, I don’t think any other planner would have done the same that you have done for us
+
+I am glad we found friends as well in this process.
+Thank you for accommodating every request we had and making the last weekend an absolute banger
+
+Every compliment we got about the whole event being a banger goes to Yellow planners team
+
+Please convey my thanks to Pavan as well and every other person involved in our wedding ♥️`
+  },
+  {
+    img: '/images/review-3.png',
+    name: 'Meghna and Preetam',
+    stars: 5,
+    text: 'We cannot express enough how thrilled we are with the wedding planning services provided. From the very beginning, your team went above and beyond to ensure our dream wedding came to life. Their dedica......',
+    fullText: `We cannot express enough how thrilled we are with the wedding planning services provided.
+
+From the very beginning, your team went above and beyond to ensure our dream wedding came to life. Their dedication and attention to detail were evident in every step of the process.
+
+We started by discussing mood boards, where they took the time to understand my vision and preferences thoroughly. They were incredibly patient, revising and refining the boards until everything was just right. Their expertise in translating these concepts into a cohesive plan was remarkable.
+
+The final output exceeded all our expectations. Not only did they deliver everything outlined on the mood board, but they also added unexpected and delightful touches that made the day truly special. Their commitment to excellence and their ability to bring our vision to reality was nothing short of spectacular.
+
+Thank you, yellow planners, for making our wedding day as magical as we had always dreamed.`
+  },
 ];
 
 const tabs = [
@@ -72,6 +122,7 @@ export default function Portfolio() {
   const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'weddings');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const [selectedTestimonial, setSelectedTestimonial] = useState(null);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -228,7 +279,10 @@ export default function Portfolio() {
                   ))}
                 </div>
                 <p className="p-s2__card-text">{card.text}</p>
-                <button className="p-s2__read-more">
+                <button 
+                  className="p-s2__read-more"
+                  onClick={() => setSelectedTestimonial(card)}
+                >
                   Read More
                   <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
@@ -277,6 +331,11 @@ export default function Portfolio() {
 
 </section>
 
+      <TestimonialModal
+        isOpen={selectedTestimonial !== null}
+        onClose={() => setSelectedTestimonial(null)}
+        testimonial={selectedTestimonial}
+      />
     </div>
   );
 }
