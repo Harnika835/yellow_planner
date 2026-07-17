@@ -1,7 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './ContactUs.css';
 
 export default function ContactUs() {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    message: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const isFormValid = formData.name.trim() !== '' &&
+                      formData.phone.trim() !== '' &&
+                      formData.email.trim() !== '' &&
+                      formData.message.trim() !== '';
   return (
     <div className="cu-page">
 
@@ -98,21 +114,33 @@ export default function ContactUs() {
 
             <div className="cu-form-fields">
               <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 className="cu-input"
                 type="text"
                 placeholder="Enter Your Name"
               />
               <input
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
                 className="cu-input"
                 type="tel"
                 placeholder="Phone Number"
               />
               <input
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 className="cu-input"
                 type="email"
                 placeholder="Email Address"
               />
               <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 className="cu-textarea"
                 placeholder="Your Message"
                 rows={5}
@@ -120,7 +148,9 @@ export default function ContactUs() {
             </div>
 
             <div className="cu-form-bottom">
-              <button className="cu-submit">SEND MY ENQUIRY →</button>
+              <button className="cu-submit" disabled={!isFormValid}>
+                SEND MY ENQUIRY →
+              </button>
               <p className="cu-note">We reply within 24 hours. No spam, ever.</p>
             </div>
 

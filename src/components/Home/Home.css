@@ -237,19 +237,29 @@
   background: #FFEDD8;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   box-sizing: border-box;
-  padding: 49px 97px 37px 97px;
+  padding: 49px 0 37px 0;
+  overflow: hidden;
 }
 
 .h-stats__row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
+  width: max-content;
   gap: 20px;
   position: relative;
   z-index: 2;
+  animation: h-stats-marquee 28s linear infinite;
+}
+
+.h-stats:hover .h-stats__row {
+  animation-play-state: paused;
+}
+
+@keyframes h-stats-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
 .h-stats__card-wrapper {
@@ -2564,17 +2574,11 @@
     z-index: 2;
     background: transparent;
     height: auto;
-    padding: 16px 16px;
-    overflow-x: auto;
+    padding: 16px 0;
+    overflow: hidden;
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    scrollbar-width: none; /* Hide Firefox scrollbar */
-    -ms-overflow-style: none; /* Hide IE/Edge scrollbar */
-  }
-
-  .h-stats::-webkit-scrollbar {
-    display: none; /* Hide Chrome/Safari/Webkit scrollbar */
   }
 
   .h-stats__row {
@@ -2583,7 +2587,8 @@
     align-items: center;
     gap: 16px;
     padding: 0;
-    width: auto;
+    width: max-content;
+    animation-duration: 18s;
   }
 
   .h-stats__card-wrapper {

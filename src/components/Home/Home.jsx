@@ -1,7 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import ConsultationModal from '../ConsultationModal/ConsultationModal';
+import '../ConsultationModal/ConsultationModal.css';
 import './Home.css';
+
+const YEARS = [2026, 2027];
+const MONTHS = [
+  { key: 'Jan', num: 0 }, { key: 'Feb', num: 1 }, { key: 'Mar', num: 2 },
+  { key: 'Apr', num: 3 }, { key: 'May', num: 4 }, { key: 'Jun', num: 5 },
+  { key: 'Jul', num: 6 }, { key: 'Aug', num: 7 }, { key: 'Sep', num: 8 },
+  { key: 'Oct', num: 9 }, { key: 'Nov', num: 10 }, { key: 'Dec', num: 11 },
+];
+
+const today = new Date();
+const isMonthDisabled = (year, monthNum) =>
+  year < today.getFullYear() ||
+  (year === today.getFullYear() && monthNum < today.getMonth());
 
 const RoundedStar = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -204,8 +218,17 @@ export default function Home() {
               { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
               { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
               { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
-            ].map((stat, i) => (
-              <div className="h-stats__card-wrapper" key={i}>
+            ].concat(
+              // duplicated so the marquee loop has no visible seam
+              [
+                { icon: '/images/icon-events.png', number: '1200+', label: 'Events Done' },
+                { icon: '/images/icon-clients.png', number: '2000+', label: 'Happy Clients' },
+                { icon: '/images/icon-venue.png', number: '200+', label: 'Venue Partners' },
+                { icon: '/images/icon-rating.png', number: '4.9/5', label: 'Rating' },
+                { icon: '/images/icon-vendors.png', number: '300+', label: 'Vendors' },
+              ]
+            ).map((stat, i) => (
+              <div className="h-stats__card-wrapper" key={i} aria-hidden={i >= 5}>
                 <div className="h-stats__card">
                   <img src={stat.icon} alt="" className="h-stats__icon" />
                   <div className="h-stats__text">
@@ -301,6 +324,27 @@ function JourneySection({ onBookConsultation }) {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
   const lastActiveStepRef = useRef(0);
+
+  // Approx Date selection dropdown state
+  const [monthYearOpen, setMonthYearOpen] = useState(false);
+  const [selectedYear, setSelectedYear] = useState(2026);
+  const [selectedMonth, setSelectedMonth] = useState(null);
+  const calendarRef = useRef(null);
+
+  // Close calendar popover on click outside
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (calendarRef.current && !calendarRef.current.contains(event.target)) {
+        setMonthYearOpen(false);
+      }
+    }
+    if (monthYearOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [monthYearOpen]);
 
   const steps = [
     {
@@ -853,7 +897,7 @@ function JourneySection({ onBookConsultation }) {
               <input
                 className="h-connect__input"
                 type="text"
-                placeholder="Priya Sharma"
+                placeholder="Enter your name"
                 autoComplete="off"
               />
             </div>
@@ -862,7 +906,7 @@ function JourneySection({ onBookConsultation }) {
               <input
                 className="h-connect__input"
                 type="tel"
-                placeholder="+91 – 987650000"
+                placeholder="Enter your phone number"
                 autoComplete="off"
               />
             </div>
@@ -874,7 +918,7 @@ function JourneySection({ onBookConsultation }) {
             <input
               className="h-connect__input"
               type="email"
-              placeholder="Priya@gmail.com"
+              placeholder="Enter your email address"
               autoComplete="off"
             />
           </div>
@@ -886,16 +930,71 @@ function JourneySection({ onBookConsultation }) {
               <input
                 className="h-connect__input"
                 type="text"
-                placeholder="Wedding &amp; Recept."
+                placeholder="Enter event type"
               />
             </div>
-            <div className="h-connect__field h-connect__field--half">
+            <div className="h-connect__field h-connect__field--half" ref={calendarRef} style={{ position: 'relative' }}>
               <label className="h-connect__field-label">APPROX. DATE</label>
-              <input
+              <button
+                type="button"
                 className="h-connect__input"
-                type="text"
-                placeholder="Dec 2025/Jan 2026"
-              />
+                style={{
+                  textAlign: 'left',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  cursor: 'pointer',
+                  border: 'none',
+                  outline: 'none',
+                  textTransform: 'none'
+                }}
+                onClick={() => setMonthYearOpen(!monthYearOpen)}
+              >
+                <span style={{ color: selectedMonth !== null ? '#4D4945' : 'rgba(77, 73, 69, 0.55)' }}>
+                  {selectedMonth !== null ? `${MONTHS[selectedMonth].key} ${selectedYear}` : 'Select approx. date'}
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}>
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {monthYearOpen && (
+                <div className="cm-calendar-popover" style={{ top: 'calc(100% + 8px)', left: 0, width: '100%' }}>
+                  <div className="cm-calendar__years">
+                    {YEARS.map((year) => (
+                      <button
+                        key={year}
+                        type="button"
+                        className={`cm-calendar__year-tab${selectedYear === year ? ' cm-calendar__year-tab--active' : ''}`}
+                        onClick={() => setSelectedYear(year)}
+                      >
+                        {year}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="cm-calendar__divider" />
+                  <div className="cm-calendar__months">
+                    {MONTHS.map((m) => {
+                      const disabled = isMonthDisabled(selectedYear, m.num);
+                      const active = selectedMonth === m.num;
+                      return (
+                        <button
+                          key={m.key}
+                          type="button"
+                          disabled={disabled}
+                          className={`cm-calendar__month${active ? ' cm-calendar__month--active' : ''}${disabled ? ' cm-calendar__month--disabled' : ''}`}
+                          onClick={() => {
+                            setSelectedMonth(m.num);
+                            setMonthYearOpen(false);
+                          }}
+                        >
+                          {m.key}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -904,7 +1003,7 @@ function JourneySection({ onBookConsultation }) {
             <label className="h-connect__field-label">TELL US ABOUT YOUR VISION</label>
             <textarea
               className="h-connect__textarea"
-              placeholder="Describe About Your Dream Event – Theme, Guest Count, vibe, Location, Ideas.."
+              placeholder="Tell us about your dream event – theme, guest count, vibe, location, ideas.."
               rows={6}
             />
           </div>

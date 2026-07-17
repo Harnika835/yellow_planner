@@ -1,7 +1,6 @@
 .cu-page {
   width: 100%;
   max-width: 100%;
-  min-height: 1177px;
   margin: 0 auto;
   background: #FFEDD8;
   box-sizing: border-box;
@@ -293,24 +292,36 @@
 /* ── Submit button ── */
 .cu-submit {
   width: 100%;
-  background: #FFEDD8;
-  border: 1px solid #FFD39F;
   border-radius: 16px;
   padding: 12px 32px;
   font-family: 'Gilroy-Bold';
   font-size: 24px;
   font-weight: 400;
-  color: #FFFFFF;
   letter-spacing: 0.04em;
   line-height: 100%;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
   box-sizing: border-box;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.cu-submit:hover {
+/* Disabled State (Default/Incomplete) */
+.cu-submit:disabled {
+  background: #FFF0DF;
+  border: 1px solid #FFE4C8;
+  color: #D3C3B0;
+  cursor: not-allowed;
+}
+
+/* Enabled State (Active/Complete) */
+.cu-submit:not(:disabled) {
   background: #E08F21;
-  border-color: #E08F21;
+  border: 1px solid #E08F21;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.cu-submit:not(:disabled):hover {
+  background: #C77810;
+  border-color: #C77810;
 }
 
 /* ── Note text ── */
