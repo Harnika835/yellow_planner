@@ -412,7 +412,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
 
   return (
     <div className={`cm-overlay${isFullPage && currentStep >= 3 ? ' cm-overlay--full-page' : ''}`} onClick={onClose}>
-      <div className={`cm-modal${isSubmitted ? ' cm-modal--success' : ''}${!isSubmitted && currentStep <= 2 ? ' cm-modal--quote' : ''}${!isSubmitted && currentStep <= 2 && isFullPage ? ' cm-modal--quote-no-img' : ''}${!isSubmitted && isFullPage && currentStep >= 3 ? ' cm-modal--full-page' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div className={`cm-modal${isSubmitted ? ' cm-modal--success' : ''}${!isSubmitted && currentStep <= 2 ? ' cm-modal--quote' : ''}${!isSubmitted && currentStep <= 2 ? ' cm-modal--quote-no-img' : ''}${!isSubmitted && isFullPage && currentStep >= 3 ? ' cm-modal--full-page' : ''}`} onClick={(e) => e.stopPropagation()}>
         {!isSubmitted && !(isFullPage && currentStep <= 2) && (
           <button type="button" className="cm-close-btn" onClick={onClose} aria-label="Close modal">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -424,7 +424,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
         
          {/* Step 1: Get a quick quote */}
         {!isSubmitted && currentStep === 1 && (
-          <div className={`cm-quote-step${isFullPage ? ' cm-quote-step--no-img' : ''}`}>
+          <div className="cm-quote-step cm-quote-step--no-img">
             {isFullPage && (
               <button type="button" className="cm-quote-back-arrow" onClick={onClose} aria-label="Close modal">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -433,12 +433,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
                 </svg>
               </button>
             )}
-            {!isFullPage && (
-              <div className="cm-quote-left">
-                <img src="/images/Mandap without BG 1.png" alt="Wedding Mandap" className="cm-quote-img" />
-              </div>
-            )}
-            
+
             <div className="cm-quote-right">
               <h2 className="cm-quote-title">Get a quick quote</h2>
               <p className="cm-quote-subtitle">Share a few details, and our team will get in touch shortly.</p>
@@ -545,7 +540,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
 
         {/* Step 2: Enter OTP */}
         {!isSubmitted && currentStep === 2 && (
-          <div className={`cm-quote-step${isFullPage ? ' cm-quote-step--no-img' : ''}`}>
+          <div className="cm-quote-step cm-quote-step--no-img">
             {isFullPage && (
               <button type="button" className="cm-quote-back-arrow" onClick={() => setCurrentStep(1)} aria-label="Go back">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -554,12 +549,7 @@ export default function ConsultationModal({ isOpen, onClose, isFullPage = false,
                 </svg>
               </button>
             )}
-            {!isFullPage && (
-              <div className="cm-quote-left">
-                <img src="/images/Mandap without BG 1.png" alt="Wedding Mandap" className="cm-quote-img" />
-              </div>
-            )}
-            
+
             <div className="cm-quote-right">
               <h2 className="cm-quote-title">Enter OTP</h2>
               <p className="cm-quote-subtitle">

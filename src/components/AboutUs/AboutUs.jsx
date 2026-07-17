@@ -395,17 +395,34 @@ export default function AboutUs() {
     {/* Title */}
     <h2 className="au-s4__title">Awards &amp; Recognition</h2>
 
-    {/* Logo row */}
-    <div className="au-s4__logos">
-      {[1, 2, 3, 4].map((i) => (
-        <div className="au-s4__logo-card" key={i}>
-          <img
-            src="/images/au-tcei-logo.png"
-            alt="TCEI — Telangana Chamber of Events Industry"
-            className="au-s4__logo-img"
-          />
+    {/* Logo row — wrapped in container and track for infinite horizontal scrolling marquee */}
+    <div className="au-s4__logos-container">
+      <div className="au-s4__logos-track">
+        {/* Group 1 */}
+        <div className="au-s4__logos-group">
+          {[1, 2, 3, 4].map((i) => (
+            <div className="au-s4__logo-card" key={`g1-${i}`}>
+              <img
+                src="/images/au-tcei-logo.png"
+                alt="TCEI — Telangana Chamber of Events Industry"
+                className="au-s4__logo-img"
+              />
+            </div>
+          ))}
         </div>
-      ))}
+        {/* Group 2 — duplicate for seamless loop */}
+        <div className="au-s4__logos-group">
+          {[1, 2, 3, 4].map((i) => (
+            <div className="au-s4__logo-card" key={`g2-${i}`}>
+              <img
+                src="/images/au-tcei-logo.png"
+                alt="TCEI — Telangana Chamber of Events Industry"
+                className="au-s4__logo-img"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
 
   </div>

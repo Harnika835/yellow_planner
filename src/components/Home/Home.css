@@ -1125,6 +1125,7 @@
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .h-plan__card-img {

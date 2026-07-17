@@ -915,20 +915,29 @@
   margin: 0;
 }
 
-/* Logo row — full width, evenly stretched */
-.au-s4__logos {
+/* Logo row — wrapped in container and track for infinite marquee */
+.au-s4__logos-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.au-s4__logos-track {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  animation: auMarquee 25s linear infinite;
+}
+
+.au-s4__logos-group {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
-  width: 100%;
-  gap: 10px;
 }
 
-/* Individual logo card — flex:1 to fill equally */
+/* Individual logo card — desktop size */
 .au-s4__logo-card {
-  flex: 1 1 0;
-  min-width: 0;
+  width: 300px;
   height: 121px;
   background: #F99F21;
   border-radius: 12px;
@@ -937,6 +946,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
 }
 
 /* Logo image inside card */
@@ -946,6 +957,15 @@
   height: 73px;
   object-fit: contain;
   display: block;
+}
+
+@keyframes auMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 /* ══════════════════════════════════════
    SECTION 5 — EVENTS WE CURATE
@@ -1750,24 +1770,26 @@
     margin: 0 0 16px 0 !important;
   }
 
-  .au-s4__logos {
+  .au-s4__logos-container {
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .au-s4__logos-track {
+    display: flex !important;
+    flex-direction: row !important;
+    width: max-content !important;
+    animation: auMarquee 15s linear infinite !important;
+  }
+
+  .au-s4__logos-group {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 10px !important;
-    width: 100% !important;
-    padding: 4px 0 !important;
-    scrollbar-width: none !important;
-  }
-
-  .au-s4__logos::-webkit-scrollbar {
-    display: none !important;
+    align-items: center !important;
   }
 
   .au-s4__logo-card {
-    flex: none !important;
     width: 116.11px !important; /* exact Figma width */
     height: 63.09px !important; /* exact Figma height */
     padding: 8px !important;
@@ -1777,6 +1799,8 @@
     align-items: center !important;
     justify-content: center !important;
     box-sizing: border-box !important;
+    margin-right: 10px !important;
+    flex-shrink: 0 !important;
   }
 
   .au-s4__logo-img {

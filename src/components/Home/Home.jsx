@@ -318,6 +318,7 @@ export default function Home() {
 }
 
 function JourneySection({ onBookConsultation }) {
+  const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
   const [activePlanCard, setActivePlanCard] = useState(null);
   const stepRefs = [useRef(null), useRef(null), useRef(null)];
@@ -537,9 +538,9 @@ function JourneySection({ onBookConsultation }) {
         <div className="h-plan__grid">
 
           {/* Left large card */}
-          <div 
+          <div
             className={`h-plan__card h-plan__card--large ${activePlanCard === 0 ? 'h-plan__card--active' : ''}`}
-            onClick={() => setActivePlanCard(activePlanCard === 0 ? null : 0)}
+            onClick={() => navigate('/services')}
           >
             <img src="/images/plan-weddings.jpg" alt="Weddings" className="h-plan__card-img" />
             <div className="h-plan__card-overlay">
