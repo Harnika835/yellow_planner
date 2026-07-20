@@ -2150,7 +2150,7 @@
   color: #FFD39F;
   letter-spacing: 0;
   line-height: 100%;
-  cursor: pointer;
+  cursor: not-allowed;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2158,9 +2158,14 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.h-connect__submit:hover {
+.h-connect__submit:not(:disabled) {
   background: #E08F21;
   color: #ffffff;
+  cursor: pointer;
+}
+
+.h-connect__submit:not(:disabled):hover {
+  background: #C87A16;
 }
 
 .h-connect__submit-arrow {
@@ -3399,7 +3404,7 @@
     width: 100% !important;
     max-width: 231px !important; /* exact Figma width */
     border-radius: 16px !important;
-    color: #E08F21 !important;
+    color: #FFD39F !important;
     background: #FFF6EB !important;
     border: 1px solid #E08F21 !important; /* exact Figma border */
     margin-top: 16px !important;
@@ -3409,11 +3414,17 @@
     align-items: center !important;
     justify-content: center !important;
     box-sizing: border-box !important;
+    cursor: not-allowed !important;
   }
 
-  .h-connect__submit:hover {
+  .h-connect__submit:not(:disabled) {
     background: #E08F21 !important;
     color: #ffffff !important;
+    cursor: pointer !important;
+  }
+
+  .h-connect__submit:not(:disabled):hover {
+    background: #C87A16 !important;
   }
 
   .h-connect__note {

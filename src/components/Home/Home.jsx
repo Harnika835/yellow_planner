@@ -382,6 +382,19 @@ function JourneySection({ onBookConsultation }) {
     };
   }, [eventTypeOpen]);
 
+  // "Let's Connect" enquiry form state
+  const [connectName, setConnectName] = useState('');
+  const [connectPhone, setConnectPhone] = useState('');
+  const [connectEmail, setConnectEmail] = useState('');
+  const [connectVision, setConnectVision] = useState('');
+  const isConnectFormComplete =
+    connectName.trim() !== '' &&
+    connectPhone.trim() !== '' &&
+    connectEmail.trim() !== '' &&
+    eventType !== '' &&
+    selectedMonth !== null &&
+    connectVision.trim() !== '';
+
   const steps = [
     {
       title: 'Share Your Vision',
@@ -978,6 +991,8 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                 type="text"
                 placeholder="Enter your name"
                 autoComplete="off"
+                value={connectName}
+                onChange={(e) => setConnectName(e.target.value)}
               />
             </div>
             <div className="h-connect__field h-connect__field--half">
@@ -987,6 +1002,8 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                 type="tel"
                 placeholder="Enter your phone number"
                 autoComplete="off"
+                value={connectPhone}
+                onChange={(e) => setConnectPhone(e.target.value.replace(/\D/g, ''))}
               />
             </div>
           </div>
@@ -999,6 +1016,8 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               type="email"
               placeholder="Enter your email address"
               autoComplete="off"
+              value={connectEmail}
+              onChange={(e) => setConnectEmail(e.target.value)}
             />
           </div>
 
@@ -1117,11 +1136,13 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               className="h-connect__textarea"
               placeholder="Tell us about your dream event – theme, guest count, vibe, location, ideas.."
               rows={6}
+              value={connectVision}
+              onChange={(e) => setConnectVision(e.target.value)}
             />
           </div>
 
           {/* Submit */}
-          <button className="h-connect__submit">
+          <button className="h-connect__submit" disabled={!isConnectFormComplete}>
             SEND MY ENQUIRY
             <span className="h-connect__submit-arrow">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
