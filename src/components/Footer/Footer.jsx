@@ -121,9 +121,10 @@ export default function Footer() {
           © 2025 Yellow Events. Made with 💛 in Hyderabad.
         </span>
         <div className="f-footer__legal">
-          <span className="f-footer__legal-link">Privacy Policy</span>
-          <span className="f-footer__legal-link">Terms of Service</span>
-          <span className="f-footer__legal-link">Cancellation Policy</span>
+          <Link to="/terms-and-conditions" className="f-footer__legal-link">Terms & Conditions</Link>
+          <Link to="/privacy-policy" className="f-footer__legal-link">Privacy Policy</Link>
+          <Link to="/refund" className="f-footer__legal-link">Refund Policy</Link>
+          <Link to="/cancellation" className="f-footer__legal-link">Cancellation Policy</Link>
         </div>
       </div>
 

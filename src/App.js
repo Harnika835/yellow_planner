@@ -10,6 +10,10 @@ import PortfolioWeddings from './components/PortfolioWeddings/PortfolioWeddings'
 import WeddingDetail from './components/WeddingDetail/WeddingDetail';
 import Services from './components/Services/Services';
 import Careers from './components/Careers/Careers';
+import TermsAndConditions from './components/Legal/TermsAndConditions';
+import PrivacyPolicy from './components/Legal/PrivacyPolicy';
+import RefundPolicy from './components/Legal/RefundPolicy';
+import CancellationPolicy from './components/Legal/CancellationPolicy';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
 
@@ -28,6 +32,20 @@ function AppLayout() {
           <Route path="/wedding-detail" element={<WeddingDetail />} />
           <Route path="/services" element={<Services />} />
           <Route path="/careers" element={<Careers />} />
+
+          {/* Legal & Razorpay Compliance Routes */}
+          <Route path="/terms" element={<TermsAndConditions />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/terms-conditions" element={<TermsAndConditions />} />
+
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+
+          <Route path="/refund" element={<RefundPolicy />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
+
+          <Route path="/cancellation" element={<CancellationPolicy />} />
+          <Route path="/cancellation-policy" element={<CancellationPolicy />} />
         </Routes>
       </main>
       <Footer />
