@@ -9,10 +9,10 @@ trigger:
 
 variables:
   # Azure Resource Manager Service Connection
-  azureServiceConnection: 'Yelllow-Planners-Service-Connection'
+  azureServiceConnection: 'Yelllow-Planners-Service-Connection-BA'
 
   # Azure Web App Name
-  webAppName: 'yellow-planners-fe'
+  webAppName: 'yellow-planners'
 
   # Environment Name for Azure Pipelines
   environmentName: 'yellow-planners-fe'
