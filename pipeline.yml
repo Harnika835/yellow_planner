@@ -1,6 +1,6 @@
 # Azure DevOps Pipeline for React Web App Deployment
 # Target Web App: yellow-planners-fe
-# Service Connection: Yelllow-Planners-Service-Connection
+# Service Connection: Yellow-Planners-Service-Connection
 
 trigger:
   branches:
@@ -9,7 +9,7 @@ trigger:
 
 variables:
   # Azure Resource Manager Service Connection
-  azureServiceConnection: 'Yelllow-Planners-Service-Connection-BA'
+  azureServiceConnection: 'Yellow-Planners-Service-Connection-BA'
 
   # Azure Web App Name
   webAppName: 'yellow-planners'
