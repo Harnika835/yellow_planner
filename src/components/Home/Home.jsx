@@ -401,7 +401,7 @@ function JourneySection({ onBookConsultation }) {
       tag: 'DISCOVERY',
       title: 'Share Your Vision',
       desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes to begin your dream journey.',
-      img: '/images/share your vison.webp',
+      img: '/images/NG_A4559.webp',
     },
     {
       number: '02',
@@ -415,7 +415,7 @@ function JourneySection({ onBookConsultation }) {
       tag: 'CELEBRATION',
       title: 'Relive the Magic',
       desc: 'Watch your vision come alive effortlessly on your big day, celebrating with your loved ones and carrying cherished memories home forever.',
-      img: '/images/celebration.jpg',
+      img: '/images/journey-celebration.jpg',
     },
   ];
 
