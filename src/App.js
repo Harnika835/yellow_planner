@@ -16,6 +16,7 @@ import RefundPolicy from './components/Legal/RefundPolicy';
 import CancellationPolicy from './components/Legal/CancellationPolicy';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
+import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
 
 function AppLayout() {
   return (
@@ -49,6 +50,7 @@ function AppLayout() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }

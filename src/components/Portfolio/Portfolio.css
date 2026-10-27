@@ -483,34 +483,51 @@
 /* ── Stats strip ── */
 .p-s3__stats {
   width: 819px;
-  height: 49px;
-  background: #F8F6F1;
-  border-radius: 12px;
-  padding: 10px 32px;
+  background: #000000;
+  border: 1px solid rgba(236, 227, 214, 0.20);
+  border-radius: 8px;
+  padding: 28px 32px;
   box-sizing: border-box;
   display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  mix-blend-mode: plus-darker;
+  justify-content: space-evenly;
+  gap: 24px;
 }
 
-.p-s3__stats-text {
-  font-family: 'Gilroy-SemiBold';
-  font-size: 20px;
+.p-s3__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.p-s3__stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 100%;
+  color: #E08F21;
+}
+
+.p-s3__stat-label {
+  font-family: 'Gilroy-Regular';
+  font-size: 12px;
   font-weight: 400;
   line-height: 100%;
   letter-spacing: 0.24em;
-  color: #F99F21;
-  text-align: center;
-  white-space: nowrap;
+  text-transform: uppercase;
+  color: rgba(236, 227, 214, 0.75);
 }
 
 .p-s3__stats-sep {
-  font-family: 'Gilroy-SemiBold';
-  font-size: 20px;
-  font-weight: 400;
-  color: #F99F21;
+  width: 1px;
+  height: 56px;
+  background: rgba(224, 143, 33, 0.4);
+  flex-shrink: 0;
 }
 
 /* ── Dropdown Menu container & items ── */
@@ -766,19 +783,21 @@
 
   .p-s3__stats {
     width: 100% !important;
-    flex-direction: column !important;
-    padding: 12px 16px !important;
-    height: auto !important;
-    gap: 2px !important;
+    padding: 20px 12px !important;
+    gap: 8px !important;
   }
 
-  .p-s3__stats-text {
-    font-size: 16px !important;
-    letter-spacing: 0.24em !important;
-    white-space: normal !important;
+  .p-s3__stat-value {
+    font-size: 28px !important;
+  }
+
+  .p-s3__stat-label {
+    font-size: 9px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 140% !important;
   }
 
   .p-s3__stats-sep {
-    display: none !important;
+    height: 40px !important;
   }
 }

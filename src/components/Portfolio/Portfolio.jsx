@@ -318,11 +318,20 @@ export default function Portfolio() {
 
   {/* Stats strip */}
   <div className="p-s3__stats">
-    <span className="p-s3__stats-text">1000+ Events</span>
-    <span className="p-s3__stats-sep">|</span>
-    <span className="p-s3__stats-text">11+ Years</span>
-    <span className="p-s3__stats-sep">|</span>
-    <span className="p-s3__stats-text">Trusted by Families &amp; Brands</span>
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">1000+</span>
+      <span className="p-s3__stat-label">Events</span>
+    </div>
+    <span className="p-s3__stats-sep" />
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">11+</span>
+      <span className="p-s3__stat-label">Years</span>
+    </div>
+    <span className="p-s3__stats-sep" />
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">Trusted</span>
+      <span className="p-s3__stat-label">By Families &amp; Brands</span>
+    </div>
   </div>
 
 </section>
