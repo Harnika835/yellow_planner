@@ -58,12 +58,12 @@ const STATS = [
 ];
 
 const navLinks = [
-  { label: 'Home',       path: '/' },
-  { label: 'Services',   path: '/services' },
-  { label: 'Portfilio',  path: '/portfolio' },
-  { label: 'Concepts',   path: '/concepts' },
-  { label: 'About Us',   path: '/about' },
-  { label: 'Careers',    path: '/careers' },
+  { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services' },
+  { label: 'Portfilio', path: '/portfolio' },
+  { label: 'Concepts', path: '/concepts' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Careers', path: '/careers' },
   { label: 'Contact Us', path: '/contact' },
 ];
 
@@ -95,8 +95,8 @@ export default function Home() {
               <span className="h-navbar__logo-sub">Est. 2014 &bull; Hyderabad</span>
             </div>
 
-            <button 
-              className={`h-navbar__toggle ${isMenuOpen ? 'h-navbar__toggle--open' : ''}`} 
+            <button
+              className={`h-navbar__toggle ${isMenuOpen ? 'h-navbar__toggle--open' : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -150,11 +150,11 @@ export default function Home() {
               <div className="menu-drawer__ctas">
                 <a href="https://wa.me/91987654321" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
                   <span>Chat with us</span>
                 </a>
-                <button 
+                <button
                   className="menu-drawer__btn menu-drawer__btn--quote"
                   onClick={() => { setIsMenuOpen(false); setShowConsultation(true); }}
                 >
@@ -319,7 +319,7 @@ export default function Home() {
         />
 
       </div>{/* end h-sections-3-4-wrapper */}
-      
+
       <ConsultationModal
         isOpen={showConsultation}
         onClose={() => { setShowConsultation(false); setQuoteTitle(''); }}
@@ -618,7 +618,7 @@ function JourneySection({ onBookConsultation }) {
           {/* Right column */}
           <div className="h-plan__right-col">
             {/* Top right card */}
-            <div 
+            <div
               className={`h-plan__card h-plan__card--right-top ${activePlanCard === 1 ? 'h-plan__card--active' : ''}`}
               onClick={() => setActivePlanCard(activePlanCard === 1 ? null : 1)}
             >
@@ -647,7 +647,7 @@ function JourneySection({ onBookConsultation }) {
               </div>
             </div>
             {/* Bottom right card */}
-            <div 
+            <div
               className={`h-plan__card h-plan__card--right-bottom ${activePlanCard === 2 ? 'h-plan__card--active' : ''}`}
               onClick={() => setActivePlanCard(activePlanCard === 2 ? null : 2)}
             >
@@ -825,7 +825,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   ))}
                 </div>
                 <p className="h-clients__card-text">{card.text}</p>
-                <button 
+                <button
                   className="h-clients__read-more"
                   onClick={() => setSelectedTestimonial(card)}
                 >
@@ -956,26 +956,64 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
           {/* Social icons */}
           <div className="h-connect__socials h-connect__socials--desktop">
             {/* Instagram */}
-            <button className="h-connect__social-icon" aria-label="Instagram">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            <a
+              href="https://www.instagram.com/yellowplanners"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="Instagram"
+            >
+              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="h-insta-grad-desktop" cx="20%" cy="100%" r="100%">
+                    <stop offset="0%" stopColor="#fdf497" />
+                    <stop offset="10%" stopColor="#fdf497" />
+                    <stop offset="50%" stopColor="#fd5949" />
+                    <stop offset="70%" stopColor="#d6249f" />
+                    <stop offset="100%" stopColor="#285AEB" />
+                  </radialGradient>
+                </defs>
+                <circle cx="18" cy="18" r="18" fill="url(#h-insta-grad-desktop)" />
+                <rect x="9" y="9" width="18" height="18" rx="5" stroke="#FFFFFF" strokeWidth="2" fill="none" />
+                <circle cx="18" cy="18" r="4.2" stroke="#FFFFFF" strokeWidth="2" fill="none" />
+                <circle cx="22.8" cy="13.2" r="1.2" fill="#FFFFFF" />
               </svg>
-            </button>
+            </a>
             {/* Facebook */}
-            <button className="h-connect__social-icon" aria-label="Facebook">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            <a
+              href="https://www.facebook.com/yellowplanners"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="Facebook"
+            >
+              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="18" fill="#1877F2" />
+                <path
+                  transform="translate(-1, 0)"
+                  d="M25.2 19.5l.7-4.5h-4.3v-2.9c0-1.2.6-2.4 2.5-2.4h2V5.9s-1.8-.3-3.5-.3c-3.6 0-6 2.2-6 6.1v3.4h-4v4.5h4v10.9c.8.1 1.6.2 2.5.2.9 0 1.7-.1 2.5-.2V19.5h3.6z"
+                  fill="#FFFFFF"
+                />
               </svg>
-            </button>
-            {/* YouTube */}
-            <button className="h-connect__social-icon" aria-label="YouTube">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
+            </a>
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/91987654321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="WhatsApp"
+            >
+              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="18" fill="#25D366" />
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M18 7C11.925 7 7 11.925 7 18c0 2.115.6 4.18 1.74 5.96L7 30l6.23-1.635A10.95 10.95 0 0018 29c6.075 0 11-4.925 11-11S24.075 7 18 7zm5.82 14.89c-.25.7-.99 1.28-1.78 1.44-.54.1-1.24.16-3.61-.83-3.03-1.26-5-4.33-5.15-4.53-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.26.62.88 2.15.96 2.3.08.16.13.35.02.56-.11.22-.17.35-.33.54-.17.19-.35.42-.5.57-.17.16-.34.34-.15.67.2.33.88 1.45 1.89 2.35 1.3 1.16 2.39 1.52 2.73 1.69.34.17.54.14.74-.09.2-.23.86-1 1.09-1.35.23-.34.46-.29.77-.17.31.11 1.98.93 2.32 1.1.34.17.57.26.65.4.08.15.08.86-.17 1.56z"
+                  fill="#FFFFFF"
+                />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1158,26 +1196,64 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
         {/* Social icons (Mobile Only) */}
         <div className="h-connect__socials h-connect__socials--mobile">
           {/* Instagram */}
-          <button className="h-connect__social-icon" aria-label="Instagram">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          <a
+            href="https://www.instagram.com/yellowplanners"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="Instagram"
+          >
+            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="h-insta-grad-mobile" cx="20%" cy="100%" r="100%">
+                  <stop offset="0%" stopColor="#fdf497" />
+                  <stop offset="10%" stopColor="#fdf497" />
+                  <stop offset="50%" stopColor="#fd5949" />
+                  <stop offset="70%" stopColor="#d6249f" />
+                  <stop offset="100%" stopColor="#285AEB" />
+                </radialGradient>
+              </defs>
+              <circle cx="18" cy="18" r="18" fill="url(#h-insta-grad-mobile)" />
+              <rect x="9" y="9" width="18" height="18" rx="5" stroke="#FFFFFF" strokeWidth="2" fill="none" />
+              <circle cx="18" cy="18" r="4.2" stroke="#FFFFFF" strokeWidth="2" fill="none" />
+              <circle cx="22.8" cy="13.2" r="1.2" fill="#FFFFFF" />
             </svg>
-          </button>
+          </a>
           {/* Facebook */}
-          <button className="h-connect__social-icon" aria-label="Facebook">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          <a
+            href="https://www.facebook.com/yellowplanners"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="Facebook"
+          >
+            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="18" fill="#1877F2" />
+              <path
+                transform="translate(0, 0)"
+                d="M25.2 19.5l.7-4.5h-4.3v-2.9c0-1.2.6-2.4 2.5-2.4h2V5.9s-1.8-.3-3.5-.3c-3.6 0-6 2.2-6 6.1v3.4h-4v4.5h4v10.9c.8.1 1.6.2 2.5.2.9 0 1.7-.1 2.5-.2V19.5h3.6z"
+                fill="#FFFFFF"
+              />
             </svg>
-          </button>
-          {/* YouTube */}
-          <button className="h-connect__social-icon" aria-label="YouTube">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
+          </a>
+          {/* WhatsApp */}
+          <a
+            href="https://wa.me/91987654321"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="WhatsApp"
+          >
+            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="18" fill="#25D366" />
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M18 7C11.925 7 7 11.925 7 18c0 2.115.6 4.18 1.74 5.96L7 30l6.23-1.635A10.95 10.95 0 0018 29c6.075 0 11-4.925 11-11S24.075 7 18 7zm5.82 14.89c-.25.7-.99 1.28-1.78 1.44-.54.1-1.24.16-3.61-.83-3.03-1.26-5-4.33-5.15-4.53-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.26.62.88 2.15.96 2.3.08.16.13.35.02.56-.11.22-.17.35-.33.54-.17.19-.35.42-.5.57-.17.16-.34.34-.15.67.2.33.88 1.45 1.89 2.35 1.3 1.16 2.39 1.52 2.73 1.69.34.17.54.14.74-.09.2-.23.86-1 1.09-1.35.23-.34.46-.29.77-.17.31.11 1.98.93 2.32 1.1.34.17.57.26.65.4.08.15.08.86-.17 1.56z"
+                fill="#FFFFFF"
+              />
             </svg>
-          </button>
+          </a>
         </div>
       </section>
 
