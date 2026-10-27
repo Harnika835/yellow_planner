@@ -484,9 +484,10 @@
 .p-s3__stats {
   width: 819px;
   background: #000000;
-  border: 1px solid rgba(236, 227, 214, 0.20);
+  border: 1px solid rgba(255, 181, 71, 0.45);
   border-radius: 8px;
-  padding: 28px 32px;
+  padding: 32px 32px;
+  box-shadow: 0 12px 30px rgba(224, 143, 33, 0.18);
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -500,33 +501,34 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
 }
 
 .p-s3__stat-value {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
-  font-weight: 600;
+  font-size: 54px;
+  font-weight: 700;
   font-style: italic;
   line-height: 100%;
-  color: #E08F21;
+  color: #FFB547;
+  text-shadow: 0 0 18px rgba(255, 181, 71, 0.45);
 }
 
 .p-s3__stat-label {
-  font-family: 'Gilroy-Regular';
-  font-size: 12px;
+  font-family: 'Gilroy-SemiBold';
+  font-size: 14px;
   font-weight: 400;
   line-height: 100%;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(236, 227, 214, 0.75);
+  color: #FFFFFF;
 }
 
 .p-s3__stats-sep {
   width: 1px;
-  height: 56px;
-  background: rgba(224, 143, 33, 0.4);
+  height: 64px;
+  background: rgba(255, 181, 71, 0.7);
   flex-shrink: 0;
 }
 
@@ -788,11 +790,11 @@
   }
 
   .p-s3__stat-value {
-    font-size: 28px !important;
+    font-size: 34px !important;
   }
 
   .p-s3__stat-label {
-    font-size: 9px !important;
+    font-size: 10px !important;
     letter-spacing: 0.16em !important;
     line-height: 140% !important;
   }

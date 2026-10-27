@@ -890,7 +890,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Phone */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.47 2 2 0 0 1 3.56 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.91 16.92z" />
                 </svg>
               </div>
@@ -903,7 +903,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Email */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -917,7 +917,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Location */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
@@ -934,7 +934,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {['Hyderabad', 'Mumbai', 'Udaipur', 'Goa'].map(city => (
               <span className="h-connect__tag" key={city}>{city}</span>
             ))}
-            <span className="h-connect__tag">+Desinations</span>
+            <span className="h-connect__tag">+ More Destinations</span>
           </div>
 
           {/* Social icons */}
@@ -1056,7 +1056,6 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  border: 'none',
                   outline: 'none',
                   textTransform: 'none',
                   width: '100%',
@@ -1097,7 +1096,6 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  border: 'none',
                   outline: 'none',
                   textTransform: 'none'
                 }}
@@ -1157,7 +1155,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             <textarea
               className="h-connect__textarea"
               placeholder="Tell us about your dream event – theme, guest count, vibe, location, ideas.."
-              rows={6}
+              rows={5}
               value={connectVision}
               onChange={(e) => setConnectVision(e.target.value)}
             />
