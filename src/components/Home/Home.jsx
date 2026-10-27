@@ -337,11 +337,8 @@ export default function Home() {
 function JourneySection({ onBookConsultation }) {
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [activePlanCard, setActivePlanCard] = useState(null);
-  const stepRefs = [useRef(null), useRef(null), useRef(null)];
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
-  const lastActiveStepRef = useRef(0);
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
 
   // Approx Date selection dropdown state
@@ -400,77 +397,41 @@ function JourneySection({ onBookConsultation }) {
 
   const steps = [
     {
+      number: '01',
+      tag: 'DISCOVERY',
       title: 'Share Your Vision',
-      desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes.',
-      img: '/images/journey-step1.png',
+      desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes to begin your dream journey.',
+      img: '/images/share your vison.webp',
     },
     {
+      number: '02',
+      tag: 'PLANNING',
       title: 'We Plan It All',
-      desc: 'Our team crafts every detail — from décor to catering — so you can be fully present.',
-      img: '/images/journey-step2.png',
+      desc: 'Our team crafts every detail — from bespoke décor to world-class catering and seamless vendor coordination — so you can be fully present.',
+      img: '/images/planning.jpeg',
     },
     {
+      number: '03',
+      tag: 'CELEBRATION',
       title: 'Relive the Magic',
-      desc: 'Watch your vision come alive and carry the memories home forever.',
-      img: '/images/journey-step3.png',
+      desc: 'Watch your vision come alive effortlessly on your big day, celebrating with your loved ones and carrying cherished memories home forever.',
+      img: '/images/celebration.jpg',
     },
   ];
 
+  // Auto-cycle through the showcase cards every 4.5s; pause on user hover
   useEffect(() => {
-    const handleScroll = () => {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
-        if (!sectionRef.current) return;
-        const rect = sectionRef.current.getBoundingClientRect();
-        const viewH = window.innerHeight;
-        const scrolled = viewH - rect.top;
-        const total = rect.height + viewH;
-        const pct = scrolled / total;
-
-        let next = 0;
-        if (pct >= 0.65) next = 2;
-        else if (pct >= 0.40) next = 1;
-        else next = 0;
-
-        if (next !== lastActiveStepRef.current) {
-          lastActiveStepRef.current = next;
-          setActiveStep(next);
-        }
-      } else {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const viewH = window.innerHeight;
-        const maxScroll = rect.height - viewH;
-        if (maxScroll <= 0) return;
-
-        const scrolled = -rect.top;
-        const pct = scrolled / maxScroll;
-
-        let next = 0;
-        if (pct >= 0.66) {
-          next = 2;
-        } else if (pct >= 0.33) {
-          next = 1;
-        } else {
-          next = 0;
-        }
-
-        if (next !== lastActiveStepRef.current) {
-          lastActiveStepRef.current = next;
-          setActiveStep(next);
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, steps.length]);
 
   return (
     <>
-      <div className="h-journey-container" ref={containerRef}>
-        <section className="h-journey" ref={sectionRef}>
+      <div className="h-journey-container">
+        <section className="h-journey">
 
           {/* Top flower — continuation from section 3 bottom flower */}
           <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
@@ -493,80 +454,60 @@ function JourneySection({ onBookConsultation }) {
             <h2 className="h-journey__heading">
               Your Journey <em>With Us</em>
             </h2>
+            <p className="h-journey__lead">
+              A seamless, stress-free path from your first spark of inspiration to your grand celebration.
+            </p>
           </div>
 
-          {/* Dynamic section subtitle */}
-          <p className="h-journey__step-title h-journey__section-title">{steps[activeStep]?.title}</p>
-
-          {/* Steps row */}
-          <div className="h-journey__body">
-
+          {/* 3-Card Interactive Luxury Showcase */}
+          <div
+            className="h-journey__cards"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
             {steps.map((step, i) => {
               const isActive = activeStep === i;
               return (
-                <React.Fragment key={i}>
-                  {/* Step */}
-                  <div
-                    ref={stepRefs[i]}
-                    className={`h-journey__step ${isActive ? 'h-journey__step--active' : 'h-journey__step--small'}`}
-                    onClick={() => { lastActiveStepRef.current = i; setActiveStep(i); }}
-                  >
-                    {/* Ring + image */}
-                    <div className="h-journey__ring-wrap">
-                      {/* Badge */}
-                      <div className="h-journey__badge">{i + 1}</div>
-
-                      {/* Decorative floral ring — always rendered, fades in/out */}
-                      <div className={`h-journey__ring h-journey__ring--spin${isActive ? ' h-journey__ring--visible' : ''}`}>
-                        <img
-                          src="/images/journey-ring.png"
-                          alt=""
-                          className="h-journey__ring-img"
-                        />
-                      </div>
-
-                      {/* Plain circle ring — always visible on all steps */}
-                      <div className="h-journey__plain-ring">
-                        <div className="h-journey__img-circle">
-                          <img src={step.img} alt={step.title} className="h-journey__step-img" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Description — fades in/out with active step */}
-                    <div className={`h-journey__step-text${isActive ? ' h-journey__step-text--visible' : ''}`}>
-                      <h3 className="h-journey__step-title-inline">{step.title}</h3>
-                      <p className="h-journey__step-desc">{step.desc}</p>
-                    </div>
+                <div
+                  key={i}
+                  className={`h-journey__card ${isActive ? 'h-journey__card--active' : ''}`}
+                  onClick={() => setActiveStep(i)}
+                  onMouseEnter={() => setActiveStep(i)}
+                >
+                  <div className="h-journey__card-header">
+                    <span className="h-journey__card-badge">{step.number}</span>
+                    <span className="h-journey__card-tag">{step.tag}</span>
                   </div>
 
-                  {/* Dashed arc connector between steps */}
-                  {i < steps.length - 1 && (
-                    <div className={`h-journey__connector ${activeStep === i ? 'h-journey__connector--left-active' : ''} ${activeStep === i + 1 ? 'h-journey__connector--right-active' : ''}`}>
-                      <svg
-                        viewBox="0 0 260 180"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        preserveAspectRatio="none"
-                      >
-                        <path
-                          d={i === 0
-                            ? "M 0 90 Q 130 160 260 90"
-                            : "M 0 90 Q 130 20 260 90"
-                          }
-                          stroke="#B88724"
-                          strokeWidth="2.5"
-                          strokeDasharray="6 5"
-                          fill="none"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
-                  )}
-                </React.Fragment>
+                  <div className="h-journey__card-image-box">
+                    <img src={step.img} alt={step.title} className="h-journey__card-image" />
+                    <div className="h-journey__card-image-overlay" />
+                  </div>
+
+                  <div className="h-journey__card-content">
+                    <h3 className="h-journey__card-title">{step.title}</h3>
+                    <p className="h-journey__card-desc">{step.desc}</p>
+                  </div>
+
+                  <div className="h-journey__card-progress">
+                    <div className={`h-journey__card-progress-bar ${isActive ? 'h-journey__card-progress-bar--active' : ''}`} />
+                  </div>
+                </div>
               );
             })}
+          </div>
 
+          {/* Step indicators / dots */}
+          <div className="h-journey__dots">
+            {steps.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`h-journey__dot ${activeStep === i ? 'h-journey__dot--active' : ''}`}
+                onClick={() => setActiveStep(i)}
+                aria-label={`Go to step ${i + 1}`}
+              />
+            ))}
           </div>
         </section>
       </div>
