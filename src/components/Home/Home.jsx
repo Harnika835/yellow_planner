@@ -855,8 +855,14 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
           ].map((v, i) => (
             <div className="h-clients__video" key={i}>
               <img src={v.img} alt={v.caption} className="h-clients__video-img" />
-              <div className="h-clients__play">
-                <div className="h-clients__play-icon">▶</div>
+              <div className="h-clients__play" aria-label="Play video">
+                <svg viewBox="0 0 68 48" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+                    fill="#F2DC72"
+                  />
+                  <polygon points="27,34 45,24 27,14" fill="#40370A" />
+                </svg>
               </div>
               <span className="h-clients__video-caption">{v.caption}</span>
             </div>
