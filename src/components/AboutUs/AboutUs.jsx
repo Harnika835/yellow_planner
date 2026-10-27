@@ -152,29 +152,16 @@ export default function AboutUs() {
   {/* ── OUR STORY CARD ── */}
   <div className="au-s1__story-card">
 
-    {/* Left: Our Story label */}
-    <div className="au-s1__story-label-wrap">
+    {/* Header: Our Story label at top */}
+    <div className="au-s1__story-header">
       <span className="au-s1__story-label">Our Story</span>
-      {/* Dashed curve decorative line */}
-      <svg className="au-s1__story-curve" viewBox="-10 -10 264 246" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M 244 0 A 244 226 0 0 0 0 226"
-          stroke="#E08F21"
-          strokeWidth="2"
-          strokeDasharray="10 10"
-          fill="none"
-        />
-        <circle cx="244" cy="0" r="7" fill="#E08F21" />
-        <circle cx="0" cy="226" r="7" fill="#E08F21" />
-      </svg>
-    </div>
-
-    {/* Right: story content */}
-    <div className="au-s1__story-content">
       <h3 className="au-s1__story-subtitle">
         A Journey Built on Trust, Creativity &amp; Celebration
       </h3>
+    </div>
 
+    {/* Story content on left side */}
+    <div className="au-s1__story-content">
       <div className="au-s1__story-body">
         <p>
           Yellow Planners was founded in 2014 by <strong>Mr. Chunduri Phani</strong>, an MBA graduate driven by a passion for creating meaningful experiences. What started as a vision to bring people together through thoughtfully curated celebrations soon grew into one of Hyderabad's trusted event planning brands.
