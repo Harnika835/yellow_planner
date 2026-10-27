@@ -471,33 +471,29 @@
   overflow: hidden;
 }
 
-/* ── Decorative side illustrations (behind card) ── */
-.au-s2__decor {
+/* ── Decorative rings art (behind card), blended into the background like the home page ── */
+.au-s2__rings {
   position: absolute;
-  width: 360px;
-  height: 240px;
-  object-fit: cover;
+  width: 380px;
+  height: auto;
+  mix-blend-mode: multiply;
+  /* lift the photo's beige backdrop towards white so multiply makes it vanish into #FFF6EB */
+  filter: brightness(1.12) contrast(1.05);
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
   z-index: 0;
   pointer-events: none;
 }
 
-.au-s2__decor--left {
-  top: 96px;
-  left: 50px;
+.au-s2__rings--left {
+  top: 0;
+  left: -40px;
 }
 
-.au-s2__decor--right {
-  bottom: 200px;
-  right: 76px;
-}
-
-@media (min-width: 1440px) {
-  .au-s2__decor--left {
-    left: calc(50% - 670px);
-  }
-  .au-s2__decor--right {
-    right: calc(50% - 644px);
-  }
+.au-s2__rings--right {
+  bottom: 0;
+  right: -40px;
 }
 
 
@@ -1472,23 +1468,18 @@
     justify-content: center !important;
   }
 
-  .au-s2__decor {
-    display: block !important;
-    width: 150px !important;
-    height: 100px !important;
-    z-index: 0 !important;
+  .au-s2__rings {
+    width: 180px !important;
   }
 
-  .au-s2__decor--left {
-    top: auto !important;
-    left: -12px !important;
-    bottom: 60px !important;
+  .au-s2__rings--left {
+    top: -20px !important;
+    left: -40px !important;
   }
 
-  .au-s2__decor--right {
-    bottom: auto !important;
-    right: -12px !important;
-    top: 60px !important;
+  .au-s2__rings--right {
+    bottom: -20px !important;
+    right: -40px !important;
   }
 
   /* Reset sub-layouts to contents so absolute positioning works directly on children */

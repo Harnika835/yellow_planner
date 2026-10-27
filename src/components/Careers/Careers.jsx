@@ -96,6 +96,76 @@ const JOBS = [
   eventCoordinator,
 ];
 
+const TEAM_VOICES = [
+  {
+    name: 'Pratheek',
+    photo: '/images/cr-team-pratheek.png',
+    quote: 'Working at Yellow Planners has taught me how to turn ideas into experiences.',
+    role: 'Event Coordinator',
+  },
+  {
+    name: 'Pratheek',
+    photo: '/images/cr-team-pratheek.png',
+    quote: 'Working at Yellow Planners has taught me how to turn ideas into experiences.',
+    role: 'Event Coordinator',
+  },
+  {
+    name: 'Pratheek',
+    photo: '/images/cr-team-pratheek.png',
+    quote: 'Working at Yellow Planners has taught me how to turn ideas into experiences.',
+    role: 'Event Coordinator',
+  },
+];
+
+function TeamVoicesCarousel() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // auto-advance; restarts whenever the slide changes so a dot click gets a full interval
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setTimeout(() => setActive((i) => (i + 1) % TEAM_VOICES.length), 4000);
+    return () => clearTimeout(id);
+  }, [active, paused]);
+
+  return (
+    <div
+      className="cr-s7__carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="cr-s7__viewport">
+        <div className="cr-s7__track" style={{ transform: `translateX(-${active * 100}%)` }}>
+          {TEAM_VOICES.map((v, i) => (
+            <div className="cr-s7__slide" key={i} aria-hidden={i !== active}>
+              <div className="cr-s7__card">
+                <img src={v.photo} alt={v.name} className="cr-s7__photo" />
+                <div className="cr-s7__info">
+                  <h3 className="cr-s7__name">{v.name}</h3>
+                  <p className="cr-s7__quote">"{v.quote}"</p>
+                  <p className="cr-s7__role">- {v.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="cr-s7__dots">
+        {TEAM_VOICES.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`cr-s7__dot${i === active ? ' cr-s7__dot--active' : ''}`}
+            onClick={() => setActive(i)}
+            aria-label={`Show team voice ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Careers() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const job = JOBS[selectedIdx];
@@ -291,40 +361,7 @@ export default function Careers() {
 <section className="cr-s7">
   <h2 className="cr-s7__heading">Voices From The Team</h2>
 
-  <div className="cr-s7__cards">
-    <div className="cr-s7__card">
-      <img src="/images/cr-team-pratheek.png" alt="Pratheek" className="cr-s7__photo" />
-      <div className="cr-s7__info">
-        <h3 className="cr-s7__name">Pratheek</h3>
-        <p className="cr-s7__quote">
-          "Working at Yellow Planners has taught me how to turn ideas into experiences."
-        </p>
-        <p className="cr-s7__role">- Event Coordinator</p>
-      </div>
-    </div>
-
-    <div className="cr-s7__card">
-      <img src="/images/cr-team-pratheek.png" alt="Pratheek" className="cr-s7__photo" />
-      <div className="cr-s7__info">
-        <h3 className="cr-s7__name">Pratheek</h3>
-        <p className="cr-s7__quote">
-          "Working at Yellow Planners has taught me how to turn ideas into experiences."
-        </p>
-        <p className="cr-s7__role">- Event Coordinator</p>
-      </div>
-    </div>
-
-    <div className="cr-s7__card">
-      <img src="/images/cr-team-pratheek.png" alt="Pratheek" className="cr-s7__photo" />
-      <div className="cr-s7__info">
-        <h3 className="cr-s7__name">Pratheek</h3>
-        <p className="cr-s7__quote">
-          "Working at Yellow Planners has taught me how to turn ideas into experiences."
-        </p>
-        <p className="cr-s7__role">- Event Coordinator</p>
-      </div>
-    </div>
-  </div>
+  <TeamVoicesCarousel />
 </section>
 
 {/* ── SECTION 8 — READY TO CREATE SOMETHING EXTRAORDINARY (CTA) ── */}
@@ -336,12 +373,6 @@ export default function Careers() {
               We're always looking for passionate people who love creating memorable experiences.
             </p>
           </div>
-          <button className="cr-s8__btn">
-            Apply Now
-            <svg className="cr-s8__btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
         </div>
       </section>
 
