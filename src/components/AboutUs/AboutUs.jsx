@@ -386,6 +386,16 @@ export default function AboutUs() {
     </div>
   </div>
 </section>
+
+{/* ── Bas-relief swans artwork — blended in background between Section 3 and Section 4 ── */}
+<div className="au-swans-art-wrap" aria-hidden="true">
+  <img
+    src="/images/wedding-relief-swans.png"
+    alt=""
+    className="au-swans-art"
+  />
+</div>
+
 {/* ── SECTION 4: AWARDS & RECOGNITION ── */}
 <section className="au-s4">
 

@@ -156,29 +156,27 @@
   gap: 10px;
   text-decoration: none;
   cursor: pointer;
+  color: #F8F6F1;
+  transition: opacity 0.2s ease;
 }
 
 .f-footer__phone-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #E08F21;
-  border: 1.5px solid #F4E9D2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 20px;
+  height: 20px;
+  stroke: #F8F6F1;
   flex-shrink: 0;
-  box-sizing: border-box;
-  transition: transform 0.2s ease, background 0.2s ease;
+  display: block;
+  transition: transform 0.2s ease, stroke 0.2s ease;
 }
 
 .f-footer__contact-row:hover .f-footer__phone-icon {
   transform: scale(1.1);
-  background: #F99F21;
+  stroke: #F99F21;
 }
 
 .f-footer__contact-row:hover .f-footer__link {
-  opacity: 0.8;
+  opacity: 0.85;
+  color: #F99F21;
 }
 
 /* ── DIVIDER ── */

@@ -301,12 +301,6 @@ export default function Services() {
         <path d="M5 12h14M12 5l7 7-7 7" />
       </svg>
     </button>
-    <button className="sv-s3__btn sv-s3__btn--secondary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4.1-1.1L3 20l1.1-5.4A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z" />
-      </svg>
-      WHATSAPP US
-    </button>
   </div>
 </section>
 
