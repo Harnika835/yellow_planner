@@ -11,11 +11,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: #25D366;
-  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: transparent;
   cursor: pointer;
   text-decoration: none;
   animation: wa-float 3s ease-in-out infinite;
@@ -24,22 +23,22 @@
 
 .floating-wa:hover {
   transform: translateY(-4px) scale(1.1);
-  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6), 0 3px 10px rgba(0, 0, 0, 0.2);
   animation-play-state: paused;
 }
 
 .floating-wa__pulse {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: #25D366;
+  border-radius: inherit;
+  background: rgba(101, 179, 102, 0.35);
   z-index: -1;
   animation: wa-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
 
 .floating-wa__icon {
-  width: 32px;
-  height: 32px;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
   flex-shrink: 0;
   display: block;
 }
@@ -105,12 +104,12 @@
     right: 20px;
   }
   .floating-wa {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
   }
   .floating-wa__icon {
-    width: 28px;
-    height: 28px;
+    width: 56px;
+    height: 56px;
   }
   .floating-wa__tooltip {
     display: none;

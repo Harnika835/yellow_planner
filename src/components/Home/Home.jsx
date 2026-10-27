@@ -339,6 +339,8 @@ function JourneySection({ onBookConsultation }) {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [activePlanCard, setActivePlanCard] = useState(null);
+  const [activeAddonTab, setActiveAddonTab] = useState(0);
+  const [isAddonPaused, setIsAddonPaused] = useState(false);
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
 
   // Approx Date selection dropdown state
@@ -427,6 +429,15 @@ function JourneySection({ onBookConsultation }) {
     }, 4500);
     return () => clearInterval(timer);
   }, [isPaused, steps.length]);
+
+  // Auto-jump spotlight cycle between the 3 add-on tabs every 3.2s; pause on user hover
+  useEffect(() => {
+    if (isAddonPaused) return;
+    const timer = setInterval(() => {
+      setActiveAddonTab((prev) => (prev + 1) % 3);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isAddonPaused]);
 
   return (
     <>
@@ -623,27 +634,54 @@ function JourneySection({ onBookConsultation }) {
 
         </div>
 
-        {/* Add-on tiles row */}
-        <div className="h-plan__addons">
+        {/* Add-on tiles row with interactive tactile jumper */}
+        <div
+          className="h-plan__addons"
+          onMouseEnter={() => setIsAddonPaused(true)}
+          onMouseLeave={() => setIsAddonPaused(false)}
+        >
           {[
             { tag: 'DESTINATION', title: <>Destination Weddings</>, plain: 'Destination Weddings' },
             { tag: 'DESIGN', title: <>Decor &<br />Styling Only</>, plain: 'Decor & Styling Only' },
             { tag: 'ADD - ON', title: <>Stationery &<br />Favours</>, plain: 'Stationery & Favours' },
-          ].map((item, i) => (
-            <div
-              className="h-plan__addon"
-              key={i}
-              onClick={() => onBookConsultation(`Get a quote for ${item.plain}`)}
-              role="button"
-              tabIndex={0}
-            >
-              <div className="h-plan__addon-text">
-                <span className="h-plan__addon-tag">{item.tag}</span>
-                <span className="h-plan__addon-title">{item.title}</span>
+          ].map((item, i) => {
+            const isActive = activeAddonTab === i;
+            return (
+              <div
+                className={`h-plan__addon ${isActive ? 'h-plan__addon--active' : ''}`}
+                key={i}
+                onClick={() => {
+                  setActiveAddonTab(i);
+                  onBookConsultation(`Get a quote for ${item.plain}`);
+                }}
+                onMouseEnter={() => {
+                  setActiveAddonTab(i);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={item.plain}
+              >
+                {/* Glowing top accent indicator */}
+                <div className={`h-plan__addon-indicator ${isActive ? 'h-plan__addon-indicator--active' : ''}`} />
+
+                <div className="h-plan__addon-text">
+                  <div className="h-plan__addon-tag-row">
+                    <span className="h-plan__addon-tag">{item.tag}</span>
+                    {isActive && <span className="h-plan__addon-pulse" />}
+                  </div>
+                  <span className="h-plan__addon-title">{item.title}</span>
+                </div>
+                <div className="h-plan__addon-arrow-wrap">
+                  <span className="h-plan__addon-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-              <span className="h-plan__addon-arrow">→</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA Banner */}

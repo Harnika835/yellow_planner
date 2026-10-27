@@ -1186,62 +1186,186 @@
   margin-top: 8px;
 }
 
-/* ── Add-on tiles ── */
+/* ── Add-on tiles with Interactive Tactile Jumper ── */
 .h-plan__addons {
   display: flex;
   width: 100%;
-  height: 180px;
-  border-bottom: 1px solid #F1F4EB;
+  gap: 16px;
+  padding: 16px 0 16px 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+  background: transparent;
+  border-bottom: none;
 }
 
 .h-plan__addon {
   flex: 1;
   background: #FFD39F;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 36px;
+  padding: 30px 34px;
   box-sizing: border-box;
-  border-right: 1px solid #F1F4EB;
   cursor: pointer;
-  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.3s ease,
+              box-shadow 0.42s ease,
+              border-color 0.3s ease;
+  box-shadow: 0 4px 14px rgba(77, 73, 69, 0.05);
 }
 
 .h-plan__addon:last-child {
-  border-right: none;
+  border-right: 2px solid transparent;
 }
 
-.h-plan__addon:hover {
-  background: #ffc97a;
+/* Hover & Active Tactile JUMP Effect */
+.h-plan__addon:hover,
+.h-plan__addon--active {
+  background: linear-gradient(135deg, #FFE8CA 0%, #FFD39F 100%);
+  border-color: #F99F21;
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(249, 159, 33, 0.32), 0 4px 12px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+.h-plan__addon--active {
+  animation: addon-jump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes addon-jump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-14px) scale(1.035);
+  }
+  75% {
+    transform: translateY(-8px) scale(1.015);
+  }
+  100% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+/* Glowing top accent indicator line */
+.h-plan__addon-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FDB75E, #E08F21);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.h-plan__addon-indicator--active {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .h-plan__addon-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+
+.h-plan__addon-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .h-plan__addon-tag {
-  font-family: 'Gilroy-Medium', 'Plus Jakarta Sans', sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  color: #000000;
-  letter-spacing: 0;
+  font-family: 'Gilroy-SemiBold', 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #5D5449;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.h-plan__addon--active .h-plan__addon-tag {
+  color: #B26B06;
+}
+
+/* Animated pulse beacon for active tab */
+.h-plan__addon-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E08F21;
+  box-shadow: 0 0 0 0 rgba(224, 143, 33, 0.7);
+  animation: addon-pulse 1.8s infinite;
+}
+
+@keyframes addon-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(224, 143, 33, 0.7);
+  }
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 8px rgba(224, 143, 33, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(224, 143, 33, 0);
+  }
 }
 
 .h-plan__addon-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
+  font-size: 38px;
   font-weight: 600;
   color: #2E2A26;
-  line-height: 40px;
-  letter-spacing: 0;
-  text-align: justify;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.h-plan__addon--active .h-plan__addon-title {
+  color: #1F1B18;
+}
+
+/* Arrow wrapper & animated spring arrow */
+.h-plan__addon-arrow-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .h-plan__addon-arrow {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(46, 42, 38, 0.08);
   color: #2E2A26;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.h-plan__addon:hover .h-plan__addon-arrow,
+.h-plan__addon--active .h-plan__addon-arrow {
+  transform: translateX(8px);
+  background: #E08F21;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(224, 143, 33, 0.4);
 }
 
 /* ── CTA Banner ── */
@@ -2778,21 +2902,33 @@
 
   .h-plan__addons {
     flex-direction: row !important;
-    height: 78.44px !important;
-    gap: 0 !important;
+    height: auto !important;
+    gap: 8px !important;
     margin-top: 24px !important;
+    padding: 10px 0 !important;
+    overflow: visible !important;
   }
 
   .h-plan__addon {
     width: auto !important;
     flex: 1 !important;
-    padding: 12px 8px !important;
-    border-right: 0.44px solid #F1F4EB !important;
-    height: 100% !important;
+    padding: 14px 10px !important;
+    border-radius: 12px !important;
+    border-right: none !important;
+    height: auto !important;
+    min-height: 82px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
   }
 
   .h-plan__addon:last-child {
     border-right: none !important;
+  }
+
+  .h-plan__addon--active {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 10px 22px rgba(249, 159, 33, 0.25) !important;
   }
 
   .h-plan__addon-tag {
@@ -2802,13 +2938,23 @@
   .h-plan__addon-title {
     font-family: 'Cormorant Garamond', serif !important;
     font-weight: 600 !important;
-    font-size: 18px !important;
-    line-height: 20px !important;
+    font-size: 15px !important;
+    line-height: 17px !important;
     color: #2E2A26 !important;
   }
 
+  .h-plan__addon-arrow-wrap {
+    margin-left: 4px !important;
+  }
+
   .h-plan__addon-arrow {
-    font-size: 12px !important;
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .h-plan__addon-arrow svg {
+    width: 14px !important;
+    height: 14px !important;
   }
 
   .h-plan__cta {
