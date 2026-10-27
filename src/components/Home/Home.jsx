@@ -249,11 +249,14 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Decorative circular rings — top left, between section 2 and 3 */}
-      <div
-        className="h-glimpses__rings"
-        style={{ WebkitMaskImage: "url('/images/circularrings.png')", maskImage: "url('/images/circularrings.png')" }}
-      />
+      {/* Minimal bas-relief background art — between section 2 and 3 */}
+      <div className="h-glimpses__bg-art-wrap" aria-hidden="true">
+        <img
+          src="/images/minimal-relief-art.jpg"
+          alt=""
+          className="h-glimpses__bg-art"
+        />
+      </div>
 
       {/* ── SECTIONS 3 + 4 WRAPPER: allows decorations to bleed across the boundary ── */}
       <div className="h-sections-3-4-wrapper">
@@ -830,10 +833,6 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   onClick={() => setSelectedTestimonial(card)}
                 >
                   Read More
-                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  </svg>
                 </button>
               </div>
             </div>
