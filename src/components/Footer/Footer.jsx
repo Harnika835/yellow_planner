@@ -42,7 +42,7 @@ export default function Footer() {
               alt="Yellow Planners"
               className="f-footer__logo"
             />
-            <span className="f-footer__logo-sub">Est. 2014 &bull; Hyderabad</span>
+            <span className="f-footer__logo-sub">Est. &copy; 2014 Yellow Events. Hyderabad.</span>
           </div>
 
           <p className="f-footer__address">
@@ -56,7 +56,6 @@ export default function Footer() {
 
           {/* Award badges */}
           <div className="f-footer__badges">
-            <span className="f-footer__badge">WedMeGood Top Planner 2024</span>
             <div className="f-footer__badges-row2">
               <span className="f-footer__badge">4.9 <RoundedStar size={14} /> Google</span>
               <span className="f-footer__badge">850+ Events</span>
