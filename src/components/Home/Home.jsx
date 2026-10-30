@@ -950,21 +950,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               className="h-connect__social-icon"
               aria-label="Instagram"
             >
-              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="h-insta-grad-desktop" cx="20%" cy="100%" r="100%">
-                    <stop offset="0%" stopColor="#fdf497" />
-                    <stop offset="10%" stopColor="#fdf497" />
-                    <stop offset="50%" stopColor="#fd5949" />
-                    <stop offset="70%" stopColor="#d6249f" />
-                    <stop offset="100%" stopColor="#285AEB" />
-                  </radialGradient>
-                </defs>
-                <circle cx="18" cy="18" r="18" fill="url(#h-insta-grad-desktop)" />
-                <rect x="9" y="9" width="18" height="18" rx="5" stroke="#FFFFFF" strokeWidth="2" fill="none" />
-                <circle cx="18" cy="18" r="4.2" stroke="#FFFFFF" strokeWidth="2" fill="none" />
-                <circle cx="22.8" cy="13.2" r="1.2" fill="#FFFFFF" />
-              </svg>
+              <img src="/images/instagram.jpg" alt="" className="h-connect__social-img h-connect__social-img--instagram" />
             </a>
             {/* Facebook */}
             <a
@@ -974,14 +960,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               className="h-connect__social-icon"
               aria-label="Facebook"
             >
-              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="18" cy="18" r="18" fill="#1877F2" />
-                <path
-                  transform="translate(-1, 0)"
-                  d="M25.2 19.5l.7-4.5h-4.3v-2.9c0-1.2.6-2.4 2.5-2.4h2V5.9s-1.8-.3-3.5-.3c-3.6 0-6 2.2-6 6.1v3.4h-4v4.5h4v10.9c.8.1 1.6.2 2.5.2.9 0 1.7-.1 2.5-.2V19.5h3.6z"
-                  fill="#FFFFFF"
-                />
-              </svg>
+              <img src="/images/facebook.jpg" alt="" className="h-connect__social-img h-connect__social-img--facebook" />
             </a>
             {/* WhatsApp */}
             <a
@@ -991,15 +970,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               className="h-connect__social-icon"
               aria-label="WhatsApp"
             >
-              <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="18" cy="18" r="18" fill="#25D366" />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M18 7C11.925 7 7 11.925 7 18c0 2.115.6 4.18 1.74 5.96L7 30l6.23-1.635A10.95 10.95 0 0018 29c6.075 0 11-4.925 11-11S24.075 7 18 7zm5.82 14.89c-.25.7-.99 1.28-1.78 1.44-.54.1-1.24.16-3.61-.83-3.03-1.26-5-4.33-5.15-4.53-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.26.62.88 2.15.96 2.3.08.16.13.35.02.56-.11.22-.17.35-.33.54-.17.19-.35.42-.5.57-.17.16-.34.34-.15.67.2.33.88 1.45 1.89 2.35 1.3 1.16 2.39 1.52 2.73 1.69.34.17.54.14.74-.09.2-.23.86-1 1.09-1.35.23-.34.46-.29.77-.17.31.11 1.98.93 2.32 1.1.34.17.57.26.65.4.08.15.08.86-.17 1.56z"
-                  fill="#FFFFFF"
-                />
-              </svg>
+              <img src="/images/whatsapplogo.webp" alt="" className="h-connect__social-img h-connect__social-img--whatsapp" />
             </a>
           </div>
         </div>
@@ -1188,21 +1159,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             className="h-connect__social-icon"
             aria-label="Instagram"
           >
-            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="h-insta-grad-mobile" cx="20%" cy="100%" r="100%">
-                  <stop offset="0%" stopColor="#fdf497" />
-                  <stop offset="10%" stopColor="#fdf497" />
-                  <stop offset="50%" stopColor="#fd5949" />
-                  <stop offset="70%" stopColor="#d6249f" />
-                  <stop offset="100%" stopColor="#285AEB" />
-                </radialGradient>
-              </defs>
-              <circle cx="18" cy="18" r="18" fill="url(#h-insta-grad-mobile)" />
-              <rect x="9" y="9" width="18" height="18" rx="5" stroke="#FFFFFF" strokeWidth="2" fill="none" />
-              <circle cx="18" cy="18" r="4.2" stroke="#FFFFFF" strokeWidth="2" fill="none" />
-              <circle cx="22.8" cy="13.2" r="1.2" fill="#FFFFFF" />
-            </svg>
+            <img src="/images/instagram.jpg" alt="" className="h-connect__social-img h-connect__social-img--instagram" />
           </a>
           {/* Facebook */}
           <a
@@ -1212,14 +1169,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             className="h-connect__social-icon"
             aria-label="Facebook"
           >
-            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="18" cy="18" r="18" fill="#1877F2" />
-              <path
-                transform="translate(0, 0)"
-                d="M25.2 19.5l.7-4.5h-4.3v-2.9c0-1.2.6-2.4 2.5-2.4h2V5.9s-1.8-.3-3.5-.3c-3.6 0-6 2.2-6 6.1v3.4h-4v4.5h4v10.9c.8.1 1.6.2 2.5.2.9 0 1.7-.1 2.5-.2V19.5h3.6z"
-                fill="#FFFFFF"
-              />
-            </svg>
+            <img src="/images/facebook.jpg" alt="" className="h-connect__social-img h-connect__social-img--facebook" />
           </a>
           {/* WhatsApp */}
           <a
@@ -1229,15 +1179,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             className="h-connect__social-icon"
             aria-label="WhatsApp"
           >
-            <svg width="100%" height="100%" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="18" cy="18" r="18" fill="#25D366" />
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M18 7C11.925 7 7 11.925 7 18c0 2.115.6 4.18 1.74 5.96L7 30l6.23-1.635A10.95 10.95 0 0018 29c6.075 0 11-4.925 11-11S24.075 7 18 7zm5.82 14.89c-.25.7-.99 1.28-1.78 1.44-.54.1-1.24.16-3.61-.83-3.03-1.26-5-4.33-5.15-4.53-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.26.62.88 2.15.96 2.3.08.16.13.35.02.56-.11.22-.17.35-.33.54-.17.19-.35.42-.5.57-.17.16-.34.34-.15.67.2.33.88 1.45 1.89 2.35 1.3 1.16 2.39 1.52 2.73 1.69.34.17.54.14.74-.09.2-.23.86-1 1.09-1.35.23-.34.46-.29.77-.17.31.11 1.98.93 2.32 1.1.34.17.57.26.65.4.08.15.08.86-.17 1.56z"
-                fill="#FFFFFF"
-              />
-            </svg>
+            <img src="/images/whatsapplogo.webp" alt="" className="h-connect__social-img h-connect__social-img--whatsapp" />
           </a>
         </div>
       </section>

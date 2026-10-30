@@ -380,7 +380,7 @@ export default function Services() {
       <span className="sv-s5__item-label">Hospitality</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-travel-assistance.jpg" alt="Departure Assistance" className="sv-s5__item-icon" />
+      <img src="/images/sv-travel-assistance.jpg" alt="Departure Assistance" className="sv-s5__item-icon" style={{ objectPosition: '40% 60%' }} />
       <span className="sv-s5__item-label">Departure Assistance</span>
     </div>
   </div>
