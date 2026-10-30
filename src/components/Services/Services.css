@@ -126,7 +126,12 @@
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.45s ease,
+    border-color 0.45s ease;
 }
 
 /* ── Icon image — 182×182, sits at top with padding ── */
@@ -139,12 +144,19 @@
   border-radius: 0 0 8px 8px;
   box-sizing: border-box;
   opacity: 0.45;
-  transition: opacity 0.25s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sv-s2__card--active .sv-s2__card-icon,
 .sv-s2__card:hover .sv-s2__card-icon {
   opacity: 1;
+}
+
+/* gentle zoom on the illustration while hovering */
+.sv-s2__card:hover .sv-s2__card-icon {
+  transform: scale(1.06);
 }
 
 /* ── Card title — default grey-ish text ── */
@@ -157,7 +169,7 @@
   color: #4D4945;
   text-align: center;
   margin: 20px 20px 8px 20px;
-  transition: color 0.25s ease;
+  transition: color 0.45s ease;
 }
 
 /* ── Card description ── */
@@ -170,7 +182,7 @@
   color: #8F9496;
   text-align: center;
   margin: 0 20px 28px 20px;
-  transition: color 0.25s ease;
+  transition: color 0.45s ease;
 }
 
 /* ── ACTIVE / HOVER state — matches "Wedding Planning" card style ── */
@@ -178,6 +190,25 @@
 .sv-s2__card:hover {
   background: #FFEDD8;
   border-color: #FFEDD8;
+}
+
+/* lift the hovered card on a soft warm shadow */
+.sv-s2__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(199, 128, 32, 0.18);
+}
+
+/* respect users who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .sv-s2__card,
+  .sv-s2__card-icon {
+    transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .sv-s2__card:hover,
+  .sv-s2__card:hover .sv-s2__card-icon {
+    transform: none;
+  }
 }
 
 .sv-s2__card--active .sv-s2__card-title,
@@ -940,6 +971,12 @@
   .sv-s2__card:hover {
     background: #FFFFFF !important;
     border-color: #D5D1CA !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .sv-s2__card--active {
+    transform: none !important;
   }
 
   .sv-s2__card:hover .sv-s2__card-title {
@@ -970,6 +1007,7 @@
 
   .sv-s2__card:hover .sv-s2__card-icon {
     opacity: 0.45 !important;
+    transform: none !important;
   }
 
   .sv-s2__card--active .sv-s2__card-icon {

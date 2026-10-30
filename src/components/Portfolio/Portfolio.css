@@ -82,12 +82,15 @@
 }
 
 /* Tab button */
+/* Glassmorphic tab: frosted translucent fill, light edge, top highlight, soft shadow */
 .p-s1__tab {
   width: 254px;
   height: 49px;
-  background: #FFF6EB;
-  border: none;
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
   padding: 10px 16px;
   box-sizing: border-box;
   display: flex;
@@ -96,12 +99,24 @@
   justify-content: center;
   gap: 24px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease;
+  box-shadow:
+    0 8px 24px rgba(150, 100, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-/* Active tab */
+.p-s1__tab:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  box-shadow:
+    0 12px 30px rgba(150, 100, 40, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Active tab — slightly more opaque glass with a gold edge */
 .p-s1__tab--active {
-  background: #FFF6EB;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 237, 216, 0.55));
+  border-color: rgba(224, 143, 33, 0.45);
 }
 
 /* Tab label */
@@ -114,11 +129,19 @@
 }
 
 /* Tab icon */
+/* Icon images used as a stencil and filled with one soft taupe accent */
 .p-s1__tab-icon {
-  width: 24px;
-  height: 29px;
-  object-fit: contain;
+  display: block;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 /* ── Recent Projects header row ── */
@@ -583,10 +606,17 @@
 }
 
 .p-s1__dropdown-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
+  display: block;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 /* ── Mobile Responsive Overrides ── */
@@ -638,8 +668,8 @@
   }
 
   .p-s1__tab-icon {
-    width: 15px;
-    height: 18.39px;
+    width: 22px;
+    height: 22px;
   }
 
   .p-s1__tab-wrapper {

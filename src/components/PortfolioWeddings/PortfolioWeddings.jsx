@@ -122,7 +122,7 @@ export default function PortfolioWeddings() {
               }}
             >
               <span className="pw-s1__tab-label">{tab.label}</span>
-              <img src={tab.icon} alt={tab.label} className="pw-s1__tab-icon" />
+              <span className="pw-s1__tab-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${tab.icon})`, maskImage: `url(${tab.icon})` }} />
             </button>
           ))}
         </div>

@@ -180,10 +180,10 @@ export default function Portfolio() {
                     <span className="p-s1__tab-label">
                       {activeDropdownItem ? activeDropdownItem.label : tab.label}
                     </span>
-                    <img
-                      src={activeDropdownItem ? activeDropdownItem.icon : tab.icon}
-                      alt={activeDropdownItem ? activeDropdownItem.label : tab.label}
+                    <span
                       className="p-s1__tab-icon"
+                      aria-hidden="true"
+                      style={{ WebkitMaskImage: `url(${activeDropdownItem ? activeDropdownItem.icon : tab.icon})`, maskImage: `url(${activeDropdownItem ? activeDropdownItem.icon : tab.icon})` }}
                     />
                   </button>
                   {isDropdownOpen && (
@@ -198,7 +198,7 @@ export default function Portfolio() {
                           }}
                         >
                           <span className="p-s1__dropdown-label">{item.label}</span>
-                          <img src={item.icon} alt={item.label} className="p-s1__dropdown-icon" />
+                          <span className="p-s1__dropdown-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${item.icon})`, maskImage: `url(${item.icon})` }} />
                         </button>
                       ))}
                     </div>
@@ -217,7 +217,7 @@ export default function Portfolio() {
                 }}
               >
                 <span className="p-s1__tab-label">{tab.label}</span>
-                <img src={tab.icon} alt={tab.label} className="p-s1__tab-icon" />
+                <span className="p-s1__tab-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${tab.icon})`, maskImage: `url(${tab.icon})` }} />
               </button>
             );
           })}

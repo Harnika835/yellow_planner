@@ -112,12 +112,15 @@
   margin-bottom: 20px;
 }
 
+/* Glassmorphic tab — matches the Portfolio page tabs */
 .pw-s1__tab {
   width: 254px;
   height: 49px;
-  background: #FFF6EB;
-  border: none;
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
   padding: 10px 16px;
   box-sizing: border-box;
   display: flex;
@@ -126,13 +129,24 @@
   justify-content: center;
   gap: 24px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease;
+  box-shadow:
+    0 8px 24px rgba(150, 100, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-/* Active tab — Weddings orange */
+.pw-s1__tab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 30px rgba(150, 100, 40, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Active tab — Weddings orange, as tinted glass */
 .pw-s1__tab--active {
-  background: #F99F21;
-  box-shadow: 0 4px 16px rgba(249, 159, 33, 0.35);
+  background: linear-gradient(135deg, rgba(249, 159, 33, 0.95), rgba(249, 159, 33, 0.75));
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(249, 159, 33, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .pw-s1__tab--active .pw-s1__tab-label {
@@ -140,7 +154,7 @@
 }
 
 .pw-s1__tab--active .pw-s1__tab-icon {
-  filter: brightness(0) invert(1);
+  background-color: #FFFFFF;
 }
 
 /* Tab label */
@@ -154,12 +168,20 @@
 }
 
 /* Tab icon */
+/* Icon images used as a stencil and filled with one soft taupe accent */
 .pw-s1__tab-icon {
-  width: 24px;
-  height: 29px;
-  object-fit: contain;
+  display: block;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  transition: filter 0.2s ease;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.2s ease;
 }
 
 /* ── Section title ── */
@@ -761,8 +783,8 @@
   }
 
   .pw-s1__tab-icon {
-    width: 15px !important;
-    height: 18.39px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .pw-s1__title {
