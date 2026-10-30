@@ -254,6 +254,23 @@
   box-sizing: border-box;
   position: relative;
   min-height: 748px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.au-s1__philosophy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
 /* "Our Philosophy" label + curve */
@@ -267,6 +284,7 @@
   align-items: flex-end;
   padding-right: 200px;
   box-sizing: border-box;
+  z-index: 2;
 }
 
 .au-s1__phil-label {
@@ -295,6 +313,7 @@
   align-items: center;
   justify-content: center;
   margin-top: 145px;
+  z-index: 2;
 }
 
 .au-s1__logo-img {
@@ -469,31 +488,6 @@
   justify-content: center;
   box-sizing: border-box;
   overflow: hidden;
-}
-
-/* ── Decorative rings art (behind card), blended into the background like the home page ── */
-.au-s2__rings {
-  position: absolute;
-  width: 380px;
-  height: auto;
-  mix-blend-mode: multiply;
-  /* lift the photo's beige backdrop towards white so multiply makes it vanish into #FFF6EB */
-  filter: brightness(1.12) contrast(1.05);
-  opacity: 0.85;
-  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.au-s2__rings--left {
-  top: 0;
-  left: -40px;
-}
-
-.au-s2__rings--right {
-  bottom: 0;
-  right: -40px;
 }
 
 
@@ -849,24 +843,24 @@
    ══════════════════════════════════════ */
 .au-swans-art-wrap {
   width: 100%;
-  background: #FFEEDA;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 1;
   pointer-events: none;
-  padding: 0;
+  padding: 40px 0 20px;
   margin-top: -30px;
   margin-bottom: -15px;
 }
 
 .au-swans-art {
-  width: 440px;
-  max-width: 90vw;
+  max-width: 680px;
+  width: 85%;
   height: auto;
-  display: block;
-  pointer-events: none;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(1.02);
 }
 
 /* ══════════════════════════════════════
@@ -1390,6 +1384,10 @@
     min-height: auto !important;
   }
 
+  .au-s1__philosophy::before {
+    background-size: 220px 220px !important;
+  }
+
   .au-s1__phil-label-wrap {
     position: static !important;
     padding: 0 24px 0 0 !important;
@@ -1466,20 +1464,6 @@
     padding: 40px 16px !important;
     display: flex !important;
     justify-content: center !important;
-  }
-
-  .au-s2__rings {
-    width: 180px !important;
-  }
-
-  .au-s2__rings--left {
-    top: -20px !important;
-    left: -40px !important;
-  }
-
-  .au-s2__rings--right {
-    bottom: -20px !important;
-    right: -40px !important;
   }
 
   /* Reset sub-layouts to contents so absolute positioning works directly on children */
@@ -1940,11 +1924,8 @@
   }
 
   .au-swans-art-wrap {
+    padding: 20px 0 10px !important;
     margin-top: -15px !important;
     margin-bottom: -15px !important;
-  }
-
-  .au-swans-art {
-    width: 260px !important;
   }
 }

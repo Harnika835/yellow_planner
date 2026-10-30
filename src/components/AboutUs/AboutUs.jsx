@@ -251,12 +251,6 @@ export default function AboutUs() {
 
 <section className="au-s2">
 
-  {/* Decorative rings art — top left, behind card */}
-  <img src="/images/minimal-relief-art.jpg" alt="" className="au-s2__rings au-s2__rings--left" />
-
-  {/* Decorative rings art — bottom right, behind card */}
-  <img src="/images/minimal-relief-art.jpg" alt="" className="au-s2__rings au-s2__rings--right" />
-
   {/* ── INNER CARD ── */}
   <div className="au-s2__card">
 

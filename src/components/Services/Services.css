@@ -913,9 +913,32 @@
   background: #1a1a1a;
 }
 
-/* ── Recent Glimpses override — force white over body's #FAF4EC ── */
+/* ── Recent Glimpses in Services page — floral relief pattern background ── */
 .services-page .pw-s3 {
   background: #FFFFFF;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.services-page .pw-s3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.services-page .pw-s3 > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Mobile Responsive Overrides ── */
@@ -1339,5 +1362,9 @@
     padding: 6px 12px !important;
     font-size: 14px !important;
     margin-top: 0 !important;
+  }
+
+  .services-page .pw-s3::before {
+    background-size: 220px 220px !important;
   }
 }

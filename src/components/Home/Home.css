@@ -342,32 +342,6 @@
   min-height: 605px;
 }
 
-/* Minimal bas-relief background art — centered between section 2 and 3 */
-.h-glimpses__bg-art-wrap {
-  position: absolute;
-  top: 840px; /* centered between stats bar and glimpses section */
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 440px;
-  max-width: 90vw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.h-glimpses__bg-art {
-  width: 100%;
-  height: auto;
-  display: block;
-  mix-blend-mode: multiply;
-  opacity: 0.9;
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 72%);
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 72%);
-  pointer-events: none;
-}
-
 /* ── Decorative elements ── */
 .h-glimpses__flower-top {
   position: absolute;
@@ -2776,7 +2750,6 @@
   .h-glimpses__flower-bottom,
   .h-glimpses__flower-side,
   .h-glimpses__flower-side-center,
-  .h-glimpses__bg-art-wrap,
   .h-glimpses__rings,
   .h-glimpses__heart {
     display: none !important;

@@ -249,15 +249,6 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Minimal bas-relief background art — between section 2 and 3 */}
-      <div className="h-glimpses__bg-art-wrap" aria-hidden="true">
-        <img
-          src="/images/minimal-relief-art.jpg"
-          alt=""
-          className="h-glimpses__bg-art"
-        />
-      </div>
-
       {/* ── SECTIONS 3 + 4 WRAPPER: allows decorations to bleed across the boundary ── */}
       <div className="h-sections-3-4-wrapper">
         {/* ── SECTION 3: GLIMPSES ── */}
