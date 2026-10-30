@@ -361,26 +361,26 @@ export default function Services() {
 
   <div className="sv-s5__row sv-s5__row--three">
     <div className="sv-s5__item">
-      <img src="/images/rsvp.webp" alt="RSVP Management" className="sv-s5__item-icon" />
+      <img src="/images/sv-icon-rsvp.png" alt="RSVP Management" className="sv-s5__item-icon" />
       <span className="sv-s5__item-label">RSVP Management</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-guest-communication.jpg" alt="Guest Communication" className="sv-s5__item-icon" />
+      <img src="/images/sv-icon-guest-communication.png" alt="Guest Communication" className="sv-s5__item-icon" />
       <span className="sv-s5__item-label">Guest Communication</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-room-allocation.jpg" alt="Room Allocation" className="sv-s5__item-icon" />
+      <img src="/images/sv-icon-room-allocation.png" alt="Room Allocation" className="sv-s5__item-icon" />
       <span className="sv-s5__item-label">Room Allocation</span>
     </div>
   </div>
 
   <div className="sv-s5__row sv-s5__row--two">
     <div className="sv-s5__item">
-      <img src="/images/sv-hospitality.jpg" alt="Hospitality" className="sv-s5__item-icon" />
+      <img src="/images/sv-icon-hospitality.png" alt="Hospitality" className="sv-s5__item-icon" />
       <span className="sv-s5__item-label">Hospitality</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-travel-assistance.jpg" alt="Departure Assistance" className="sv-s5__item-icon" style={{ objectPosition: '40% 60%' }} />
+      <img src="/images/sv-icon-departure-assistance.png" alt="Departure Assistance" className="sv-s5__item-icon" />
       <span className="sv-s5__item-label">Departure Assistance</span>
     </div>
   </div>
