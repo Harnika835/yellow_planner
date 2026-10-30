@@ -592,7 +592,9 @@
   background: #FFEDD8;
   padding: 90px 80px 100px 80px;
   box-sizing: border-box;
-  overflow: hidden;
+  /* clip sideways only, so the top flowers can bleed up into section 3 */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .h-journey {

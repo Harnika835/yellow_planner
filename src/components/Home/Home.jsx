@@ -442,19 +442,22 @@ function JourneySection({ onBookConsultation }) {
   return (
     <>
       <div className="h-journey-container">
+        {/* Decorations sit on the full-width container (not the centred .h-journey)
+            so they line up with the section edge and the flower half in section 3 */}
+
+        {/* Top flower — continuation from section 3 bottom flower */}
+        <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
+
+        {/* Top right decorative */}
+        <div
+          className="h-journey__flower-right"
+          style={{
+            WebkitMaskImage: "url('/images/journey-flower-right.png')",
+            maskImage: "url('/images/journey-flower-right.png')",
+          }}
+        />
+
         <section className="h-journey">
-
-          {/* Top flower — continuation from section 3 bottom flower */}
-          <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
-
-          {/* Top right decorative */}
-          <div
-            className="h-journey__flower-right"
-            style={{
-              WebkitMaskImage: "url('/images/journey-flower-right.png')",
-              maskImage: "url('/images/journey-flower-right.png')",
-            }}
-          />
 
           {/* HOW IT WORKS label + heading */}
           <div className="h-journey__header">
