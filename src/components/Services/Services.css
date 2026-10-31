@@ -494,11 +494,27 @@
   justify-content: center;
   box-sizing: border-box;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.sv-s4::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 
 .sv-s4__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 1084px;
   display: flex;
   flex-direction: column;
@@ -726,6 +742,25 @@
   object-fit: cover;
 }
 
+/* Line icons — recoloured dark brown via mask so they read clearly on the peach circle */
+.sv-s5__item-icon--line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-s5__item-glyph {
+  width: 92px;
+  height: 92px;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
 .sv-s5__item-label {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
@@ -774,6 +809,29 @@
   padding: 60px 80px;
   box-sizing: border-box;
   gap: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sv-s7::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.sv-s7 > * {
+  position: relative;
+  z-index: 2;
 }
 
 .sv-s7__title {
@@ -1161,6 +1219,10 @@
     overflow: hidden !important;
   }
 
+  .sv-s4::before {
+    background-size: 220px 220px !important;
+  }
+
   .sv-s4__inner {
     width: 100% !important;
     overflow-x: auto !important;
@@ -1304,6 +1366,11 @@
     height: 82px !important;
   }
 
+  .sv-s5__item-glyph {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
   .sv-s5__item-label {
     font-size: 12px !important;
     white-space: normal !important;
@@ -1318,6 +1385,10 @@
   /* Section 7 - FAQ */
   .sv-s7 {
     padding: 40px 16px;
+  }
+
+  .sv-s7::before {
+    background-size: 220px 220px !important;
   }
 
   .sv-s7__title {

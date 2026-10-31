@@ -361,27 +361,31 @@ export default function Services() {
 
   <div className="sv-s5__row sv-s5__row--three">
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-rsvp.png" alt="RSVP Management" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">RSVP Management</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/decor%20and%20design.png')", maskImage: "url('/images/decor%20and%20design.png')" }} /></div>
+      <span className="sv-s5__item-label">Decor &amp; Design</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-guest-communication.png" alt="Guest Communication" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Guest Communication</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Entertainment.png')", maskImage: "url('/images/Entertainment.png')" }} /></div>
+      <span className="sv-s5__item-label">Entertainment</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-room-allocation.png" alt="Room Allocation" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Room Allocation</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Vendor%20Referrals.png')", maskImage: "url('/images/Vendor%20Referrals.png')" }} /></div>
+      <span className="sv-s5__item-label">Vendor Referrals</span>
     </div>
   </div>
 
-  <div className="sv-s5__row sv-s5__row--two">
+  <div className="sv-s5__row sv-s5__row--three">
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-hospitality.png" alt="Hospitality" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Hospitality</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Invitation%20%26%20Stationery%20Design.png')", maskImage: "url('/images/Invitation%20%26%20Stationery%20Design.png')" }} /></div>
+      <span className="sv-s5__item-label">Invitation &amp; Stationery Design</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-departure-assistance.png" alt="Departure Assistance" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Departure Assistance</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Bespoke%20Return%20Favours.png')", maskImage: "url('/images/Bespoke%20Return%20Favours.png')" }} /></div>
+      <span className="sv-s5__item-label">Bespoke Return Favours</span>
+    </div>
+    <div className="sv-s5__item">
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Management%20%26%20Co-ordination.png')", maskImage: "url('/images/Management%20%26%20Co-ordination.png')" }} /></div>
+      <span className="sv-s5__item-label">Management &amp; Co-ordination</span>
     </div>
   </div>
 
