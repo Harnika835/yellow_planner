@@ -241,6 +241,23 @@
   box-sizing: border-box;
   padding: 49px 0 37px 0;
   overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.h-stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
 }
 
 .h-stats__row {
@@ -340,6 +357,26 @@
   box-sizing: border-box;
   /* enough height for stagger */
   min-height: 605px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.h-glimpses::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.h-glimpses > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Decorative elements ── */
@@ -397,8 +434,9 @@
 .h-glimpses__flower-side-center {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  transform: translate(-50%, 50%);
+  /* sits fully inside the section — .h-glimpses has overflow: hidden, so straddling the edge clipped its lower half */
+  bottom: 18px;
+  transform: translateX(-50%);
   width: 47px;
   height: 42px;
   object-fit: contain;
@@ -569,6 +607,27 @@
   /* clip sideways only, so the top flowers can bleed up into section 3 */
   overflow-x: clip;
   overflow-y: visible;
+  isolation: isolate;
+}
+
+.h-journey-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+}
+
+.h-journey-container > * {
+  position: relative;
+  z-index: 2;
 }
 
 .h-journey {
@@ -1422,7 +1481,7 @@
   opacity: 0.85;
 }
 
-/* ── SECTION 6: CLIENTS LOVE ── */
+/* ── SECTION 6: CLIENTS LOVE & TESTIMONIALS ── */
 .h-clients {
   width: 100%;
   max-width: 100%;
@@ -1433,6 +1492,29 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.h-clients::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.h-clients > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Header ── */
@@ -2691,10 +2773,19 @@
     line-height: 1.2;
   }
 
+  /* Stats ticker */
+  .h-stats::before {
+    background-size: 220px 220px !important;
+  }
+
   /* Glimpses */
   .h-glimpses {
     padding: 16px 0 32px 0;
     min-height: 0 !important;
+  }
+
+  .h-glimpses::before {
+    background-size: 220px 220px !important;
   }
 
   .h-glimpses__title {
@@ -2758,6 +2849,10 @@
   /* Journey */
   .h-journey-container {
     padding: 60px 20px 70px 20px !important;
+  }
+
+  .h-journey-container::before {
+    background-size: 220px 220px !important;
   }
 
   .h-journey {
@@ -3037,6 +3132,10 @@
   /* Clients */
   .h-clients {
     padding: 50px 16px;
+  }
+
+  .h-clients::before {
+    background-size: 220px 220px !important;
   }
 
   .h-clients__heading {
