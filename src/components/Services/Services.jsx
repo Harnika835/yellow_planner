@@ -254,7 +254,9 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'wedding-planning' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('wedding-planning')}
           >
-            <img src="/images/sv-icon-wedding-planning.png" alt="Wedding Planning" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/weddingplanning-new.jpg" alt="Wedding Planning" className="sv-s2__card-photo" loading="lazy" />
+            </div>
             <h3 className="sv-s2__card-title">Wedding Planning</h3>
             <p className="sv-s2__card-desc">Turning your vision into a celebration that feels uniquely yours.</p>
           </div>
@@ -263,7 +265,9 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'decor-design' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('decor-design')}
           >
-            <img src="/images/sv-icon-decor-design.png" alt="Decor &amp; Design" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/decor%26design-new.jpg" alt="Decor &amp; Design" className="sv-s2__card-photo" loading="lazy" />
+            </div>
             <h3 className="sv-s2__card-title">Decor &amp; Design</h3>
             <p className="sv-s2__card-desc">Creating immersive experiences through thoughtful design and storytelling.</p>
           </div>
@@ -272,7 +276,9 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'event-management' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('event-management')}
           >
-            <img src="/images/sv-icon-event-management.png" alt="Event Management" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/eventmanagement-new.jpg" alt="Event Management" className="sv-s2__card-photo" loading="lazy" />
+            </div>
             <h3 className="sv-s2__card-title">Event Management</h3>
             <p className="sv-s2__card-desc">Ensuring every moment unfolds seamlessly.</p>
           </div>

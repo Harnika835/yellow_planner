@@ -135,27 +135,33 @@
 }
 
 /* ── Icon image — 182×182, sits at top with padding ── */
-.sv-s2__card-icon {
-  width: 182px;
-  height: 182px;
-  object-fit: contain;
-  margin-top: 6px;
+/* ── Card photo — full-width banner across the top of the card ── */
+.sv-s2__card-media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border-bottom: 1px solid rgba(249, 159, 33, 0.5);
-  border-radius: 0 0 8px 8px;
-  box-sizing: border-box;
-  opacity: 0.45;
+}
+
+.sv-s2__card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* idle cards sit slightly muted; the active / hovered card comes alive */
+  filter: saturate(0.7) brightness(1.04);
   transition:
-    opacity 0.5s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    filter 0.5s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sv-s2__card--active .sv-s2__card-icon,
-.sv-s2__card:hover .sv-s2__card-icon {
-  opacity: 1;
+.sv-s2__card--active .sv-s2__card-photo,
+.sv-s2__card:hover .sv-s2__card-photo {
+  filter: none;
 }
 
-/* gentle zoom on the illustration while hovering */
-.sv-s2__card:hover .sv-s2__card-icon {
+/* gentle zoom on the photo while hovering */
+.sv-s2__card:hover .sv-s2__card-photo {
   transform: scale(1.06);
 }
 
@@ -201,12 +207,12 @@
 /* respect users who turn off motion in their system settings */
 @media (prefers-reduced-motion: reduce) {
   .sv-s2__card,
-  .sv-s2__card-icon {
-    transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  .sv-s2__card-photo {
+    transition: background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
   }
 
   .sv-s2__card:hover,
-  .sv-s2__card:hover .sv-s2__card-icon {
+  .sv-s2__card:hover .sv-s2__card-photo {
     transform: none;
   }
 }
@@ -1155,18 +1161,17 @@
     color: #F99F21 !important;
   }
 
-  .sv-s2__card-icon {
-    width: 120px;
-    height: 120px;
+  .sv-s2__card-media {
+    aspect-ratio: 16 / 9;
   }
 
-  .sv-s2__card:hover .sv-s2__card-icon {
-    opacity: 0.45 !important;
+  .sv-s2__card:hover .sv-s2__card-photo {
+    filter: saturate(0.7) brightness(1.04) !important;
     transform: none !important;
   }
 
-  .sv-s2__card--active .sv-s2__card-icon {
-    opacity: 1 !important;
+  .sv-s2__card--active .sv-s2__card-photo {
+    filter: none !important;
   }
 
   .sv-s2__card-title {
