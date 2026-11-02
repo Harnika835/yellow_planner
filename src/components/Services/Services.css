@@ -271,48 +271,13 @@
   border-radius: 24px;
   border: 1px solid rgba(224, 143, 33, 0.16);
   box-shadow: 0 20px 60px rgba(77, 73, 69, 0.08);
-  padding: 44px 36px 36px 36px;
+  padding: 36px 36px 36px 36px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
   z-index: 1;
-}
-
-/* Header inside mood board */
-.sv-mb__header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.sv-mb__kicker {
-  font-family: 'Gilroy-SemiBold', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  color: #D47A22;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 6px;
-}
-
-.sv-mb__title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 40px;
-  font-weight: 700;
-  font-style: italic;
-  color: #2E2A26;
-  margin: 0;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
-.sv-mb__sub {
-  font-family: 'Gilroy-Regular', sans-serif;
-  font-size: 14px;
-  color: #8A7968;
-  margin: 8px 0 0 0;
-  letter-spacing: 0.02em;
 }
 
 /* Stage container holding collage + callouts */
@@ -1389,14 +1354,6 @@
     border-radius: 16px;
   }
 
-  .sv-mb__title {
-    font-size: 26px;
-  }
-
-  .sv-mb__sub {
-    font-size: 13px;
-  }
-
   .sv-mb__stage {
     display: none;
   }
@@ -1490,42 +1447,58 @@
     justify-content: center;
   }
 
-  /* Section 4 - Process */
+  /* Section 4 - Process — mirrors the About page "Our Process" mobile layout */
   .sv-s4 {
     height: auto !important;
     padding: 40px 16px !important;
+    background: #FFF6EB !important;
     overflow: hidden !important;
   }
 
   .sv-s4::before {
-    background-size: 220px 220px !important;
+    display: none !important;
   }
 
   .sv-s4__inner {
     width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-    padding-bottom: 4px !important;
-  }
-
-  .sv-s4__inner::-webkit-scrollbar {
-    display: none !important;
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
   }
 
   .sv-s4__title {
-    font-size: 28px;
-    line-height: 1.2;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    text-align: center !important;
+    margin: 0 auto 24px auto !important;
+  }
+
+  .sv-s4__flow-scroll {
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding: 4px 12px 16px 12px !important; /* leaves room for card shadow and padding */
+    box-sizing: border-box !important;
+  }
+
+  .sv-s4__flow-scroll::-webkit-scrollbar {
+    display: none !important;
   }
 
   .sv-s4__flow {
     position: relative !important;
     display: block !important;
-    align-self: flex-start !important; /* left-align so scroll starts on Discover, not centered/clipped */
     width: 546px !important; /* 460px (last step left) + 86px (card width) = 546px */
     height: 276px !important; /* 190px (low-row top) + 86px (card height) = 276px */
-    flex-shrink: 0 !important;
   }
 
   .sv-s4__connector {
@@ -1540,8 +1513,8 @@
 
   .sv-s4__step {
     position: absolute !important;
-    width: 86px !important;
-    height: 86px !important;
+    width: 86px !important; /* scaled to fit math */
+    height: 86px !important; /* scaled to fit math */
     border-radius: 12px !important;
     background: #FFF6EB !important;
     display: flex !important;
@@ -1591,7 +1564,6 @@
     line-height: 1.1 !important;
     color: #4D4945 !important;
     text-align: center !important;
-    white-space: normal !important;
   }
 
   .sv-s4__step--active {

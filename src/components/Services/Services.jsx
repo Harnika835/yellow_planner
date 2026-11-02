@@ -96,22 +96,23 @@ const CONNECTORS = [
    About Us page (86px cards, 115px column spacing, 180px vertical stagger)
    so the dashed paths meet the card edges exactly instead of being a
    non-uniformly stretched copy of the desktop zigzag. */
+// Mobile zigzag — same geometry as the About page "Our Process" (546×276, scrolls horizontally)
 const CONNECTORS_MOBILE = [
   {
-    path: 'M 43 86 L 43 150 C 43 216.27, 96.73 270, 163 270 L 230 270',
-    diamonds: [{ x: 37, y: 80, cx: 43, cy: 86 }, { x: 224, y: 264, cx: 230, cy: 270 }],
+    path: 'M 43 96 L 43 209 Q 43 233 67 233 L 115 233',
+    diamonds: [{ x: 37, y: 90, cx: 43, cy: 96 }, { x: 109, y: 227, cx: 115, cy: 233 }],
   },
   {
-    path: 'M 302 266 L 302 248 C 302 181.73, 355.73 128, 422 128 L 478 128',
-    diamonds: [{ x: 296, y: 260, cx: 302, cy: 266 }, { x: 472, y: 122, cx: 478, cy: 128 }],
+    path: 'M 158 190 L 158 77 Q 158 53 182 53 L 230 53',
+    diamonds: [{ x: 152, y: 184, cx: 158, cy: 190 }, { x: 224, y: 47, cx: 230, cy: 53 }],
   },
   {
-    path: 'M 521 128 L 577 128 C 643.27, 128, 697 181.73, 697 248 L 697 266',
-    diamonds: [{ x: 515, y: 122, cx: 521, cy: 128 }, { x: 691, y: 260, cx: 697, cy: 266 }],
+    path: 'M 316 53 L 364 53 Q 388 53 388 77 L 388 190',
+    diamonds: [{ x: 310, y: 47, cx: 316, cy: 53 }, { x: 382, y: 184, cx: 388, cy: 190 }],
   },
   {
-    path: 'M 740 270 L 807 270 C 873.27, 270, 927 216.27, 927 150 L 927 86',
-    diamonds: [{ x: 734, y: 264, cx: 740, cy: 270 }, { x: 921, y: 80, cx: 927, cy: 86 }],
+    path: 'M 431 233 L 479 233 Q 503 233 503 209 L 503 96',
+    diamonds: [{ x: 425, y: 227, cx: 431, cy: 233 }, { x: 497, y: 90, cx: 503, cy: 96 }],
   },
 ];
 
@@ -143,14 +144,14 @@ const SERVICES_DATA = {
         id: 'budget',
         title: 'Budget Planning',
         desc: 'Allocation, Real-time Tracking & Cost Optimisation',
-        image: '/images/sv-wp-budget.jpg',
+        image: '/images/budget-new.avif',
         pos: 'top-left'
       },
       {
         id: 'venue',
         title: 'Venue Shortlisting',
         desc: 'Curated Heritage Sites & Site Inspections',
-        image: '/images/sv-wp-venue.jpg',
+        image: '/images/venue-new.avif',
         pos: 'bottom-left'
       },
       {
@@ -164,7 +165,7 @@ const SERVICES_DATA = {
         id: 'timeline',
         title: 'Timeline Planning',
         desc: 'Milestone Schedules & Run-Sheets',
-        image: '/images/sv-wp-timeline.jpg',
+        image: '/images/time-new.avif',
         pos: 'top-right'
       },
       {
@@ -257,7 +258,7 @@ const SERVICES_DATA = {
         id: 'execution',
         title: 'On-Ground Execution',
         desc: 'Minute-by-Minute Live Show Control',
-        image: '/images/service-event-management-real.jpg',
+        image: '/images/execution.avif',
         pos: 'center'
       },
       {
@@ -395,7 +396,7 @@ export default function Services() {
             onClick={() => handleServiceChange('event-management')}
           >
             <div className="sv-s2__card-media">
-              <img src="/images/sv-card-event.jpg" alt="Event Management" className="sv-s2__card-photo" loading="lazy" decoding="async" />
+              <img src="/images/sv-card-management.jpg" alt="Event Management" className="sv-s2__card-photo" style={{ objectPosition: 'center 40%' }} loading="lazy" decoding="async" />
             </div>
             <h3 className="sv-s2__card-title">Event Management</h3>
             <p className="sv-s2__card-desc">Ensuring every moment unfolds seamlessly.</p>
@@ -404,15 +405,11 @@ export default function Services() {
       </section>
       {/* ── SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED (EDITORIAL MOOD BOARD) ── */}
       <section className={`sv-s3 ${radialInView ? 'sv-s3--in-view' : ''}`} ref={radialSectionRef}>
+        <h2 className="sv-s3__title">{SERVICES_DATA[activeService].title}</h2>
+        <p className="sv-s3__subtitle">What's Included</p>
+
         {/* Editorial Mood Board Frame matching Architectural Mood Board style */}
         <div className="sv-mb">
-          {/* Header */}
-          <div className="sv-mb__header">
-            <span className="sv-mb__kicker">WHAT'S INCLUDED</span>
-            <h2 className="sv-mb__title">{SERVICES_DATA[activeService].boardTitle}</h2>
-            <p className="sv-mb__sub">{SERVICES_DATA[activeService].boardSub}</p>
-          </div>
-
           {/* Desktop/Tablet Stage: Central 5-photo collage with dashed callout pointers */}
           <div className="sv-mb__stage">
             {/* The Central Collaged Images */}
@@ -519,6 +516,7 @@ export default function Services() {
         <div className="sv-s4__inner">
           <h2 className="sv-s4__title">How We Bring Celebrations to Life</h2>
 
+          <div className="sv-s4__flow-scroll">
           <div className="sv-s4__flow">
             <svg className="sv-s4__connector" viewBox={isMobile ? "0 0 546 276" : "0 0 1084 321"} width={isMobile ? "546" : "1084"} height={isMobile ? "276" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg">
               {(isMobile ? CONNECTORS_MOBILE : CONNECTORS).map((conn, idx) => {
@@ -559,6 +557,7 @@ export default function Services() {
                 <span className="sv-s4__step-label">{label}</span>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>
