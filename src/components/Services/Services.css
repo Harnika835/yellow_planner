@@ -268,29 +268,163 @@
   justify-content: center;
 }
 
-.sv-s3__radial-img {
-  width: 390px;
-  height: 390px;
-  object-fit: contain;
-  border-radius: 50%;
-  position: relative;
-  z-index: 1;
+/* Mood board backdrop — dotted cream board behind the polaroid and notes */
+.sv-s3__radial {
+  isolation: isolate;
 }
 
-.sv-s3__pill {
+.sv-s3__radial::before {
+  content: '';
   position: absolute;
-  background: #FFEDD8;
-  border-radius: 8px;
-  padding: 10px 16px;
+  inset: -28px -40px;
+  border-radius: 24px;
+  background:
+    radial-gradient(rgba(199, 128, 32, 0.14) 1px, transparent 1.4px) 0 0 / 18px 18px,
+    #FFFDF8;
+  box-shadow:
+    inset 0 0 0 1px rgba(199, 128, 32, 0.12),
+    0 20px 50px rgba(199, 128, 32, 0.08);
+  z-index: -1;
+}
+
+/* Centre image — taped polaroid */
+.sv-s3__polaroid {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 14px 14px 0;
+  background: #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgba(92, 58, 30, 0.16), 0 2px 6px rgba(92, 58, 30, 0.08);
+  transform: rotate(-2deg);
+}
+
+.sv-s3__polaroid::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  background: rgba(249, 159, 33, 0.32);
+  border-left: 2px dashed rgba(255, 255, 255, 0.55);
+  border-right: 2px dashed rgba(255, 255, 255, 0.55);
+  transform: rotate(-4deg);
+}
+
+.sv-s3__radial-img {
+  display: block;
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  background: #FFF6EB;
+}
+
+.sv-s3__polaroid-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  color: #5C3A1E;
+  text-align: center;
+  padding: 12px 0 16px;
+}
+
+/* Included items — pinned paper notes */
+.sv-s3__pill {
+  --r: 0deg;
+  --i: 0;
+  position: absolute;
+  background: #FFFFFF;
+  border-radius: 3px;
+  padding: 14px 18px 12px;
   box-sizing: border-box;
   font-family: 'Gilroy-SemiBold';
   font-size: 16px;
   font-weight: 600;
   line-height: 18px;
   letter-spacing: 0;
-  color: #F99F21;
+  color: #5C3A1E;
   white-space: nowrap;
-  z-index: 0;
+  z-index: 2;
+  cursor: default;
+  box-shadow: 0 8px 18px rgba(92, 58, 30, 0.12), 0 1px 3px rgba(92, 58, 30, 0.08);
+  transform: rotate(var(--r));
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+/* alternate paper tones so the board feels collected */
+.sv-s3__pill:nth-of-type(3n + 1) { background: #FFEDD8; }
+.sv-s3__pill:nth-of-type(3n + 2) { background: #FFFFFF; }
+.sv-s3__pill:nth-of-type(3n)     { background: #FCE6BF; }
+
+/* gold push-pin */
+.sv-s3__pill::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFD98A 0%, #F99F21 55%, #B26B12 100%);
+  box-shadow: 0 2px 3px rgba(92, 58, 30, 0.35);
+}
+
+.sv-s3__pill:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.06);
+  box-shadow: 0 16px 30px rgba(92, 58, 30, 0.18), 0 2px 5px rgba(92, 58, 30, 0.1);
+  z-index: 3;
+}
+
+.sv-s3--in-view .sv-s3__pill {
+  opacity: 1;
+  /* backwards fill: the keyframes only cover the entrance, so hover transforms still apply afterwards */
+  animation: svPinIn 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation-delay: calc(0.3s + var(--i) * 0.14s);
+}
+
+.sv-s3--in-view .sv-s3__polaroid {
+  animation: svPolaroidIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes svPinIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px) rotate(calc(var(--r) * 4)) scale(1.15);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+}
+
+@keyframes svPolaroidIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotate(-9deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-s3--in-view .sv-s3__pill,
+  .sv-s3--in-view .sv-s3__polaroid {
+    animation: none;
+  }
+  .sv-s3__pill {
+    transition: box-shadow 0.2s ease;
+  }
 }
 
 /* --- Wedding Planning Pills --- */
@@ -419,66 +553,6 @@
   background: #F99F21;
   border-color: #F99F21;
   color: #FFFFFF;
-}
-
-/* --- Desktop Radial Pills Scroll Animation --- */
-@media (min-width: 769px) {
-  .sv-s3__pill {
-    opacity: 0;
-  }
-
-  /* Initial states: translated to the center of the circle */
-  .sv-s3__pill--wp-budget {
-    transform: translate(200px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-timeline {
-    transform: translate(-200px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-vendor {
-    transform: translate(280px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--wp-venue {
-    transform: translate(190px, -100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-guest {
-    transform: translate(-200px, -100px) scale(0.3);
-  }
-
-  .sv-s3__pill--dd-theme {
-    transform: translate(220px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--dd-mood {
-    transform: translate(-170px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--dd-floral {
-    transform: translate(200px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--dd-stage {
-    transform: translate(-200px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--dd-venue {
-    transform: translate(170px, -100px) scale(0.3);
-  }
-
-  .sv-s3__pill--em-hospitality {
-    transform: translate(150px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--em-logistics {
-    transform: translate(-130px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--em-vendor {
-    transform: translate(220px, -100px) scale(0.3);
-  }
-  .sv-s3__pill--em-execution {
-    transform: translate(-220px, -100px) scale(0.3);
-  }
-
-  /* Active states: animate back to original positions */
-  .sv-s3--in-view .sv-s3__pill {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-    transition: transform 2.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease-out;
-  }
 }
 
 /* ══════════════════════
@@ -1139,11 +1213,39 @@
     height: auto !important;
   }
 
-  .sv-s3__radial-img {
-    width: 100px !important;
-    height: 100px !important;
+  .sv-s3__radial::before {
+    inset: -12px -10px;
+    border-radius: 16px;
+  }
+
+  .sv-s3__polaroid {
     grid-column: 2 !important;
     grid-row: 1 / span 3 !important;
+    padding: 6px 6px 0 !important;
+  }
+
+  .sv-s3__polaroid::before {
+    top: -7px;
+    width: 44px;
+    height: 14px;
+    margin-left: -22px;
+  }
+
+  .sv-s3__radial-img {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  .sv-s3__polaroid-caption {
+    font-size: 11px;
+    padding: 5px 0 7px;
+  }
+
+  .sv-s3__pill::before {
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
   }
 
   .sv-s3__pill {

@@ -130,6 +130,9 @@ const faqItems = [
   },
 ];
 
+// Resting tilt (deg) for each pinned note on the "What's Included" mood board
+const MOODBOARD_TILTS = [-4, 3, -2, 4, -3];
+
 const SERVICES_DATA = {
   'wedding-planning': {
     title: 'Wedding Planning',
@@ -281,14 +284,21 @@ export default function Services() {
   <p className="sv-s3__subtitle">What's Included</p>
 
   <div className="sv-s3__radial">
-    <img
-      src={SERVICES_DATA[activeService].image}
-      alt={SERVICES_DATA[activeService].title}
-      className="sv-s3__radial-img"
-    />
+    <figure className="sv-s3__polaroid">
+      <img
+        src={SERVICES_DATA[activeService].image}
+        alt={SERVICES_DATA[activeService].title}
+        className="sv-s3__radial-img"
+      />
+      <figcaption className="sv-s3__polaroid-caption">{SERVICES_DATA[activeService].title}</figcaption>
+    </figure>
 
     {SERVICES_DATA[activeService].pills.map((pill, idx) => (
-      <span key={idx} className={`sv-s3__pill ${pill.class}`}>
+      <span
+        key={idx}
+        className={`sv-s3__pill ${pill.class}`}
+        style={{ '--i': idx, '--r': `${MOODBOARD_TILTS[idx % MOODBOARD_TILTS.length]}deg` }}
+      >
         {pill.text}
       </span>
     ))}
