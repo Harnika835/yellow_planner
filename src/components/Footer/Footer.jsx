@@ -58,7 +58,7 @@ export default function Footer() {
           <div className="f-footer__badges">
             <div className="f-footer__badges-row2">
               <span className="f-footer__badge">4.9 <RoundedStar size={14} /> Google</span>
-              <span className="f-footer__badge">850+ Events</span>
+              <span className="f-footer__badge">1000+ Events</span>
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function Footer() {
       {/* ── BOTTOM BAR ── */}
       <div className="f-footer__bottom">
         <span className="f-footer__copy">
-          © 2025 Yellow Events. Made with 💛 in Hyderabad.
+          © 2014 Yellow Events. Made with 💛 in Hyderabad.
         </span>
         <div className="f-footer__legal">
           <Link to="/terms-and-conditions" className="f-footer__legal-link">Terms & Conditions</Link>

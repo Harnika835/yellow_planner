@@ -396,7 +396,7 @@ export default function Services() {
             onClick={() => handleServiceChange('event-management')}
           >
             <div className="sv-s2__card-media">
-              <img src="/images/sv-card-management.jpg" alt="Event Management" className="sv-s2__card-photo" style={{ objectPosition: 'center 40%' }} loading="lazy" decoding="async" />
+              <img src="/images/event-newupdated.jpeg" alt="Event Management" className="sv-s2__card-photo" loading="lazy" decoding="async" />
             </div>
             <h3 className="sv-s2__card-title">Event Management</h3>
             <p className="sv-s2__card-desc">Ensuring every moment unfolds seamlessly.</p>

@@ -244,11 +244,11 @@ export default function Careers() {
           </h2>
           <div className="cr-s4__images">
             <div className="cr-s4__imgwrap">
-              <img src="/images/cr-team-venue.png" alt="Venue walkthroughs" className="cr-s4__img" />
+              <img src="/images/cr-team-venue-new.jpg" alt="Venue walkthroughs" className="cr-s4__img" />
               <span className="cr-s4__badge">Venue walkthroughs</span>
             </div>
             <div className="cr-s4__imgwrap">
-              <img src="/images/cr-team-meetings.png" alt="Team Meetings" className="cr-s4__img" />
+              <img src="/images/cr-team-meetings-new.jpg" alt="Team Meetings" className="cr-s4__img" />
               <span className="cr-s4__badge">Team Meetings</span>
             </div>
             <div className="cr-s4__imgwrap">
@@ -256,7 +256,7 @@ export default function Careers() {
               <span className="cr-s4__badge">Decor setup</span>
             </div>
             <div className="cr-s4__imgwrap">
-              <img src="/images/cr-team-client.png" alt="Client Interactions" className="cr-s4__img" />
+              <img src="/images/cr-team-client-new.jpg" alt="Client Interactions" className="cr-s4__img" />
               <span className="cr-s4__badge">Client Interactions</span>
             </div>
             <div className="cr-s4__imgwrap">

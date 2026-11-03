@@ -790,7 +790,13 @@
   position: absolute;
   z-index: 1;
   cursor: default;
-  background: #FFF6EB;
+  /* each tile is frosted glass: translucent + gaussian blur of the pattern behind it,
+     so it blends into the background instead of looking like a solid patch */
+  background: rgba(255, 246, 235, 0.4);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(199, 128, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   padding: 16px;
 }
 
