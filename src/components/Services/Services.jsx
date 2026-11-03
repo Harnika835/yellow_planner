@@ -158,7 +158,7 @@ const SERVICES_DATA = {
         id: 'vendor',
         title: 'Vendor Coordination',
         desc: 'Artisans, Sound, Catering & On-Ground Sync',
-        image: '/images/sv-wp-vendor.jpg',
+        image: '/images/sv-wp-vendor-co.jpg',
         pos: 'center'
       },
       {
@@ -265,7 +265,7 @@ const SERVICES_DATA = {
         id: 'vendor-mgmt',
         title: 'Vendor Management',
         desc: 'Briefing, Sound Checks & Deliverables',
-        image: '/images/sv-wp-vendor.jpg',
+        image: '/images/sv-em-vendor.jpg',
         pos: 'top-right'
       },
       {
