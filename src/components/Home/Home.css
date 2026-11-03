@@ -76,6 +76,18 @@
   padding: 0;
 }
 
+/* Desktop: menu starts on the same left edge as the hero tagline
+   ("Crafting Moments to Memories" — .h-hero__bottom uses padding-left 299px).
+   Below ~1320px it wouldn't fit from there, so it stays right-aligned. */
+@media (min-width: 1320px) {
+  .h-navbar__links {
+    position: absolute;
+    left: 299px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
 .h-navbar__link {
   font-family: 'Gilroy-Regular';
   font-size: 24px;
@@ -102,7 +114,7 @@
 /* ── SLIDE INFO (bottom-right) ── */
 .h-hero__slide-info {
   position: absolute;
-  bottom: 90px;
+  bottom: 104px; /* PLAN YOUR EVENT sits directly beneath this panel (see .h-hero__cta below) */
   right: 107px;
   width: 312px;
   display: flex;
@@ -214,6 +226,17 @@
 
 .h-hero__cta:hover {
   opacity: 0.9;
+}
+
+/* Desktop: CTA moves to the right, directly under the slide-info panel
+   (Kiara & Sid / HYD / date + dots). Its right edge lines up with the panel's
+   (right: 107px — .h-hero__bottom spans the full hero width, so offsets match). */
+@media (min-width: 769px) {
+  .h-hero__cta {
+    position: absolute;
+    right: 107px;
+    bottom: 0;
+  }
 }
 
 /* ── SECTION 2: STATS BAR ── */

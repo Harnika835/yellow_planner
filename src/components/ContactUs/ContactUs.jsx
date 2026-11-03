@@ -24,13 +24,6 @@ export default function ContactUs() {
       {/* ── MAIN CONTENT AREA ── */}
       <div className="cu-wrapper">
 
-        {/* Decorative stars — sits BEHIND the card */}
-        <img
-          src="/images/cu-stars.png"
-          alt=""
-          className="cu-decor cu-decor--stars-left"
-        />
-
         {/* Decorative ring — sits BEHIND the card on the right */}
         <img
           src="/images/cu-ring-decor.png"

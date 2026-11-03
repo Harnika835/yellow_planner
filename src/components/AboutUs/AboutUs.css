@@ -849,9 +849,9 @@
   position: relative;
   z-index: 1;
   pointer-events: none;
-  padding: 40px 0 20px;
-  margin-top: -30px;
-  margin-bottom: -15px;
+  padding: 0;
+  margin-top: -90px; /* the artwork has empty space baked into its top and bottom */
+  margin-bottom: -70px;
 }
 
 .au-swans-art {
@@ -870,7 +870,7 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  min-height: 332px;
+  min-height: 0; /* was 332px — left empty space under the logos */
   background: #FFEEDA;
   box-sizing: border-box;
   overflow: hidden;
@@ -897,8 +897,8 @@
   position: relative;
   z-index: 1;
   width: 1232px;
-  padding-top: 54px;
-  padding-bottom: 54px;
+  padding-top: 34px;
+  padding-bottom: 24px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -988,7 +988,7 @@
 .au-s5__inner {
   width: 1232px;
   max-width: 100%;
-  padding: 54px 0;
+  padding: 24px 0 54px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -1924,8 +1924,8 @@
   }
 
   .au-swans-art-wrap {
-    padding: 20px 0 10px !important;
-    margin-top: -15px !important;
-    margin-bottom: -15px !important;
+    padding: 0 !important;
+    margin-top: -40px !important;
+    margin-bottom: -35px !important;
   }
 }

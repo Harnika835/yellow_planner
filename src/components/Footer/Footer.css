@@ -204,6 +204,15 @@
   letter-spacing: 0.01em;
 }
 
+/* vector heart in place of the emoji — inherits the text size, gold fill */
+.f-footer__heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: #FFC24B;
+}
+
 .f-footer__legal {
   display: flex;
   align-items: center;

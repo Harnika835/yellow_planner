@@ -70,18 +70,6 @@
   pointer-events: none;
 }
 
-.cu-decor--stars-left {
-  position: absolute;
-  top: 180px;
-  left: 105px;
-  width: 65px;
-  height: 71px;
-  object-fit: contain;
-  transform: rotate(-10.4deg);
-  opacity: 0.9;
-  z-index: 0;
-  pointer-events: none;
-}
 
 .cu-decor--ring {
   position: absolute;
@@ -431,13 +419,6 @@
     display: none !important;
   }
 
-  .cu-decor--stars-left {
-    top: 60px;
-    left: -12px;
-    width: 48px;
-    height: 53px;
-    z-index: 0;
-  }
 
   .cu-subtitle {
     font-size: 12px;
