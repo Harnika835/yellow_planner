@@ -11,14 +11,35 @@
    ══════════════════════════════════════ */
 .p-s1 {
   width: 100%;
-  min-height: 866px;
+  min-height: auto;
   background: #FFEDD8;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 62px 185px 60px 185px;
+  padding: 32px 185px 60px 185px;
   box-sizing: border-box;
   gap: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.p-s1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.p-s1 > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Hero text block ── */
@@ -28,19 +49,19 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 /* OUR WORK label */
 .p-s1__label {
   font-family: 'Gilroy-Regular';
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 100%;
   letter-spacing: 0.12em;
   color: #E08F21;
   text-align: center;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   display: block;
 }
 
@@ -54,7 +75,7 @@
   letter-spacing: 0;
   color: #E08F21;
   text-align: center;
-  margin: 0 0 16px 0;
+  margin: 0 0 8px 0;
   width: 680px;
 }
 
@@ -63,7 +84,7 @@
   font-family: 'Gilroy-Regular';
   font-size: 20px;
   font-weight: 400;
-  line-height: 100%;
+  line-height: 1.35;
   letter-spacing: 0;
   color: #E08F21;
   text-align: center;
@@ -78,16 +99,19 @@
   align-items: center;
   gap: 36px;
   width: 834px;
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 /* Tab button */
+/* Glassmorphic tab: frosted translucent fill, light edge, top highlight, soft shadow */
 .p-s1__tab {
   width: 254px;
   height: 49px;
-  background: #FFF6EB;
-  border: none;
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
   padding: 10px 16px;
   box-sizing: border-box;
   display: flex;
@@ -96,12 +120,24 @@
   justify-content: center;
   gap: 24px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease;
+  box-shadow:
+    0 8px 24px rgba(150, 100, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-/* Active tab */
+.p-s1__tab:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  box-shadow:
+    0 12px 30px rgba(150, 100, 40, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Active tab — slightly more opaque glass with a gold edge */
 .p-s1__tab--active {
-  background: #FFF6EB;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 237, 216, 0.55));
+  border-color: rgba(224, 143, 33, 0.45);
 }
 
 /* Tab label */
@@ -114,11 +150,19 @@
 }
 
 /* Tab icon */
+/* Icon images used as a stencil and filled with one soft taupe accent */
 .p-s1__tab-icon {
-  width: 24px;
-  height: 29px;
-  object-fit: contain;
+  display: block;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 /* ── Recent Projects header row ── */
@@ -128,7 +172,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 /* Recent Projects title */
@@ -291,6 +335,11 @@
   display: flex;
   flex-direction: column;
   gap: 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.p-s2__card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .p-s2__card-img {
@@ -299,6 +348,18 @@
   object-fit: cover;
   border-radius: 16px 16px 0 0;
   display: block;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-radius 0.35s ease;
+}
+
+.p-s2__card:hover .p-s2__card-img,
+.p-s2__card-img:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+  border-radius: 16px;
+  z-index: 5;
 }
 
 .p-s2__card-body {
@@ -362,6 +423,29 @@
   padding: 40px 0 60px 0;
   gap: 16px;
   box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.p-s3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.p-s3 > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── CTA Banner ── */
@@ -466,34 +550,53 @@
 /* ── Stats strip ── */
 .p-s3__stats {
   width: 819px;
-  height: 49px;
-  background: #F8F6F1;
-  border-radius: 12px;
-  padding: 10px 32px;
+  background: #000000;
+  border: 1px solid rgba(255, 181, 71, 0.45);
+  border-radius: 8px;
+  padding: 16px 32px;
+  box-shadow: 0 12px 30px rgba(224, 143, 33, 0.18);
   box-sizing: border-box;
   display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  mix-blend-mode: plus-darker;
+  justify-content: space-evenly;
+  gap: 24px;
 }
 
-.p-s3__stats-text {
+.p-s3__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.p-s3__stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 100%;
+  color: #FFB547;
+  text-shadow: 0 0 18px rgba(255, 181, 71, 0.45);
+}
+
+.p-s3__stat-label {
   font-family: 'Gilroy-SemiBold';
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 100%;
-  letter-spacing: 0.24em;
-  color: #F99F21;
-  text-align: center;
-  white-space: nowrap;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
 
 .p-s3__stats-sep {
-  font-family: 'Gilroy-SemiBold';
-  font-size: 20px;
-  font-weight: 400;
-  color: #F99F21;
+  width: 1px;
+  height: 46px;
+  background: rgba(255, 181, 71, 0.7);
+  flex-shrink: 0;
 }
 
 /* ── Dropdown Menu container & items ── */
@@ -547,10 +650,17 @@
 }
 
 .p-s1__dropdown-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
+  display: block;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 /* ── Mobile Responsive Overrides ── */
@@ -566,7 +676,7 @@
   }
 
   .p-s1__label {
-    font-size: 12px !important;
+    font-size: 18px !important;
   }
 
   .p-s1__title {
@@ -602,8 +712,8 @@
   }
 
   .p-s1__tab-icon {
-    width: 15px;
-    height: 18.39px;
+    width: 22px;
+    height: 22px;
   }
 
   .p-s1__tab-wrapper {
@@ -706,6 +816,10 @@
     padding: 40px 16px;
   }
 
+  .p-s3::before {
+    background-size: 220px 220px !important;
+  }
+
   .p-s3__banner {
     width: 100% !important;
     flex-direction: column !important;
@@ -749,19 +863,21 @@
 
   .p-s3__stats {
     width: 100% !important;
-    flex-direction: column !important;
-    padding: 12px 16px !important;
-    height: auto !important;
-    gap: 2px !important;
+    padding: 12px 12px !important;
+    gap: 8px !important;
   }
 
-  .p-s3__stats-text {
-    font-size: 16px !important;
-    letter-spacing: 0.24em !important;
-    white-space: normal !important;
+  .p-s3__stat-value {
+    font-size: 34px !important;
+  }
+
+  .p-s3__stat-label {
+    font-size: 10px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 140% !important;
   }
 
   .p-s3__stats-sep {
-    display: none !important;
+    height: 32px !important;
   }
 }

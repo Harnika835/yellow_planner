@@ -126,25 +126,43 @@
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.45s ease,
+    border-color 0.45s ease;
 }
 
 /* ── Icon image — 182×182, sits at top with padding ── */
-.sv-s2__card-icon {
-  width: 182px;
-  height: 182px;
-  object-fit: contain;
-  margin-top: 6px;
+/* ── Card photo — full-width banner across the top of the card ── */
+.sv-s2__card-media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
   border-bottom: 1px solid rgba(249, 159, 33, 0.5);
-  border-radius: 0 0 8px 8px;
-  box-sizing: border-box;
-  opacity: 0.45;
-  transition: opacity 0.25s ease;
 }
 
-.sv-s2__card--active .sv-s2__card-icon,
-.sv-s2__card:hover .sv-s2__card-icon {
-  opacity: 1;
+.sv-s2__card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* idle cards sit slightly muted; the active / hovered card comes alive */
+  filter: saturate(0.7) brightness(1.04);
+  transition:
+    filter 0.5s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sv-s2__card--active .sv-s2__card-photo,
+.sv-s2__card:hover .sv-s2__card-photo {
+  filter: none;
+}
+
+/* gentle zoom on the photo while hovering */
+.sv-s2__card:hover .sv-s2__card-photo {
+  transform: scale(1.06);
 }
 
 /* ── Card title — default grey-ish text ── */
@@ -157,7 +175,7 @@
   color: #4D4945;
   text-align: center;
   margin: 20px 20px 8px 20px;
-  transition: color 0.25s ease;
+  transition: color 0.45s ease;
 }
 
 /* ── Card description ── */
@@ -170,7 +188,7 @@
   color: #8F9496;
   text-align: center;
   margin: 0 20px 28px 20px;
-  transition: color 0.25s ease;
+  transition: color 0.45s ease;
 }
 
 /* ── ACTIVE / HOVER state — matches "Wedding Planning" card style ── */
@@ -178,6 +196,25 @@
 .sv-s2__card:hover {
   background: #FFEDD8;
   border-color: #FFEDD8;
+}
+
+/* lift the hovered card on a soft warm shadow */
+.sv-s2__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(199, 128, 32, 0.18);
+}
+
+/* respect users who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .sv-s2__card,
+  .sv-s2__card-photo {
+    transition: background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+  }
+
+  .sv-s2__card:hover,
+  .sv-s2__card:hover .sv-s2__card-photo {
+    transform: none;
+  }
 }
 
 .sv-s2__card--active .sv-s2__card-title,
@@ -226,118 +263,398 @@
   margin: 0 0 24px 0;
 }
 
-/* ── Radial layout — center image + 5 floating pills ── */
-.sv-s3__radial {
-  position: relative;
-  width: 780px;
-  max-width: 100%;
-  height: 390px;
+/* ── Editorial Mood Board Canvas matching Screenshot 1 ── */
+.sv-mb {
+  width: 100%;
+  max-width: 1160px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(224, 143, 33, 0.16);
+  box-shadow: 0 20px 60px rgba(77, 73, 69, 0.08);
+  padding: 36px 36px 36px 36px;
+  box-sizing: border-box;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-}
-
-.sv-s3__radial-img {
-  width: 390px;
-  height: 390px;
-  object-fit: contain;
-  border-radius: 50%;
   position: relative;
   z-index: 1;
 }
 
-.sv-s3__pill {
+/* Stage container holding collage + callouts */
+.sv-mb__stage {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  height: 560px;
+  margin: 0 auto;
+}
+
+/* ── Central Image Collage (Unified coordinate system with stage) ── */
+.sv-mb__collage {
   position: absolute;
-  background: #FFEDD8;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sv-mb__photo-card {
+  position: absolute;
   border-radius: 8px;
-  padding: 10px 16px;
-  box-sizing: border-box;
-  font-family: 'Gilroy-SemiBold';
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 18px;
-  letter-spacing: 0;
+  overflow: hidden;
+  background: #FFFBF7;
+  box-shadow: 0 8px 24px rgba(45, 33, 20, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.sv-mb__photo-card:hover,
+.sv-mb__photo-card--hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(224, 143, 33, 0.25);
+  border-color: #E08F21;
+  z-index: 10 !important;
+}
+
+.sv-mb__photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subtle corner badge on photo */
+.sv-mb__photo-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+  background: rgba(46, 42, 38, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sv-mb__photo-num {
+  font-family: 'Gilroy-SemiBold', sans-serif;
+  font-size: 10px;
   color: #F99F21;
+}
+
+.sv-mb__photo-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 600;
+  color: #FFFFFF;
   white-space: nowrap;
-  z-index: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* --- Wedding Planning Pills --- */
-.sv-s3__pill--wp-budget {
-  top: 64px;
-  left: 70px;
+/* ── Exact Collage Card Positioning with Center Card locked to 50% ── */
+.sv-mb__photo-card--top-left {
+  left: 205px;
+  top: 40px;
+  width: 185px;
+  height: 250px;
+  z-index: 2;
 }
 
-.sv-s3__pill--wp-timeline {
-  top: 64px;
-  right: 70px;
+.sv-mb__photo-card--bottom-left {
+  left: 215px;
+  top: 310px;
+  width: 215px;
+  height: 180px;
+  z-index: 3;
 }
 
-.sv-s3__pill--wp-vendor {
-  top: 165px;
-  left: 22px;
+.sv-mb__photo-card--center {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 92px;
+  width: 245px;
+  height: 350px;
+  z-index: 4;
 }
 
-.sv-s3__pill--wp-venue {
-  bottom: 64px;
-  left: 80px;
-  z-index: 0;
+.sv-mb__photo-card--center:hover,
+.sv-mb__photo-card--center.sv-mb__photo-card--hover {
+  transform: translateX(-50%) translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(224, 143, 33, 0.25);
+  border-color: #E08F21;
+  z-index: 10 !important;
 }
 
-.sv-s3__pill--wp-guest {
-  bottom: 64px;
-  right: 70px;
-  z-index: 0;
+.sv-mb__photo-card--top-right {
+  right: 205px;
+  top: 45px;
+  width: 195px;
+  height: 215px;
+  z-index: 2;
 }
 
-/* --- Decor & Design Pills --- */
-.sv-s3__pill--dd-theme {
-  top: 64px;
-  left: 50px;
+.sv-mb__photo-card--bottom-right {
+  right: 215px;
+  top: 280px;
+  width: 220px;
+  height: 220px;
+  z-index: 3;
 }
 
-.sv-s3__pill--dd-mood {
-  top: 64px;
-  right: 100px;
+/* ── Callout Labels with Dashed Pointers matching Screenshot 1 ── */
+.sv-mb__callout {
+  position: absolute;
+  display: flex;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  cursor: pointer;
+  z-index: 6;
 }
 
-.sv-s3__pill--dd-floral {
-  top: 165px;
-  left: 72px;
+.sv-mb__callout--active .sv-mb__callout-title {
+  color: #D47A22;
 }
 
-.sv-s3__pill--dd-stage {
-  top: 165px;
-  right: 72px;
+.sv-mb__callout--active .sv-mb__pointer-dash {
+  border-color: #D47A22;
 }
 
-.sv-s3__pill--dd-venue {
-  bottom: 64px;
-  left: 100px;
-  z-index: 0;
+.sv-mb__callout--active .sv-mb__pointer-dash--vert {
+  border-left-color: #D47A22;
 }
 
-/* --- Event Management Pills (User Custom Positioned) --- */
-.sv-s3__pill--em-hospitality {
-  top: 64px;
-  left: 120px;
+.sv-mb__callout--active .sv-mb__pointer-dot {
+  background: #D47A22;
+  transform: scale(1.3);
 }
 
-.sv-s3__pill--em-logistics {
-  top: 64px;
-  right: 140px;
+.sv-mb__callout--active .sv-mb__pointer-arrow-svg {
+  color: #D47A22;
+  transform: scale(1.2);
 }
 
-.sv-s3__pill--em-vendor {
-  bottom: 64px;
-  left: 50px;
-  z-index: 0;
+.sv-mb__callout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.sv-s3__pill--em-execution {
-  bottom: 64px;
-  right: 50px;
-  z-index: 0;
+.sv-mb__callout-title {
+  font-family: 'Gilroy-SemiBold', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2E2A26;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  transition: color 0.2s ease;
+}
+
+.sv-mb__callout-desc {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-size: 11px;
+  color: #7A6B5D;
+  line-height: 1.3;
+}
+
+.sv-mb__pointer-line {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sv-mb__pointer-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4D4945;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sv-mb__pointer-dash {
+  height: 0;
+  border-top: 1.5px dashed #685E55;
+  flex-grow: 1;
+  transition: border-color 0.2s ease;
+}
+
+.sv-mb__pointer-dash--vert {
+  width: 0 !important;
+  height: 34px !important;
+  border-top: none !important;
+  border-left: 1.5px dashed #685E55;
+  flex-grow: 0 !important;
+  transition: border-left-color 0.2s ease;
+}
+
+.sv-mb__pointer-arrow-svg {
+  display: block;
+  flex-shrink: 0;
+  color: #685E55;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* ── Center Callout: Perfectly Locked to 50% Center Axis ── */
+.sv-mb__callout--center {
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sv-mb__callout--center .sv-mb__callout-content {
+  align-items: center;
+  text-align: center;
+}
+
+.sv-mb__callout--center .sv-mb__pointer-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 14px;
+  margin-top: 6px;
+}
+
+/* ── Top-Left Callout ── */
+.sv-mb__callout--top-left {
+  top: 70px;
+  left: 0;
+  width: 195px;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.sv-mb__callout--top-left .sv-mb__pointer-line {
+  width: 85px;
+  margin-top: 6px;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Bottom-Left Callout ── */
+.sv-mb__callout--bottom-left {
+  top: 350px;
+  left: 0;
+  width: 205px;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.sv-mb__callout--bottom-left .sv-mb__pointer-line {
+  width: 75px;
+  margin-top: 6px;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Top-Right Callout ── */
+.sv-mb__callout--top-right {
+  top: 75px;
+  right: 0;
+  width: 195px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.sv-mb__callout--top-right .sv-mb__pointer-line {
+  width: 85px;
+  margin-top: 6px;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Bottom-Right Callout ── */
+.sv-mb__callout--bottom-right {
+  top: 340px;
+  right: 0;
+  width: 205px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.sv-mb__callout--bottom-right .sv-mb__pointer-line {
+  width: 75px;
+  margin-top: 6px;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Palette & Material Swatches at bottom matching Screenshot 1 ── */
+.sv-mb__palette-wrap {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(224, 143, 33, 0.12);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sv-mb__palette-label {
+  font-family: 'Gilroy-SemiBold', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8A7968;
+}
+
+.sv-mb__palette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sv-mb__swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.sv-mb__swatch:hover {
+  transform: translateY(-2px);
+}
+
+.sv-mb__swatch-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sv-mb__swatch-name {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-size: 10px;
+  color: #7A6B5D;
+  letter-spacing: 0.02em;
+}
+
+.sv-mb__mobile-cards {
+  display: none;
 }
 
 /* ── CTA actions row ── */
@@ -390,66 +707,6 @@
   color: #FFFFFF;
 }
 
-/* --- Desktop Radial Pills Scroll Animation --- */
-@media (min-width: 769px) {
-  .sv-s3__pill {
-    opacity: 0;
-  }
-
-  /* Initial states: translated to the center of the circle */
-  .sv-s3__pill--wp-budget {
-    transform: translate(200px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-timeline {
-    transform: translate(-200px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-vendor {
-    transform: translate(280px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--wp-venue {
-    transform: translate(190px, -100px) scale(0.3);
-  }
-  .sv-s3__pill--wp-guest {
-    transform: translate(-200px, -100px) scale(0.3);
-  }
-
-  .sv-s3__pill--dd-theme {
-    transform: translate(220px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--dd-mood {
-    transform: translate(-170px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--dd-floral {
-    transform: translate(200px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--dd-stage {
-    transform: translate(-200px, 10px) scale(0.3);
-  }
-  .sv-s3__pill--dd-venue {
-    transform: translate(170px, -100px) scale(0.3);
-  }
-
-  .sv-s3__pill--em-hospitality {
-    transform: translate(150px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--em-logistics {
-    transform: translate(-130px, 100px) scale(0.3);
-  }
-  .sv-s3__pill--em-vendor {
-    transform: translate(220px, -100px) scale(0.3);
-  }
-  .sv-s3__pill--em-execution {
-    transform: translate(-220px, -100px) scale(0.3);
-  }
-
-  /* Active states: animate back to original positions */
-  .sv-s3--in-view .sv-s3__pill {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-    transition: transform 2.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease-out;
-  }
-}
-
 /* ══════════════════════
    SECTION 4 — HOW WE BRING CELEBRATIONS TO LIFE
    ══════════════════════ */
@@ -463,11 +720,27 @@
   justify-content: center;
   box-sizing: border-box;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.sv-s4::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 
 .sv-s4__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 1084px;
   display: flex;
   flex-direction: column;
@@ -517,7 +790,13 @@
   position: absolute;
   z-index: 1;
   cursor: default;
-  background: #FFF6EB;
+  /* each tile is frosted glass: translucent + gaussian blur of the pattern behind it,
+     so it blends into the background instead of looking like a solid patch */
+  background: rgba(255, 246, 235, 0.4);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(199, 128, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   padding: 16px;
 }
 
@@ -695,6 +974,25 @@
   object-fit: cover;
 }
 
+/* Line icons — recoloured dark brown via mask so they read clearly on the peach circle */
+.sv-s5__item-icon--line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-s5__item-glyph {
+  width: 92px;
+  height: 92px;
+  background-color: #5C3A1E;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
 .sv-s5__item-label {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
@@ -743,6 +1041,29 @@
   padding: 60px 80px;
   box-sizing: border-box;
   gap: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sv-s7::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.sv-s7 > * {
+  position: relative;
+  z-index: 2;
 }
 
 .sv-s7__title {
@@ -882,9 +1203,32 @@
   background: #1a1a1a;
 }
 
-/* ── Recent Glimpses override — force white over body's #FAF4EC ── */
+/* ── Recent Glimpses in Services page — floral relief pattern background ── */
 .services-page .pw-s3 {
   background: #FFFFFF;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.services-page .pw-s3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-size: 360px 360px;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.services-page .pw-s3 > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Mobile Responsive Overrides ── */
@@ -940,6 +1284,12 @@
   .sv-s2__card:hover {
     background: #FFFFFF !important;
     border-color: #D5D1CA !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .sv-s2__card--active {
+    transform: none !important;
   }
 
   .sv-s2__card:hover .sv-s2__card-title {
@@ -963,17 +1313,17 @@
     color: #F99F21 !important;
   }
 
-  .sv-s2__card-icon {
-    width: 120px;
-    height: 120px;
+  .sv-s2__card-media {
+    aspect-ratio: 16 / 9;
   }
 
-  .sv-s2__card:hover .sv-s2__card-icon {
-    opacity: 0.45 !important;
+  .sv-s2__card:hover .sv-s2__card-photo {
+    filter: saturate(0.7) brightness(1.04) !important;
+    transform: none !important;
   }
 
-  .sv-s2__card--active .sv-s2__card-icon {
-    opacity: 1 !important;
+  .sv-s2__card--active .sv-s2__card-photo {
+    filter: none !important;
   }
 
   .sv-s2__card-title {
@@ -1004,82 +1354,92 @@
     margin-bottom: 20px;
   }
 
-  /* Radial "what's included" layout — same flanking-pill arrangement as
-     desktop (image centered, pills in a left/right column around it),
-     rebuilt with CSS grid instead of absolute pixel offsets so it scales
-     cleanly and updates instantly whichever service card is selected. */
-  .sv-s3__radial {
-    display: grid !important;
-    grid-template-columns: 1fr auto 1fr !important;
-    grid-template-rows: repeat(3, auto) !important;
-    align-items: center !important;
-    justify-items: center !important;
-    column-gap: 4px !important;
-    row-gap: 10px !important;
-    width: 100% !important;
-    height: auto !important;
+  /* Mood board mobile layout */
+  .sv-mb {
+    padding: 28px 16px 24px;
+    border-radius: 16px;
   }
 
-  .sv-s3__radial-img {
-    width: 100px !important;
-    height: 100px !important;
-    grid-column: 2 !important;
-    grid-row: 1 / span 3 !important;
+  .sv-mb__stage {
+    display: none;
   }
 
-  .sv-s3__pill {
-    position: static !important;
-    width: auto !important;
-    max-width: none !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    font-size: 10px !important;
-    line-height: 1.25 !important;
-    padding: 5px 7px !important;
+  .sv-mb__mobile-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin-top: 16px;
   }
 
-  /* Left-column pills pull right (toward the image) and right-column pills
-     pull left, so they slide in and tuck partly under the circle image
-     (the image's z-index already sits above the pills — see .sv-s3__radial-img). */
-  .sv-s3__pill--wp-budget,
-  .sv-s3__pill--wp-vendor,
-  .sv-s3__pill--wp-venue,
-  .sv-s3__pill--dd-theme,
-  .sv-s3__pill--dd-floral,
-  .sv-s3__pill--dd-venue,
-  .sv-s3__pill--em-hospitality,
-  .sv-s3__pill--em-vendor {
-    margin-right: -18px;
+  .sv-mb__mobile-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(224, 143, 33, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(45, 33, 20, 0.08);
   }
 
-  .sv-s3__pill--wp-timeline,
-  .sv-s3__pill--wp-guest,
-  .sv-s3__pill--dd-mood,
-  .sv-s3__pill--dd-stage,
-  .sv-s3__pill--em-logistics,
-  .sv-s3__pill--em-execution {
-    margin-left: -18px;
+  .sv-mb__mobile-card-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
   }
 
-  /* Wedding Planning: budget/timeline top, vendor mid-left, venue/guest bottom */
-  .sv-s3__pill--wp-budget   { grid-column: 1; grid-row: 1; justify-self: end; }
-  .sv-s3__pill--wp-timeline { grid-column: 3; grid-row: 1; justify-self: start; }
-  .sv-s3__pill--wp-vendor   { grid-column: 1; grid-row: 2; justify-self: end; }
-  .sv-s3__pill--wp-venue    { grid-column: 1; grid-row: 3; justify-self: end; }
-  .sv-s3__pill--wp-guest    { grid-column: 3; grid-row: 3; justify-self: start; }
+  .sv-mb__mobile-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
-  /* Decor & Design: theme/mood top, floral/stage mid, venue bottom-left */
-  .sv-s3__pill--dd-theme  { grid-column: 1; grid-row: 1; justify-self: end; }
-  .sv-s3__pill--dd-mood   { grid-column: 3; grid-row: 1; justify-self: start; }
-  .sv-s3__pill--dd-floral { grid-column: 1; grid-row: 2; justify-self: end; }
-  .sv-s3__pill--dd-stage  { grid-column: 3; grid-row: 2; justify-self: start; }
-  .sv-s3__pill--dd-venue  { grid-column: 1; grid-row: 3; justify-self: end; }
+  .sv-mb__mobile-card-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(46, 42, 38, 0.85);
+    color: #F99F21;
+    font-size: 11px;
+    font-family: 'Gilroy-SemiBold', sans-serif;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
 
-  /* Event Management: hospitality/logistics top, vendor/execution bottom */
-  .sv-s3__pill--em-hospitality { grid-column: 1; grid-row: 1; justify-self: end; }
-  .sv-s3__pill--em-logistics   { grid-column: 3; grid-row: 1; justify-self: start; }
-  .sv-s3__pill--em-vendor      { grid-column: 1; grid-row: 3; justify-self: end; }
-  .sv-s3__pill--em-execution   { grid-column: 3; grid-row: 3; justify-self: start; }
+  .sv-mb__mobile-card-body {
+    padding: 14px 16px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sv-mb__mobile-callout-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .sv-mb__mobile-card-title {
+    font-family: 'Gilroy-SemiBold', sans-serif;
+    font-size: 15px;
+    color: #2E2A26;
+    margin: 0 0 4px 0;
+  }
+
+  .sv-mb__mobile-card-desc {
+    font-family: 'Gilroy-Regular', sans-serif;
+    font-size: 12px;
+    color: #7A6B5D;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .sv-mb__palette {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
   .sv-s3__actions {
     flex-direction: column;
@@ -1093,38 +1453,58 @@
     justify-content: center;
   }
 
-  /* Section 4 - Process */
+  /* Section 4 - Process — mirrors the About page "Our Process" mobile layout */
   .sv-s4 {
     height: auto !important;
     padding: 40px 16px !important;
+    background: #FFF6EB !important;
     overflow: hidden !important;
+  }
+
+  .sv-s4::before {
+    display: none !important;
   }
 
   .sv-s4__inner {
     width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-    padding-bottom: 4px !important;
-  }
-
-  .sv-s4__inner::-webkit-scrollbar {
-    display: none !important;
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
   }
 
   .sv-s4__title {
-    font-size: 28px;
-    line-height: 1.2;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    font-style: italic !important;
+    line-height: 100% !important;
+    color: #FCA83C !important;
+    text-align: center !important;
+    margin: 0 auto 24px auto !important;
+  }
+
+  .sv-s4__flow-scroll {
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding: 4px 12px 16px 12px !important; /* leaves room for card shadow and padding */
+    box-sizing: border-box !important;
+  }
+
+  .sv-s4__flow-scroll::-webkit-scrollbar {
+    display: none !important;
   }
 
   .sv-s4__flow {
     position: relative !important;
     display: block !important;
-    align-self: flex-start !important; /* left-align so scroll starts on Discover, not centered/clipped */
     width: 546px !important; /* 460px (last step left) + 86px (card width) = 546px */
     height: 276px !important; /* 190px (low-row top) + 86px (card height) = 276px */
-    flex-shrink: 0 !important;
   }
 
   .sv-s4__connector {
@@ -1139,8 +1519,8 @@
 
   .sv-s4__step {
     position: absolute !important;
-    width: 86px !important;
-    height: 86px !important;
+    width: 86px !important; /* scaled to fit math */
+    height: 86px !important; /* scaled to fit math */
     border-radius: 12px !important;
     background: #FFF6EB !important;
     display: flex !important;
@@ -1190,7 +1570,6 @@
     line-height: 1.1 !important;
     color: #4D4945 !important;
     text-align: center !important;
-    white-space: normal !important;
   }
 
   .sv-s4__step--active {
@@ -1243,6 +1622,11 @@
     height: 82px !important;
   }
 
+  .sv-s5__item-glyph {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
   .sv-s5__item-label {
     font-size: 12px !important;
     white-space: normal !important;
@@ -1257,6 +1641,10 @@
   /* Section 7 - FAQ */
   .sv-s7 {
     padding: 40px 16px;
+  }
+
+  .sv-s7::before {
+    background-size: 220px 220px !important;
   }
 
   .sv-s7__title {
@@ -1301,5 +1689,9 @@
     padding: 6px 12px !important;
     font-size: 14px !important;
     margin-top: 0 !important;
+  }
+
+  .services-page .pw-s3::before {
+    background-size: 220px 220px !important;
   }
 }

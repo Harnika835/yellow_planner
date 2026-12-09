@@ -96,22 +96,23 @@ const CONNECTORS = [
    About Us page (86px cards, 115px column spacing, 180px vertical stagger)
    so the dashed paths meet the card edges exactly instead of being a
    non-uniformly stretched copy of the desktop zigzag. */
+// Mobile zigzag — same geometry as the About page "Our Process" (546×276, scrolls horizontally)
 const CONNECTORS_MOBILE = [
   {
-    path: 'M 43 86 L 43 150 C 43 216.27, 96.73 270, 163 270 L 230 270',
-    diamonds: [{ x: 37, y: 80, cx: 43, cy: 86 }, { x: 224, y: 264, cx: 230, cy: 270 }],
+    path: 'M 43 96 L 43 209 Q 43 233 67 233 L 115 233',
+    diamonds: [{ x: 37, y: 90, cx: 43, cy: 96 }, { x: 109, y: 227, cx: 115, cy: 233 }],
   },
   {
-    path: 'M 302 266 L 302 248 C 302 181.73, 355.73 128, 422 128 L 478 128',
-    diamonds: [{ x: 296, y: 260, cx: 302, cy: 266 }, { x: 472, y: 122, cx: 478, cy: 128 }],
+    path: 'M 158 190 L 158 77 Q 158 53 182 53 L 230 53',
+    diamonds: [{ x: 152, y: 184, cx: 158, cy: 190 }, { x: 224, y: 47, cx: 230, cy: 53 }],
   },
   {
-    path: 'M 521 128 L 577 128 C 643.27, 128, 697 181.73, 697 248 L 697 266',
-    diamonds: [{ x: 515, y: 122, cx: 521, cy: 128 }, { x: 691, y: 260, cx: 697, cy: 266 }],
+    path: 'M 316 53 L 364 53 Q 388 53 388 77 L 388 190',
+    diamonds: [{ x: 310, y: 47, cx: 316, cy: 53 }, { x: 382, y: 184, cx: 388, cy: 190 }],
   },
   {
-    path: 'M 740 270 L 807 270 C 873.27, 270, 927 216.27, 927 150 L 927 86',
-    diamonds: [{ x: 734, y: 264, cx: 740, cy: 270 }, { x: 921, y: 80, cx: 927, cy: 86 }],
+    path: 'M 431 233 L 479 233 Q 503 233 503 209 L 503 96',
+    diamonds: [{ x: 425, y: 227, cx: 431, cy: 233 }, { x: 497, y: 90, cx: 503, cy: 96 }],
   },
 ];
 
@@ -130,37 +131,157 @@ const faqItems = [
   },
 ];
 
+// Resting tilt (deg) for each pinned note on the "What's Included" mood board
+const MOODBOARD_TILTS = [-4, 3, -2, 4, -3];
+
 const SERVICES_DATA = {
   'wedding-planning': {
     title: 'Wedding Planning',
-    image: '/images/sv-mandap-icon.png',
-    pills: [
-      { text: 'Budget Planning', class: 'sv-s3__pill--wp-budget' },
-      { text: 'Timeline Planning', class: 'sv-s3__pill--wp-timeline' },
-      { text: 'Vendor Coordination', class: 'sv-s3__pill--wp-vendor' },
-      { text: 'Venue Shortlisting', class: 'sv-s3__pill--wp-venue' },
-      { text: 'Guest Management', class: 'sv-s3__pill--wp-guest' },
+    boardTitle: 'Wedding Planning Mood Board',
+    boardSub: "What's Included · The Architectural & Experiential Blueprint",
+    items: [
+      {
+        id: 'budget',
+        title: 'Budget Planning',
+        desc: 'Allocation, Real-time Tracking & Cost Optimisation',
+        image: '/images/budget-new.avif',
+        pos: 'top-left'
+      },
+      {
+        id: 'venue',
+        title: 'Venue Shortlisting',
+        desc: 'Curated Heritage Sites & Site Inspections',
+        image: '/images/venue-new.avif',
+        pos: 'bottom-left'
+      },
+      {
+        id: 'vendor',
+        title: 'Vendor Coordination',
+        desc: 'Artisans, Sound, Catering & On-Ground Sync',
+        image: '/images/sv-wp-vendor-co.jpg',
+        pos: 'center'
+      },
+      {
+        id: 'timeline',
+        title: 'Timeline Planning',
+        desc: 'Milestone Schedules & Run-Sheets',
+        image: '/images/time-new.avif',
+        pos: 'top-right'
+      },
+      {
+        id: 'guest',
+        title: 'Guest Management',
+        desc: 'Personalized RSVPs & Seamless Room Allocations',
+        image: '/images/sv-wp-guest.jpg',
+        pos: 'bottom-right'
+      },
+    ],
+    palette: [
+      { color: '#F99F21', label: 'Haldi Gold' },
+      { color: '#D47A22', label: 'Terracotta' },
+      { color: '#FFEDD8', label: 'Peach Silk' },
+      { color: '#FFF6EB', label: 'Ivory Canvas' },
+      { color: '#8A7968', label: 'Warm Sand' },
+      { color: '#2E2A26', label: 'Mughal Charcoal' },
     ]
   },
   'decor-design': {
     title: 'Decor & Design',
-    image: '/images/sv-decor-icon.png',
-    pills: [
-      { text: 'Theme Conception', class: 'sv-s3__pill--dd-theme' },
-      { text: 'Mood Boarding', class: 'sv-s3__pill--dd-mood' },
-      { text: 'Floral Design', class: 'sv-s3__pill--dd-floral' },
-      { text: 'Stage Design', class: 'sv-s3__pill--dd-stage' },
-      { text: 'Venue Styling', class: 'sv-s3__pill--dd-venue' },
+    boardTitle: 'Decor & Styling Mood Board',
+    boardSub: "What's Included · Bespoke Thematic Installations & Atmospheres",
+    items: [
+      {
+        id: 'theme',
+        title: 'Theme Conception',
+        desc: 'Custom Color Stories & Mood Boards',
+        image: '/images/sv-dd-theme.jpg',
+        pos: 'top-left'
+      },
+      {
+        id: 'venue-styling',
+        title: 'Venue Styling',
+        desc: 'Drapery, Textiles & Architectural Accents',
+        image: '/images/sv-dd-venue.jpg',
+        pos: 'bottom-left'
+      },
+      {
+        id: 'stage',
+        title: 'Stage Architecture',
+        desc: 'Sacred Mandap & Grand Reception Focal',
+        image: '/images/sv-dd-stage.jpg',
+        pos: 'center'
+      },
+      {
+        id: 'mood',
+        title: 'Mood Boarding',
+        desc: 'Material Samples & Spatial Rendering',
+        image: '/images/sv-dd-mood.jpg',
+        pos: 'top-right'
+      },
+      {
+        id: 'floral',
+        title: 'Floral Design',
+        desc: 'Mogra Canopies & Exotic Bloom Curation',
+        image: '/images/sv-dd-floral.jpg',
+        pos: 'bottom-right'
+      },
+    ],
+    palette: [
+      { color: '#E08F21', label: 'Marigold' },
+      { color: '#C8684A', label: 'Rose Clay' },
+      { color: '#F5E6D3', label: 'Raw Linen' },
+      { color: '#5A6B4F', label: 'Olive Leaf' },
+      { color: '#D4AF37', label: 'Antique Brass' },
+      { color: '#3A2E2B', label: 'Teak Wood' },
     ]
   },
   'event-management': {
     title: 'Event Management',
-    image: '/images/sv-event-icon.png',
-    pills: [
-      { text: 'Hospitality', class: 'sv-s3__pill--em-hospitality' },
-      { text: 'Logistics', class: 'sv-s3__pill--em-logistics' },
-      { text: 'Vendor Management', class: 'sv-s3__pill--em-vendor' },
-      { text: 'On-Ground Execution', class: 'sv-s3__pill--em-execution' },
+    boardTitle: 'Event Production Mood Board',
+    boardSub: "What's Included · Seamless On-Ground Execution & Operations",
+    items: [
+      {
+        id: 'hospitality',
+        title: 'Hospitality',
+        desc: 'Airport Desks, Warm Welcome & Care',
+        image: '/images/sv-hospitality.jpg',
+        pos: 'top-left'
+      },
+      {
+        id: 'room-alloc',
+        title: 'Room Allocation',
+        desc: 'Key Handover & Guest Suite Planning',
+        image: '/images/sv-room-allocation.jpg',
+        pos: 'bottom-left'
+      },
+      {
+        id: 'execution',
+        title: 'On-Ground Execution',
+        desc: 'Minute-by-Minute Live Show Control',
+        image: '/images/execution.avif',
+        pos: 'center'
+      },
+      {
+        id: 'vendor-mgmt',
+        title: 'Vendor Management',
+        desc: 'Briefing, Sound Checks & Deliverables',
+        image: '/images/sv-em-vendor.jpg',
+        pos: 'top-right'
+      },
+      {
+        id: 'logistics',
+        title: 'Logistics & Travel',
+        desc: 'Fleet Management & VIP Escorts',
+        image: '/images/sv-travel-assistance.jpg',
+        pos: 'bottom-right'
+      },
+    ],
+    palette: [
+      { color: '#2B4C5F', label: 'Royal Slate' },
+      { color: '#F99F21', label: 'Amber' },
+      { color: '#EFE8DE', label: 'Parchment' },
+      { color: '#A38B75', label: 'Taupe' },
+      { color: '#333333', label: 'Onyx' },
     ]
   }
 };
@@ -170,6 +291,7 @@ export default function Services() {
   const [openFaq, setOpenFaq] = useState(null);
   const [showConsultation, setShowConsultation] = useState(false);
   const [activeService, setActiveService] = useState('wedding-planning');
+  const [hoveredItem, setHoveredItem] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [radialInView, setRadialInView] = useState(false);
   const [hasIntersected, setHasIntersected] = useState(false);
@@ -251,7 +373,9 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'wedding-planning' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('wedding-planning')}
           >
-            <img src="/images/sv-icon-wedding-planning.png" alt="Wedding Planning" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/sv-card-wedding.jpg" alt="Wedding Planning" className="sv-s2__card-photo" loading="lazy" decoding="async" />
+            </div>
             <h3 className="sv-s2__card-title">Wedding Planning</h3>
             <p className="sv-s2__card-desc">Turning your vision into a celebration that feels uniquely yours.</p>
           </div>
@@ -260,7 +384,9 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'decor-design' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('decor-design')}
           >
-            <img src="/images/sv-icon-decor-design.png" alt="Decor &amp; Design" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/sv-card-decor.jpg" alt="Decor &amp; Design" className="sv-s2__card-photo" loading="lazy" decoding="async" />
+            </div>
             <h3 className="sv-s2__card-title">Decor &amp; Design</h3>
             <p className="sv-s2__card-desc">Creating immersive experiences through thoughtful design and storytelling.</p>
           </div>
@@ -269,52 +395,128 @@ export default function Services() {
             className={`sv-s2__card ${activeService === 'event-management' ? 'sv-s2__card--active' : ''}`}
             onClick={() => handleServiceChange('event-management')}
           >
-            <img src="/images/sv-icon-event-management.png" alt="Event Management" className="sv-s2__card-icon" />
+            <div className="sv-s2__card-media">
+              <img src="/images/event-newupdated.jpeg" alt="Event Management" className="sv-s2__card-photo" loading="lazy" decoding="async" />
+            </div>
             <h3 className="sv-s2__card-title">Event Management</h3>
             <p className="sv-s2__card-desc">Ensuring every moment unfolds seamlessly.</p>
           </div>
         </div>
       </section>
-      {/* ── SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED ── */}
-<section className={`sv-s3 ${radialInView ? 'sv-s3--in-view' : ''}`} ref={radialSectionRef}>
-  <h2 className="sv-s3__title">{SERVICES_DATA[activeService].title}</h2>
-  <p className="sv-s3__subtitle">What's Included</p>
+      {/* ── SECTION 3 — WEDDING PLANNING / WHAT'S INCLUDED (EDITORIAL MOOD BOARD) ── */}
+      <section className={`sv-s3 ${radialInView ? 'sv-s3--in-view' : ''}`} ref={radialSectionRef}>
+        <h2 className="sv-s3__title">{SERVICES_DATA[activeService].title}</h2>
+        <p className="sv-s3__subtitle">What's Included</p>
 
-  <div className="sv-s3__radial">
-    <img
-      src={SERVICES_DATA[activeService].image}
-      alt={SERVICES_DATA[activeService].title}
-      className="sv-s3__radial-img"
-    />
+        {/* Editorial Mood Board Frame matching Architectural Mood Board style */}
+        <div className="sv-mb">
+          {/* Desktop/Tablet Stage: Central 5-photo collage with dashed callout pointers */}
+          <div className="sv-mb__stage">
+            {/* The Central Collaged Images */}
+            <div className="sv-mb__collage">
+              {SERVICES_DATA[activeService].items.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className={`sv-mb__photo-card sv-mb__photo-card--${item.pos} ${hoveredItem === idx ? 'sv-mb__photo-card--hover' : ''}`}
+                  onMouseEnter={() => setHoveredItem(idx)}
+                  onMouseLeave={() => setHoveredItem(null)}
+                >
+                  <img src={item.image} alt={item.title} className="sv-mb__photo-img" loading="lazy" decoding="async" />
+                  <div className="sv-mb__photo-badge">
+                    <span className="sv-mb__photo-num">0{idx + 1}</span>
+                    <span className="sv-mb__photo-label">{item.title}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-    {SERVICES_DATA[activeService].pills.map((pill, idx) => (
-      <span key={idx} className={`sv-s3__pill ${pill.class}`}>
-        {pill.text}
-      </span>
-    ))}
-  </div>
+            {/* Pointers with Dashed Lines & Typography Callouts */}
+            <div className="sv-mb__callouts">
+              {SERVICES_DATA[activeService].items.map((item, idx) => (
+                <div
+                  key={`callout-${item.id}`}
+                  className={`sv-mb__callout sv-mb__callout--${item.pos} ${hoveredItem === idx ? 'sv-mb__callout--active' : ''}`}
+                  onMouseEnter={() => setHoveredItem(idx)}
+                  onMouseLeave={() => setHoveredItem(null)}
+                >
+                  <div className="sv-mb__callout-content">
+                    <span className="sv-mb__callout-title">{item.title}</span>
+                    <span className="sv-mb__callout-desc">{item.desc}</span>
+                  </div>
+                  <div className="sv-mb__pointer-line" aria-hidden="true">
+                    {item.pos === 'center' ? (
+                      <>
+                        <span className="sv-mb__pointer-dot" />
+                        <span className="sv-mb__pointer-dash sv-mb__pointer-dash--vert" />
+                        <svg width="10" height="7" viewBox="0 0 10 7" className="sv-mb__pointer-arrow-svg" fill="currentColor">
+                          <path d="M5 7L0 0h10L5 7z" />
+                        </svg>
+                      </>
+                    ) : item.pos.includes('right') ? (
+                      /* Callouts on right side: Arrow points LEFT towards card */
+                      <>
+                        <svg width="7" height="10" viewBox="0 0 7 10" className="sv-mb__pointer-arrow-svg" fill="currentColor">
+                          <path d="M0 5L7 0v10L0 5z" />
+                        </svg>
+                        <span className="sv-mb__pointer-dash" />
+                        <span className="sv-mb__pointer-dot" />
+                      </>
+                    ) : (
+                      /* Callouts on left side: Arrow points RIGHT towards card */
+                      <>
+                        <span className="sv-mb__pointer-dot" />
+                        <span className="sv-mb__pointer-dash" />
+                        <svg width="7" height="10" viewBox="0 0 7 10" className="sv-mb__pointer-arrow-svg" fill="currentColor">
+                          <path d="M7 5L0 0v10L7 5z" />
+                        </svg>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
-  <div className="sv-s3__actions">
-    <button className="sv-s3__btn sv-s3__btn--primary" onClick={() => setShowConsultation(true)}>
-      BOOK A CONSULTATION
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 12h14M12 5l7 7-7 7" />
-      </svg>
-    </button>
-    <button className="sv-s3__btn sv-s3__btn--secondary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4.1-1.1L3 20l1.1-5.4A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z" />
-      </svg>
-      WHATSAPP US
-    </button>
-  </div>
-</section>
+          {/* Mobile Stacked Mood Board Cards */}
+          <div className="sv-mb__mobile-cards">
+            {SERVICES_DATA[activeService].items.map((item, idx) => (
+              <div key={`m-${item.id}`} className="sv-mb__mobile-card">
+                <div className="sv-mb__mobile-card-img-wrap">
+                  <img src={item.image} alt={item.title} className="sv-mb__mobile-card-img" loading="lazy" decoding="async" />
+                  <span className="sv-mb__mobile-card-tag">0{idx + 1}</span>
+                </div>
+                <div className="sv-mb__mobile-card-body">
+                  <div className="sv-mb__mobile-callout-line">
+                    <span className="sv-mb__pointer-dot" />
+                    <span className="sv-mb__pointer-dash sv-mb__pointer-dash--vert" />
+                    <svg width="10" height="7" viewBox="0 0 10 7" className="sv-mb__pointer-arrow-svg" fill="currentColor">
+                      <path d="M5 7L0 0h10L5 7z" />
+                    </svg>
+                  </div>
+                  <h4 className="sv-mb__mobile-card-title">{item.title}</h4>
+                  <p className="sv-mb__mobile-card-desc">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="sv-s3__actions">
+          <button className="sv-s3__btn sv-s3__btn--primary" onClick={() => setShowConsultation(true)}>
+            BOOK A CONSULTATION
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
 
       {/* ── SECTION 4 — HOW WE BRING CELEBRATIONS TO LIFE ── */}
       <section className="sv-s4">
         <div className="sv-s4__inner">
           <h2 className="sv-s4__title">How We Bring Celebrations to Life</h2>
 
+          <div className="sv-s4__flow-scroll">
           <div className="sv-s4__flow">
             <svg className="sv-s4__connector" viewBox={isMobile ? "0 0 546 276" : "0 0 1084 321"} width={isMobile ? "546" : "1084"} height={isMobile ? "276" : "321"} fill="none" xmlns="http://www.w3.org/2000/svg">
               {(isMobile ? CONNECTORS_MOBILE : CONNECTORS).map((conn, idx) => {
@@ -356,6 +558,7 @@ export default function Services() {
               </div>
             ))}
           </div>
+          </div>
         </div>
       </section>
       {/* ── SECTION 5 — EVERY GUEST MATTERS ── */}
@@ -367,27 +570,31 @@ export default function Services() {
 
   <div className="sv-s5__row sv-s5__row--three">
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-rsvp.png" alt="RSVP Management" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">RSVP Management</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/decor%20and%20design.png')", maskImage: "url('/images/decor%20and%20design.png')" }} /></div>
+      <span className="sv-s5__item-label">Decor &amp; Design</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-guest-communication.png" alt="Guest Communication" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Guest Communication</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Entertainment.png')", maskImage: "url('/images/Entertainment.png')" }} /></div>
+      <span className="sv-s5__item-label">Entertainment</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-room-allocation.png" alt="Room Allocation" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Room Allocation</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Vendor%20Referrals.png')", maskImage: "url('/images/Vendor%20Referrals.png')" }} /></div>
+      <span className="sv-s5__item-label">Vendor Referrals</span>
     </div>
   </div>
 
-  <div className="sv-s5__row sv-s5__row--two">
+  <div className="sv-s5__row sv-s5__row--three">
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-hospitality.png" alt="Hospitality" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Hospitality</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Invitation%20%26%20Stationery%20Design.png')", maskImage: "url('/images/Invitation%20%26%20Stationery%20Design.png')" }} /></div>
+      <span className="sv-s5__item-label">Invitation &amp; Stationery Design</span>
     </div>
     <div className="sv-s5__item">
-      <img src="/images/sv-icon-departure-assistance.png" alt="Departure Assistance" className="sv-s5__item-icon" />
-      <span className="sv-s5__item-label">Departure Assistance</span>
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Bespoke%20Return%20Favours.png')", maskImage: "url('/images/Bespoke%20Return%20Favours.png')" }} /></div>
+      <span className="sv-s5__item-label">Bespoke Return Favours</span>
+    </div>
+    <div className="sv-s5__item">
+      <div className="sv-s5__item-icon sv-s5__item-icon--line" aria-hidden="true"><span className="sv-s5__item-glyph" style={{ WebkitMaskImage: "url('/images/Management%20%26%20Co-ordination.png')", maskImage: "url('/images/Management%20%26%20Co-ordination.png')" }} /></div>
+      <span className="sv-s5__item-label">Management &amp; Co-ordination</span>
     </div>
   </div>
 
@@ -419,10 +626,6 @@ export default function Services() {
                   onClick={() => setSelectedTestimonial(card)}
                 >
                   Read More
-                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
                 </button>
               </div>
             </div>

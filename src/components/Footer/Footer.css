@@ -149,18 +149,34 @@
   opacity: 0.75;
 }
 
-/* ── Quick Contact WhatsApp row ── */
+/* ── Quick Contact Phone row ── */
 .f-footer__contact-row {
   display: flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  color: #F8F6F1;
+  transition: opacity 0.2s ease;
 }
 
-.f-footer__wa-icon {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+.f-footer__phone-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #F8F6F1;
   flex-shrink: 0;
+  display: block;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+
+.f-footer__contact-row:hover .f-footer__phone-icon {
+  transform: scale(1.1);
+  stroke: #F99F21;
+}
+
+.f-footer__contact-row:hover .f-footer__link {
+  opacity: 0.85;
+  color: #F99F21;
 }
 
 /* ── DIVIDER ── */
@@ -186,6 +202,15 @@
   color: #ECE8E2;
   line-height: 18px;
   letter-spacing: 0.01em;
+}
+
+/* vector heart in place of the emoji — inherits the text size, gold fill */
+.f-footer__heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: #FFC24B;
 }
 
 .f-footer__legal {

@@ -1,0 +1,26 @@
+/* ══════════════════════════════════════════════════════════════
+   RELIEF PATTERN COMPONENT OVERLAY
+   ══════════════════════════════════════════════════════════════ */
+.relief-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../assets/floral-lotus-pattern-transparent.png');
+  background-repeat: repeat;
+  background-position: center center;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.relief-pattern-overlay--swans {
+  background-image: url('../../assets/wedding-swans-pattern-transparent.png');
+}
+
+/* Optional top & bottom smooth edge feathering */
+.relief-pattern-overlay--fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}

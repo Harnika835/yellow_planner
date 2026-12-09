@@ -58,12 +58,12 @@ const STATS = [
 ];
 
 const navLinks = [
-  { label: 'Home',       path: '/' },
-  { label: 'Services',   path: '/services' },
-  { label: 'Portfilio',  path: '/portfolio' },
-  { label: 'Concepts',   path: '/concepts' },
-  { label: 'About Us',   path: '/about' },
-  { label: 'Careers',    path: '/careers' },
+  { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services' },
+  { label: 'Portfilio', path: '/portfolio' },
+  { label: 'Concepts', path: '/concepts' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Careers', path: '/careers' },
   { label: 'Contact Us', path: '/contact' },
 ];
 
@@ -95,8 +95,8 @@ export default function Home() {
               <span className="h-navbar__logo-sub">Est. 2014 &bull; Hyderabad</span>
             </div>
 
-            <button 
-              className={`h-navbar__toggle ${isMenuOpen ? 'h-navbar__toggle--open' : ''}`} 
+            <button
+              className={`h-navbar__toggle ${isMenuOpen ? 'h-navbar__toggle--open' : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -150,11 +150,11 @@ export default function Home() {
               <div className="menu-drawer__ctas">
                 <a href="https://wa.me/91987654321" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
                   <span>Chat with us</span>
                 </a>
-                <button 
+                <button
                   className="menu-drawer__btn menu-drawer__btn--quote"
                   onClick={() => { setIsMenuOpen(false); setShowConsultation(true); }}
                 >
@@ -249,12 +249,6 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Decorative circular rings — top left, between section 2 and 3 */}
-      <div
-        className="h-glimpses__rings"
-        style={{ WebkitMaskImage: "url('/images/circularrings.png')", maskImage: "url('/images/circularrings.png')" }}
-      />
-
       {/* ── SECTIONS 3 + 4 WRAPPER: allows decorations to bleed across the boundary ── */}
       <div className="h-sections-3-4-wrapper">
         {/* ── SECTION 3: GLIMPSES ── */}
@@ -319,7 +313,7 @@ export default function Home() {
         />
 
       </div>{/* end h-sections-3-4-wrapper */}
-      
+
       <ConsultationModal
         isOpen={showConsultation}
         onClose={() => { setShowConsultation(false); setQuoteTitle(''); }}
@@ -334,11 +328,10 @@ export default function Home() {
 function JourneySection({ onBookConsultation }) {
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [activePlanCard, setActivePlanCard] = useState(null);
-  const stepRefs = [useRef(null), useRef(null), useRef(null)];
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
-  const lastActiveStepRef = useRef(0);
+  const [activeAddonTab, setActiveAddonTab] = useState(0);
+  const [isAddonPaused, setIsAddonPaused] = useState(false);
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
 
   // Approx Date selection dropdown state
@@ -397,89 +390,65 @@ function JourneySection({ onBookConsultation }) {
 
   const steps = [
     {
+      number: '01',
+      tag: 'DISCOVERY',
       title: 'Share Your Vision',
-      desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes.',
-      img: '/images/journey-step1.png',
+      desc: 'Tell us your date, budget, and the feeling you want your guests to carry home. One call is all it takes to begin your dream journey.',
+      img: '/images/NG_A4559.webp',
     },
     {
+      number: '02',
+      tag: 'PLANNING',
       title: 'We Plan It All',
-      desc: 'Our team crafts every detail — from décor to catering — so you can be fully present.',
-      img: '/images/journey-step2.png',
+      desc: 'Our team crafts every detail — from bespoke décor to world-class catering and seamless vendor coordination — so you can be fully present.',
+      img: '/images/planning.jpeg',
     },
     {
+      number: '03',
+      tag: 'CELEBRATION',
       title: 'Relive the Magic',
-      desc: 'Watch your vision come alive and carry the memories home forever.',
-      img: '/images/journey-step3.png',
+      desc: 'Watch your vision come alive effortlessly on your big day, celebrating with your loved ones and carrying cherished memories home forever.',
+      img: '/images/journey-celebration.jpg',
     },
   ];
 
+  // Auto-cycle through the showcase cards every 4.5s; pause on user hover
   useEffect(() => {
-    const handleScroll = () => {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
-        if (!sectionRef.current) return;
-        const rect = sectionRef.current.getBoundingClientRect();
-        const viewH = window.innerHeight;
-        const scrolled = viewH - rect.top;
-        const total = rect.height + viewH;
-        const pct = scrolled / total;
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, steps.length]);
 
-        let next = 0;
-        if (pct >= 0.65) next = 2;
-        else if (pct >= 0.40) next = 1;
-        else next = 0;
-
-        if (next !== lastActiveStepRef.current) {
-          lastActiveStepRef.current = next;
-          setActiveStep(next);
-        }
-      } else {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const viewH = window.innerHeight;
-        const maxScroll = rect.height - viewH;
-        if (maxScroll <= 0) return;
-
-        const scrolled = -rect.top;
-        const pct = scrolled / maxScroll;
-
-        let next = 0;
-        if (pct >= 0.66) {
-          next = 2;
-        } else if (pct >= 0.33) {
-          next = 1;
-        } else {
-          next = 0;
-        }
-
-        if (next !== lastActiveStepRef.current) {
-          lastActiveStepRef.current = next;
-          setActiveStep(next);
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Auto-jump spotlight cycle between the 3 add-on tabs every 3.2s; pause on user hover
+  useEffect(() => {
+    if (isAddonPaused) return;
+    const timer = setInterval(() => {
+      setActiveAddonTab((prev) => (prev + 1) % 3);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isAddonPaused]);
 
   return (
     <>
-      <div className="h-journey-container" ref={containerRef}>
-        <section className="h-journey" ref={sectionRef}>
+      <div className="h-journey-container">
+        {/* Decorations sit on the full-width container (not the centred .h-journey)
+            so they line up with the section edge and the flower half in section 3 */}
 
-          {/* Top flower — continuation from section 3 bottom flower */}
-          <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
+        {/* Top flower — continuation from section 3 bottom flower */}
+        <img src="/images/flower-bottomsection4.png" alt="" className="h-journey__flower-top-left" />
 
-          {/* Top right decorative */}
-          <div
-            className="h-journey__flower-right"
-            style={{
-              WebkitMaskImage: "url('/images/journey-flower-right.png')",
-              maskImage: "url('/images/journey-flower-right.png')",
-            }}
-          />
+        {/* Top right decorative */}
+        <div
+          className="h-journey__flower-right"
+          style={{
+            WebkitMaskImage: "url('/images/journey-flower-right.png')",
+            maskImage: "url('/images/journey-flower-right.png')",
+          }}
+        />
+
+        <section className="h-journey">
 
           {/* HOW IT WORKS label + heading */}
           <div className="h-journey__header">
@@ -490,80 +459,60 @@ function JourneySection({ onBookConsultation }) {
             <h2 className="h-journey__heading">
               Your Journey <em>With Us</em>
             </h2>
+            <p className="h-journey__lead">
+              A seamless, stress-free path from your first spark of inspiration to your grand celebration.
+            </p>
           </div>
 
-          {/* Dynamic section subtitle */}
-          <p className="h-journey__step-title h-journey__section-title">{steps[activeStep]?.title}</p>
-
-          {/* Steps row */}
-          <div className="h-journey__body">
-
+          {/* 3-Card Interactive Luxury Showcase */}
+          <div
+            className="h-journey__cards"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
             {steps.map((step, i) => {
               const isActive = activeStep === i;
               return (
-                <React.Fragment key={i}>
-                  {/* Step */}
-                  <div
-                    ref={stepRefs[i]}
-                    className={`h-journey__step ${isActive ? 'h-journey__step--active' : 'h-journey__step--small'}`}
-                    onClick={() => { lastActiveStepRef.current = i; setActiveStep(i); }}
-                  >
-                    {/* Ring + image */}
-                    <div className="h-journey__ring-wrap">
-                      {/* Badge */}
-                      <div className="h-journey__badge">{i + 1}</div>
-
-                      {/* Decorative floral ring — always rendered, fades in/out */}
-                      <div className={`h-journey__ring h-journey__ring--spin${isActive ? ' h-journey__ring--visible' : ''}`}>
-                        <img
-                          src="/images/journey-ring.png"
-                          alt=""
-                          className="h-journey__ring-img"
-                        />
-                      </div>
-
-                      {/* Plain circle ring — always visible on all steps */}
-                      <div className="h-journey__plain-ring">
-                        <div className="h-journey__img-circle">
-                          <img src={step.img} alt={step.title} className="h-journey__step-img" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Description — fades in/out with active step */}
-                    <div className={`h-journey__step-text${isActive ? ' h-journey__step-text--visible' : ''}`}>
-                      <h3 className="h-journey__step-title-inline">{step.title}</h3>
-                      <p className="h-journey__step-desc">{step.desc}</p>
-                    </div>
+                <div
+                  key={i}
+                  className={`h-journey__card ${isActive ? 'h-journey__card--active' : ''}`}
+                  onClick={() => setActiveStep(i)}
+                  onMouseEnter={() => setActiveStep(i)}
+                >
+                  <div className="h-journey__card-header">
+                    <span className="h-journey__card-badge">{step.number}</span>
+                    <span className="h-journey__card-tag">{step.tag}</span>
                   </div>
 
-                  {/* Dashed arc connector between steps */}
-                  {i < steps.length - 1 && (
-                    <div className={`h-journey__connector ${activeStep === i ? 'h-journey__connector--left-active' : ''} ${activeStep === i + 1 ? 'h-journey__connector--right-active' : ''}`}>
-                      <svg
-                        viewBox="0 0 260 180"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        preserveAspectRatio="none"
-                      >
-                        <path
-                          d={i === 0
-                            ? "M 0 90 Q 130 160 260 90"
-                            : "M 0 90 Q 130 20 260 90"
-                          }
-                          stroke="#B88724"
-                          strokeWidth="2.5"
-                          strokeDasharray="6 5"
-                          fill="none"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
-                  )}
-                </React.Fragment>
+                  <div className="h-journey__card-image-box">
+                    <img src={step.img} alt={step.title} className="h-journey__card-image" />
+                    <div className="h-journey__card-image-overlay" />
+                  </div>
+
+                  <div className="h-journey__card-content">
+                    <h3 className="h-journey__card-title">{step.title}</h3>
+                    <p className="h-journey__card-desc">{step.desc}</p>
+                  </div>
+
+                  <div className="h-journey__card-progress">
+                    <div className={`h-journey__card-progress-bar ${isActive ? 'h-journey__card-progress-bar--active' : ''}`} />
+                  </div>
+                </div>
               );
             })}
+          </div>
 
+          {/* Step indicators / dots */}
+          <div className="h-journey__dots">
+            {steps.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`h-journey__dot ${activeStep === i ? 'h-journey__dot--active' : ''}`}
+                onClick={() => setActiveStep(i)}
+                aria-label={`Go to step ${i + 1}`}
+              />
+            ))}
           </div>
         </section>
       </div>
@@ -618,7 +567,7 @@ function JourneySection({ onBookConsultation }) {
           {/* Right column */}
           <div className="h-plan__right-col">
             {/* Top right card */}
-            <div 
+            <div
               className={`h-plan__card h-plan__card--right-top ${activePlanCard === 1 ? 'h-plan__card--active' : ''}`}
               onClick={() => setActivePlanCard(activePlanCard === 1 ? null : 1)}
             >
@@ -647,7 +596,7 @@ function JourneySection({ onBookConsultation }) {
               </div>
             </div>
             {/* Bottom right card */}
-            <div 
+            <div
               className={`h-plan__card h-plan__card--right-bottom ${activePlanCard === 2 ? 'h-plan__card--active' : ''}`}
               onClick={() => setActivePlanCard(activePlanCard === 2 ? null : 2)}
             >
@@ -679,27 +628,54 @@ function JourneySection({ onBookConsultation }) {
 
         </div>
 
-        {/* Add-on tiles row */}
-        <div className="h-plan__addons">
+        {/* Add-on tiles row with interactive tactile jumper */}
+        <div
+          className="h-plan__addons"
+          onMouseEnter={() => setIsAddonPaused(true)}
+          onMouseLeave={() => setIsAddonPaused(false)}
+        >
           {[
             { tag: 'DESTINATION', title: <>Destination Weddings</>, plain: 'Destination Weddings' },
             { tag: 'DESIGN', title: <>Decor &<br />Styling Only</>, plain: 'Decor & Styling Only' },
             { tag: 'ADD - ON', title: <>Stationery &<br />Favours</>, plain: 'Stationery & Favours' },
-          ].map((item, i) => (
-            <div
-              className="h-plan__addon"
-              key={i}
-              onClick={() => onBookConsultation(`Get a quote for ${item.plain}`)}
-              role="button"
-              tabIndex={0}
-            >
-              <div className="h-plan__addon-text">
-                <span className="h-plan__addon-tag">{item.tag}</span>
-                <span className="h-plan__addon-title">{item.title}</span>
+          ].map((item, i) => {
+            const isActive = activeAddonTab === i;
+            return (
+              <div
+                className={`h-plan__addon ${isActive ? 'h-plan__addon--active' : ''}`}
+                key={i}
+                onClick={() => {
+                  setActiveAddonTab(i);
+                  onBookConsultation(`Get a quote for ${item.plain}`);
+                }}
+                onMouseEnter={() => {
+                  setActiveAddonTab(i);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={item.plain}
+              >
+                {/* Glowing top accent indicator */}
+                <div className={`h-plan__addon-indicator ${isActive ? 'h-plan__addon-indicator--active' : ''}`} />
+
+                <div className="h-plan__addon-text">
+                  <div className="h-plan__addon-tag-row">
+                    <span className="h-plan__addon-tag">{item.tag}</span>
+                    {isActive && <span className="h-plan__addon-pulse" />}
+                  </div>
+                  <span className="h-plan__addon-title">{item.title}</span>
+                </div>
+                <div className="h-plan__addon-arrow-wrap">
+                  <span className="h-plan__addon-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-              <span className="h-plan__addon-arrow">→</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA Banner */}
@@ -708,7 +684,7 @@ function JourneySection({ onBookConsultation }) {
             <h3 className="h-plan__cta-heading">Not sure which fits your event?</h3>
             <p className="h-plan__cta-sub">Talk to us — we'll figure it out together. No pressure, no hard sell.</p>
             <div className="h-plan__cta-btns">
-              <button className="h-plan__btn h-plan__btn--dark" onClick={onBookConsultation}>BOOK A CONSULTATION →</button>
+              <button className="h-plan__btn h-plan__btn--dark" onClick={() => onBookConsultation()}>BOOK A CONSULTATION →</button>
               <button className="h-plan__btn h-plan__btn--dark">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -825,15 +801,11 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   ))}
                 </div>
                 <p className="h-clients__card-text">{card.text}</p>
-                <button 
+                <button
                   className="h-clients__read-more"
                   onClick={() => setSelectedTestimonial(card)}
                 >
                   Read More
-                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  </svg>
                 </button>
               </div>
             </div>
@@ -855,8 +827,14 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
           ].map((v, i) => (
             <div className="h-clients__video" key={i}>
               <img src={v.img} alt={v.caption} className="h-clients__video-img" />
-              <div className="h-clients__play">
-                <div className="h-clients__play-icon">▶</div>
+              <div className="h-clients__play" aria-label="Play video">
+                <svg viewBox="0 0 68 48" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+                    fill="#F2DC72"
+                  />
+                  <polygon points="27,34 45,24 27,14" fill="#40370A" />
+                </svg>
               </div>
               <span className="h-clients__video-caption">{v.caption}</span>
             </div>
@@ -869,7 +847,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             <h3 className="h-clients__cta-heading">Want to be our next happy couple?</h3>
             <p className="h-clients__cta-sub">Let's start planning your story together.</p>
           </div>
-          <button className="h-clients__cta-btn" onClick={onBookConsultation}>BOOK A CONSULTATION →</button>
+          <button className="h-clients__cta-btn" onClick={() => onBookConsultation()}>BOOK A CONSULTATION →</button>
         </div>
 
       </section>
@@ -906,7 +884,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Phone */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.47 2 2 0 0 1 3.56 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.91 16.92z" />
                 </svg>
               </div>
@@ -919,7 +897,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Email */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -933,7 +911,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {/* Location */}
             <div className="h-connect__info-item">
               <div className="h-connect__info-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
@@ -950,32 +928,41 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             {['Hyderabad', 'Mumbai', 'Udaipur', 'Goa'].map(city => (
               <span className="h-connect__tag" key={city}>{city}</span>
             ))}
-            <span className="h-connect__tag">+Desinations</span>
+            <span className="h-connect__tag">+ More Destinations</span>
           </div>
 
           {/* Social icons */}
           <div className="h-connect__socials h-connect__socials--desktop">
             {/* Instagram */}
-            <button className="h-connect__social-icon" aria-label="Instagram">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </button>
+            <a
+              href="https://www.instagram.com/yellowplanners"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="Instagram"
+            >
+              <img src="/images/instagram.jpg" alt="" className="h-connect__social-img h-connect__social-img--instagram" />
+            </a>
             {/* Facebook */}
-            <button className="h-connect__social-icon" aria-label="Facebook">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-              </svg>
-            </button>
-            {/* YouTube */}
-            <button className="h-connect__social-icon" aria-label="YouTube">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
-              </svg>
-            </button>
+            <a
+              href="https://www.facebook.com/yellowplanners"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="Facebook"
+            >
+              <img src="/images/facebook.jpg" alt="" className="h-connect__social-img h-connect__social-img--facebook" />
+            </a>
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/91987654321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-connect__social-icon"
+              aria-label="WhatsApp"
+            >
+              <img src="/images/whatsapplogo.webp" alt="" className="h-connect__social-img h-connect__social-img--whatsapp" />
+            </a>
           </div>
         </div>
 
@@ -1034,7 +1021,6 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  border: 'none',
                   outline: 'none',
                   textTransform: 'none',
                   width: '100%',
@@ -1075,7 +1061,6 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  border: 'none',
                   outline: 'none',
                   textTransform: 'none'
                 }}
@@ -1135,7 +1120,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             <textarea
               className="h-connect__textarea"
               placeholder="Tell us about your dream event – theme, guest count, vibe, location, ideas.."
-              rows={6}
+              rows={5}
               value={connectVision}
               onChange={(e) => setConnectVision(e.target.value)}
             />
@@ -1158,26 +1143,35 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
         {/* Social icons (Mobile Only) */}
         <div className="h-connect__socials h-connect__socials--mobile">
           {/* Instagram */}
-          <button className="h-connect__social-icon" aria-label="Instagram">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg>
-          </button>
+          <a
+            href="https://www.instagram.com/yellowplanners"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="Instagram"
+          >
+            <img src="/images/instagram.jpg" alt="" className="h-connect__social-img h-connect__social-img--instagram" />
+          </a>
           {/* Facebook */}
-          <button className="h-connect__social-icon" aria-label="Facebook">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg>
-          </button>
-          {/* YouTube */}
-          <button className="h-connect__social-icon" aria-label="YouTube">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7A13A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#D7A13A" stroke="none" />
-            </svg>
-          </button>
+          <a
+            href="https://www.facebook.com/yellowplanners"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="Facebook"
+          >
+            <img src="/images/facebook.jpg" alt="" className="h-connect__social-img h-connect__social-img--facebook" />
+          </a>
+          {/* WhatsApp */}
+          <a
+            href="https://wa.me/91987654321"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-connect__social-icon"
+            aria-label="WhatsApp"
+          >
+            <img src="/images/whatsapplogo.webp" alt="" className="h-connect__social-img h-connect__social-img--whatsapp" />
+          </a>
         </div>
       </section>
 

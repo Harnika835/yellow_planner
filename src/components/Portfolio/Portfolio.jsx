@@ -180,10 +180,10 @@ export default function Portfolio() {
                     <span className="p-s1__tab-label">
                       {activeDropdownItem ? activeDropdownItem.label : tab.label}
                     </span>
-                    <img
-                      src={activeDropdownItem ? activeDropdownItem.icon : tab.icon}
-                      alt={activeDropdownItem ? activeDropdownItem.label : tab.label}
+                    <span
                       className="p-s1__tab-icon"
+                      aria-hidden="true"
+                      style={{ WebkitMaskImage: `url(${activeDropdownItem ? activeDropdownItem.icon : tab.icon})`, maskImage: `url(${activeDropdownItem ? activeDropdownItem.icon : tab.icon})` }}
                     />
                   </button>
                   {isDropdownOpen && (
@@ -198,7 +198,7 @@ export default function Portfolio() {
                           }}
                         >
                           <span className="p-s1__dropdown-label">{item.label}</span>
-                          <img src={item.icon} alt={item.label} className="p-s1__dropdown-icon" />
+                          <span className="p-s1__dropdown-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${item.icon})`, maskImage: `url(${item.icon})` }} />
                         </button>
                       ))}
                     </div>
@@ -217,7 +217,7 @@ export default function Portfolio() {
                 }}
               >
                 <span className="p-s1__tab-label">{tab.label}</span>
-                <img src={tab.icon} alt={tab.label} className="p-s1__tab-icon" />
+                <span className="p-s1__tab-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${tab.icon})`, maskImage: `url(${tab.icon})` }} />
               </button>
             );
           })}
@@ -284,10 +284,6 @@ export default function Portfolio() {
                   onClick={() => setSelectedTestimonial(card)}
                 >
                   Read More
-                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
                 </button>
               </div>
             </div>
@@ -322,11 +318,20 @@ export default function Portfolio() {
 
   {/* Stats strip */}
   <div className="p-s3__stats">
-    <span className="p-s3__stats-text">1000+ Events</span>
-    <span className="p-s3__stats-sep">|</span>
-    <span className="p-s3__stats-text">11+ Years</span>
-    <span className="p-s3__stats-sep">|</span>
-    <span className="p-s3__stats-text">Trusted by Families &amp; Brands</span>
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">1000+</span>
+      <span className="p-s3__stat-label">Events</span>
+    </div>
+    <span className="p-s3__stats-sep" />
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">11+</span>
+      <span className="p-s3__stat-label">Years</span>
+    </div>
+    <span className="p-s3__stats-sep" />
+    <div className="p-s3__stat">
+      <span className="p-s3__stat-value">Trusted</span>
+      <span className="p-s3__stat-label">By Families &amp; Brands</span>
+    </div>
   </div>
 
 </section>

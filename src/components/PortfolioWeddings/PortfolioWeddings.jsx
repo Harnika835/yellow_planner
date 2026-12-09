@@ -122,7 +122,7 @@ export default function PortfolioWeddings() {
               }}
             >
               <span className="pw-s1__tab-label">{tab.label}</span>
-              <img src={tab.icon} alt={tab.label} className="pw-s1__tab-icon" />
+              <span className="pw-s1__tab-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${tab.icon})`, maskImage: `url(${tab.icon})` }} />
             </button>
           ))}
         </div>
@@ -318,10 +318,6 @@ export default function PortfolioWeddings() {
                   onClick={() => setSelectedTestimonial(card)}
                 >
                   Read More
-                  <svg width="13.75" height="13.75" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polyline points="1,2.5 7,8 13,2.5" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                    <polyline points="1,7 7,12.5 13,7" stroke="#F99F21" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
                 </button>
               </div>
             </div>

@@ -42,7 +42,7 @@ export default function Footer() {
               alt="Yellow Planners"
               className="f-footer__logo"
             />
-            <span className="f-footer__logo-sub">Est. 2014 &bull; Hyderabad</span>
+            <span className="f-footer__logo-sub">Est. &copy; 2014 Yellow Events. Hyderabad.</span>
           </div>
 
           <p className="f-footer__address">
@@ -56,10 +56,9 @@ export default function Footer() {
 
           {/* Award badges */}
           <div className="f-footer__badges">
-            <span className="f-footer__badge">WedMeGood Top Planner 2024</span>
             <div className="f-footer__badges-row2">
               <span className="f-footer__badge">4.9 <RoundedStar size={14} /> Google</span>
-              <span className="f-footer__badge">850+ Events</span>
+              <span className="f-footer__badge">1000+ Events</span>
             </div>
           </div>
         </div>
@@ -95,14 +94,23 @@ export default function Footer() {
         {/* ── Col 4: Quick Contact ── */}
         <div className="f-footer__col f-footer__col--contact">
           <span className="f-footer__col-heading">QUICK CONTACT</span>
-          <div className="f-footer__contact-row">
-            <img
-              src="/images/whatsapp-icon.png"
-              alt="WhatsApp"
-              className="f-footer__wa-icon"
-            />
+          <a href="tel:+91987654321" className="f-footer__contact-row">
+            <svg
+              className="f-footer__phone-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-label="Phone"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.47 2 2 0 0 1 3.56 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.91 16.92z" />
+            </svg>
             <span className="f-footer__link">+91-987654321</span>
-          </div>
+          </a>
 
           <span className="f-footer__col-heading f-footer__col-heading--mt">
             OFFICE HOURS
@@ -118,7 +126,11 @@ export default function Footer() {
       {/* ── BOTTOM BAR ── */}
       <div className="f-footer__bottom">
         <span className="f-footer__copy">
-          © 2025 Yellow Events. Made with 💛 in Hyderabad.
+          © 2014 Yellow Events. Made with{' '}
+          <svg className="f-footer__heart" viewBox="0 0 24 24" aria-label="love" role="img">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>{' '}
+          in Hyderabad.
         </span>
         <div className="f-footer__legal">
           <Link to="/terms-and-conditions" className="f-footer__legal-link">Terms & Conditions</Link>
