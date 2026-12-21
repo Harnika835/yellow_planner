@@ -497,7 +497,7 @@ export default function WeddingDetail() {
         </div>
         <div className="pw-s6__stats">
           <span className="pw-s6__stats-text">
-            1000+ Events | 12+ Years | Trusted by Families &amp; Brands
+            1000+ Events | 13+ Years | Trusted by Families &amp; Brands
           </span>
         </div>
       </section>

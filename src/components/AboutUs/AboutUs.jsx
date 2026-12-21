@@ -137,7 +137,7 @@ export default function AboutUs() {
 
     {/* Description */}
     <p className="au-s1__desc">
-      For over 12 years, Yellow Planners has been transforming ideas into unforgettable experiences through creativity, precision, and seamless execution.
+      For over 13 years, Yellow Planners has been transforming ideas into unforgettable experiences through creativity, precision, and seamless execution.
     </p>
 
     {/* Decorative divider */}
@@ -173,7 +173,7 @@ export default function AboutUs() {
           At the heart of Yellow Planners is a simple belief: every celebration deserves care, attention, and flawless execution. We focus on building lasting relationships with our clients, understanding their aspirations, and transforming ideas into unforgettable experiences. By combining thoughtful planning, innovative design, and seamless coordination, we create events that are not only beautifully executed but also deeply personal.
         </p>
         <p>
-          Today, with over 12+ years of experience, Yellow Planners continues to craft extraordinary celebrations that leave lasting impressions and cherished memories.
+          Today, with over 13+ years of experience, Yellow Planners continues to craft extraordinary celebrations that leave lasting impressions and cherished memories.
         </p>
       </div>
     </div>

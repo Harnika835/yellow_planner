@@ -360,7 +360,7 @@ export default function Services() {
           From planning and design to flawless execution, we manage every detail so you can focus on making memories.
         </p>
         <div className="sv-s1__stats">
-          1000+ Events&nbsp;&nbsp;|&nbsp;&nbsp;12+ Years&nbsp;&nbsp;|&nbsp;&nbsp;100+ Trusted Vendors
+          1000+ Events&nbsp;&nbsp;|&nbsp;&nbsp;13+ Years&nbsp;&nbsp;|&nbsp;&nbsp;100+ Trusted Vendors
         </div>
       </section>
 
