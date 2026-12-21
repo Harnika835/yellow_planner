@@ -81,32 +81,19 @@
   z-index: 1;
 }
 
-/* Slow "Ken Burns" movement: each photo gets one of four gentle zoom/pan paths. */
-.h-hero__img--kb0.h-hero__img--active, .h-hero__img--kb0.h-hero__img--prev { animation-name: h-hero-kb0; }
-.h-hero__img--kb1.h-hero__img--active, .h-hero__img--kb1.h-hero__img--prev { animation-name: h-hero-kb1; }
-.h-hero__img--kb2.h-hero__img--active, .h-hero__img--kb2.h-hero__img--prev { animation-name: h-hero-kb2; }
-.h-hero__img--kb3.h-hero__img--active, .h-hero__img--kb3.h-hero__img--prev { animation-name: h-hero-kb3; }
+/* Slow zoom that alternates: one slide zooms in slightly, the next zooms out
+   slightly, and so on. The -0/-1 copies are identical; switching between them
+   makes the browser restart the zoom each time a slide comes back. */
+.h-hero__img--active.h-hero__img--zoom-in-0,  .h-hero__img--prev.h-hero__img--zoom-in-0  { animation-name: h-hero-zoom-in-0; }
+.h-hero__img--active.h-hero__img--zoom-in-1,  .h-hero__img--prev.h-hero__img--zoom-in-1  { animation-name: h-hero-zoom-in-1; }
+.h-hero__img--active.h-hero__img--zoom-out-0, .h-hero__img--prev.h-hero__img--zoom-out-0 { animation-name: h-hero-zoom-out-0; }
+.h-hero__img--active.h-hero__img--zoom-out-1, .h-hero__img--prev.h-hero__img--zoom-out-1 { animation-name: h-hero-zoom-out-1; }
 
-/* Kept gentle (max ~8% zoom, ~1% drift) so the couple always stays in frame. */
-@keyframes h-hero-kb0 {
-  from { transform: scale(1) translate(0, 0); }
-  to   { transform: scale(1.08) translate(-1%, 0); }
-}
-
-@keyframes h-hero-kb1 {
-  from { transform: scale(1.08) translate(1%, 0); }
-  to   { transform: scale(1) translate(0, 0); }
-}
-
-@keyframes h-hero-kb2 {
-  from { transform: scale(1.02) translate(-1%, 0); }
-  to   { transform: scale(1.08) translate(1%, 0); }
-}
-
-@keyframes h-hero-kb3 {
-  from { transform: scale(1.08) translate(0, -0.5%); }
-  to   { transform: scale(1.02) translate(0, 0.5%); }
-}
+/* Kept slight (10%) so the couple always stays in frame. */
+@keyframes h-hero-zoom-in-0  { from { transform: scale(1); }   to { transform: scale(1.1); } }
+@keyframes h-hero-zoom-in-1  { from { transform: scale(1); }   to { transform: scale(1.1); } }
+@keyframes h-hero-zoom-out-0 { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes h-hero-zoom-out-1 { from { transform: scale(1.1); } to { transform: scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   .h-hero__img { transition: none; }

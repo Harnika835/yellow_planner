@@ -35,10 +35,13 @@ const logoImg = '/images/logo.png';
 // Time each hero photo stays on screen before cross-fading to the next.
 const HERO_SLIDE_MS = 7000;
 
-// Hero photos from the Yellow Planners Flickr albums.
+// Hero photos: couples with their wedding décor.
+// `focus` is the part of the photo kept in view when the screen crops it
+// (CSS object-position); the slow zoom also starts from that point.
+// `location` and `date` are optional; their tags are hidden when left out.
 const slides = [
-  { name: 'Hasitha & Nehal', location: 'HYD', date: "Jan' 2025", image: '/images/hero/hasitha-nehal.jpg' },
-  { name: 'Sukhman & Vaishnav', location: 'HYD', date: "Feb' 2025", image: '/images/hero/sukhman-vaishnav.jpg' },
+  { name: 'Meghna & Preetham', location: 'HYD', date: "Feb' 2024", image: '/images/hero/mandap-decor.jpg', focus: 'center 50%' },
+  { name: 'Esha & Kartik', location: 'HYD', date: "Feb' 2025", image: '/images/hero/esha-kartik.jpg', focus: 'center 10%' },
 ];
 
 const EVENT_TYPES = [
@@ -80,19 +83,27 @@ export default function Home() {
 
   // Slide that is fading out, so it can keep moving while it fades.
   const [prevSlide, setPrevSlide] = useState(null);
+  // Per-slide zoom: `dir` alternates in/out on every change; `v` flips each time a
+  // slide is shown so the CSS animation name changes and the zoom restarts.
+  const [zoom, setZoom] = useState({ 0: { dir: 'in', v: 0 } });
   const goToSlide = (next) => {
     if (next === activeSlide) return;
+    setZoom((z) => ({
+      ...z,
+      [next]: {
+        dir: z[activeSlide]?.dir === 'in' ? 'out' : 'in',
+        v: z[next]?.v === 0 ? 1 : 0,
+      },
+    }));
     setPrevSlide(activeSlide);
     setActiveSlide(next);
   };
 
   // Auto-advance the hero slideshow; clicking a dot restarts the timer.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setPrevSlide(activeSlide);
-      setActiveSlide((activeSlide + 1) % slides.length);
-    }, HERO_SLIDE_MS);
+    const timer = setTimeout(() => goToSlide((activeSlide + 1) % slides.length), HERO_SLIDE_MS);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSlide]);
 
   return (
@@ -106,7 +117,8 @@ export default function Home() {
                 key={slide.image}
                 src={slide.image}
                 alt={slide.name}
-                className={`h-hero__img h-hero__img--kb${i % 4}${i === activeSlide ? ' h-hero__img--active' : ''}${i === prevSlide ? ' h-hero__img--prev' : ''}`}
+                style={{ objectPosition: slide.focus, transformOrigin: slide.focus }}
+                className={`h-hero__img${i === activeSlide ? ' h-hero__img--active' : ''}${i === prevSlide ? ' h-hero__img--prev' : ''}${zoom[i] ? ` h-hero__img--zoom-${zoom[i].dir}-${zoom[i].v}` : ''}`}
               />
             ))}
           </div>
@@ -204,7 +216,9 @@ export default function Home() {
           <div className="h-hero__slide-info">
             <div className="h-hero__slide-meta">
               <span className="h-hero__slide-name">{slides[activeSlide].name}</span>
+              {(slides[activeSlide].location || slides[activeSlide].date) && (
               <div className="h-hero__slide-tags">
+                {slides[activeSlide].location && (
                 <span className="h-hero__tag">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -212,6 +226,8 @@ export default function Home() {
                   </svg>
                   {slides[activeSlide].location}
                 </span>
+                )}
+                {slides[activeSlide].date && (
                 <span className="h-hero__tag">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -221,7 +237,9 @@ export default function Home() {
                   </svg>
                   {slides[activeSlide].date}
                 </span>
+                )}
               </div>
+              )}
             </div>
             <div className="h-hero__dots">
               {slides.map((_, i) => (
