@@ -324,7 +324,7 @@ export default function Portfolio() {
     </div>
     <span className="p-s3__stats-sep" />
     <div className="p-s3__stat">
-      <span className="p-s3__stat-value">11+</span>
+      <span className="p-s3__stat-value">12+</span>
       <span className="p-s3__stat-label">Years</span>
     </div>
     <span className="p-s3__stats-sep" />

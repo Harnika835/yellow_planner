@@ -137,7 +137,7 @@ export default function AboutUs() {
 
     {/* Description */}
     <p className="au-s1__desc">
-      For over 11 years, Yellow Planners has been transforming ideas into unforgettable experiences through creativity, precision, and seamless execution.
+      For over 12 years, Yellow Planners has been transforming ideas into unforgettable experiences through creativity, precision, and seamless execution.
     </p>
 
     {/* Decorative divider */}

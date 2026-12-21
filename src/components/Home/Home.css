@@ -10,7 +10,10 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: 650px;
+  /* Fill the whole browser window (svh avoids mobile address-bar jumps). */
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   margin: 0 auto;
   overflow: hidden;
 }
@@ -21,11 +24,94 @@
   height: 100%;
 }
 
+/* Stacked slideshow: every photo sits on top of the others and cross-fades in. */
+.h-hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* own stacking context, so navbar/text always sit above */
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+/* Soft shading so the white navbar and tagline stay readable on bright photos. */
+.h-hero__slides::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Light fade at the bottom only, behind the tagline; keeps photos bright. */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 70%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
 .h-hero__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 40%; /* crop a little more from the bottom than the top, keeping faces in view */
   display: block;
+  opacity: 0;
+  filter: brightness(1.06) saturate(1.08);
+  transition: opacity 1.6s ease-in-out;
+  will-change: transform, opacity;
+}
+
+/* The outgoing photo keeps its motion while it fades out, so it never jumps. */
+.h-hero__img--active,
+.h-hero__img--prev {
+  animation-duration: 9s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/* Incoming photo fades in on top of the outgoing one, so there is no dark flash. */
+.h-hero__img--prev {
+  opacity: 1;
+  z-index: 0;
+}
+
+.h-hero__img--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Slow "Ken Burns" movement: each photo gets one of four gentle zoom/pan paths. */
+.h-hero__img--kb0.h-hero__img--active, .h-hero__img--kb0.h-hero__img--prev { animation-name: h-hero-kb0; }
+.h-hero__img--kb1.h-hero__img--active, .h-hero__img--kb1.h-hero__img--prev { animation-name: h-hero-kb1; }
+.h-hero__img--kb2.h-hero__img--active, .h-hero__img--kb2.h-hero__img--prev { animation-name: h-hero-kb2; }
+.h-hero__img--kb3.h-hero__img--active, .h-hero__img--kb3.h-hero__img--prev { animation-name: h-hero-kb3; }
+
+/* Kept gentle (max ~8% zoom, ~1% drift) so the couple always stays in frame. */
+@keyframes h-hero-kb0 {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.08) translate(-1%, 0); }
+}
+
+@keyframes h-hero-kb1 {
+  from { transform: scale(1.08) translate(1%, 0); }
+  to   { transform: scale(1) translate(0, 0); }
+}
+
+@keyframes h-hero-kb2 {
+  from { transform: scale(1.02) translate(-1%, 0); }
+  to   { transform: scale(1.08) translate(1%, 0); }
+}
+
+@keyframes h-hero-kb3 {
+  from { transform: scale(1.08) translate(0, -0.5%); }
+  to   { transform: scale(1.02) translate(0, 0.5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-hero__img { transition: none; }
+  .h-hero__img--active,
+  .h-hero__img--prev { animation: none; }
 }
 
 /* ── NAVBAR ── */
@@ -2553,6 +2639,7 @@
   /* Hero */
   .h-hero {
     height: 265px;
+    min-height: 0;
   }
 
   .h-hero__slide-info {

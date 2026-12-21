@@ -94,7 +94,7 @@ export default function Navbar() {
           </ul>
 
           <div className="menu-drawer__ctas">
-            <a href="https://wa.me/91987654321" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/918099551438" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
               <img src="/images/whatsapp-logo.png" alt="" className="menu-drawer__btn-icon" />
               <span>Chat with us</span>
             </a>

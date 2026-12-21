@@ -5,7 +5,7 @@ export default function FloatingWhatsApp() {
   return (
     <aside className="floating-wa-container" aria-label="WhatsApp Support">
       <a
-        href="https://wa.me/91987654321"
+        href="https://wa.me/918099551438"
         target="_blank"
         rel="noopener noreferrer"
         className="floating-wa"

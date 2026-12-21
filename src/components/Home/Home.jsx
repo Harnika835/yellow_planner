@@ -32,12 +32,13 @@ const RoundedStar = ({ size = 16 }) => (
 );
 
 const logoImg = '/images/logo.png';
-const heroImg = '/images/hero.png';
+// Time each hero photo stays on screen before cross-fading to the next.
+const HERO_SLIDE_MS = 7000;
 
+// Hero photos from the Yellow Planners Flickr albums.
 const slides = [
-  { name: 'Kiara & Sid', location: 'HYD', date: "Apr' 2025", image: heroImg },
-  { name: 'Rahul & Priya', location: 'MUM', date: "Mar' 2025", image: heroImg },
-  { name: 'Arjun & Meera', location: 'DEL', date: "Feb' 2025", image: heroImg },
+  { name: 'Hasitha & Nehal', location: 'HYD', date: "Jan' 2025", image: '/images/hero/hasitha-nehal.jpg' },
+  { name: 'Sukhman & Vaishnav', location: 'HYD', date: "Feb' 2025", image: '/images/hero/sukhman-vaishnav.jpg' },
 ];
 
 const EVENT_TYPES = [
@@ -77,16 +78,38 @@ export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activePlanCard, setActivePlanCard] = useState(null);
 
+  // Slide that is fading out, so it can keep moving while it fades.
+  const [prevSlide, setPrevSlide] = useState(null);
+  const goToSlide = (next) => {
+    if (next === activeSlide) return;
+    setPrevSlide(activeSlide);
+    setActiveSlide(next);
+  };
+
+  // Auto-advance the hero slideshow; clicking a dot restarts the timer.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setPrevSlide(activeSlide);
+      setActiveSlide((activeSlide + 1) % slides.length);
+    }, HERO_SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [activeSlide]);
+
   return (
     <div className="h-page">
       {/* ── SECTION 1: HERO ── */}
       <section className="h-hero">
         <div className="h-hero__bg">
-          <img
-            src={slides[activeSlide].image}
-            alt="hero"
-            className="h-hero__img"
-          />
+          <div className="h-hero__slides">
+            {slides.map((slide, i) => (
+              <img
+                key={slide.image}
+                src={slide.image}
+                alt={slide.name}
+                className={`h-hero__img h-hero__img--kb${i % 4}${i === activeSlide ? ' h-hero__img--active' : ''}${i === prevSlide ? ' h-hero__img--prev' : ''}`}
+              />
+            ))}
+          </div>
 
           {/* Navbar overlaid on hero */}
           <nav className={`h-navbar ${isMenuOpen ? 'h-navbar--open' : ''}`}>
@@ -148,7 +171,7 @@ export default function Home() {
               </ul>
 
               <div className="menu-drawer__ctas">
-                <a href="https://wa.me/91987654321" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/918099551438" className="menu-drawer__btn menu-drawer__btn--wa" target="_blank" rel="noopener noreferrer">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
@@ -205,7 +228,7 @@ export default function Home() {
                 <button
                   key={i}
                   className={`h-hero__dot ${i === activeSlide ? 'h-hero__dot--active' : ''}`}
-                  onClick={() => setActiveSlide(i)}
+                  onClick={() => goToSlide(i)}
                 />
               ))}
             </div>
@@ -890,7 +913,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
               </div>
               <div className="h-connect__info-text">
                 <span className="h-connect__info-label">PHONE NUMBER</span>
-                <span className="h-connect__info-value">+91 – 987654321</span>
+                <span className="h-connect__info-value">+91 – 8099551438</span>
               </div>
             </div>
 
@@ -955,7 +978,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
             </a>
             {/* WhatsApp */}
             <a
-              href="https://wa.me/91987654321"
+              href="https://wa.me/918099551438"
               target="_blank"
               rel="noopener noreferrer"
               className="h-connect__social-icon"
@@ -1164,7 +1187,7 @@ Thank you, yellow planners, for making our wedding day as magical as we had alwa
           </a>
           {/* WhatsApp */}
           <a
-            href="https://wa.me/91987654321"
+            href="https://wa.me/918099551438"
             target="_blank"
             rel="noopener noreferrer"
             className="h-connect__social-icon"

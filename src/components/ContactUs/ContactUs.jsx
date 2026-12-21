@@ -159,7 +159,7 @@ export default function ContactUs() {
 
         {/* ── STATS PILL ── */}
         <div className="cu-stats-pill">
-          1000+ Events &nbsp;|&nbsp; 11+ Years &nbsp;|&nbsp; Trusted by Families &amp; Brands
+          1000+ Events &nbsp;|&nbsp; 12+ Years &nbsp;|&nbsp; Trusted by Families &amp; Brands
         </div>
 
         {/* ── SKYLINE DECORATION ── */}
